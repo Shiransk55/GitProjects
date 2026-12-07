@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Webzome – Manage Brochure</title>
+  <link rel="stylesheet" href="../static/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../static/css/all.min.css">
+  <link rel="stylesheet" href="../static/css/temp_search.css" />
+  <link rel="stylesheet" href="../static/css/brochure.css" />
+  <link rel="stylesheet" href="../static/css/banner.css" />
+  <link rel="stylesheet" href="../static/css/serene.css" />
+  <link rel="stylesheet" href="../static/css/responsive.css" />
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="../index.html" style="text-decoration:none;"><h1 class="logo">Webzome</h1></a>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../dashboard.html">Dashboard</a></li>
+        <li><a href="../subscription.html">Subscription</a></li>
+        <li><a href="../index.html" class="logout-nav-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div id="toastMsg" style="
+    display:none;position:fixed;top:20px;right:20px;z-index:9999;
+    padding:12px 20px;border-radius:8px;font-size:14px;color:#fff;
+    background:#28a745;box-shadow:0 4px 15px rgba(0,0,0,0.2);
+    transition:opacity .3s ease;">
+  </div>
+
+  <section class="brochure-edit-wrapper">
+    <div class="section-header">
+      <h2>Manage Brochure</h2>
+      <h3 id="domainHeader">mybrand.webzome.com</h3>
+    </div>
+    <div class="glass-card">
+      <div class="glass-card-header">
+        <button type="button" onclick="goBack()" class="back-btn">
+          <i class="fas fa-arrow-left"></i> Back
+        </button>
+      </div>
+
+      <div class="form-group mt-3">
+        <label for="brochureUpload" class="input-label">Upload Brochure</label>
+        <input type="file" id="brochureUpload" name="brochure" accept=".pdf" class="text-input" />
+        <p class="file-note">Accepted file: PDF | Max size: 5 MB</p>
+      </div>
+
+      <div id="existingBrochureInfo" class="mt-2 mb-2" style="font-size:13px;color:#ccc;">
+        <i class="fas fa-file-pdf" style="color:#e74c3c;"></i>
+        <strong>Current:</strong> <span id="brochureMeta">Our Brochure.pdf (0.45 MB)</span>
+      </div>
+
+      <div id="previewContainer" class="preview-container" style="display:none;">
+        <h4 class="preview-title">Preview:</h4>
+        <iframe id="brochurePreview" class="brochure-preview"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-bottom">
+        <span>Copyright © 2007-<span id="year"></span> SCOPE INDIA &amp; SUFFIX E SOLUTIONS PRIVATE LIMITED All Rights Reserved.</span>
+        <span>|</span>
+        <a href="#" class="footer-link">Privacy Policy</a>
+        <span>|</span>
+        <a href="#" class="footer-link">Blog</a>
+        <div class="help-button" onclick="openHelpModal()">
+          <svg class="help-icon" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z" />
+          </svg>
+          Help
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="helpModal" onclick="closeHelpModal(event)">
+    <div class="help-modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2 class="modal-title">How can we help you?</h2>
+        <div class="close-button" onclick="closeHelpModal()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+          </svg>
+        </div>
+      </div>
+      <form id="helpForm" onsubmit="submitHelpForm(event)">
+        <div class="form-group"><label class="form-label" for="name">Name</label><input type="text" id="name" name="name" class="form-input" placeholder="Enter your name" required></div>
+        <div class="form-group"><label class="form-label" for="email">Email</label><input type="email" id="email" name="email" class="form-input" placeholder="Enter your email" required></div>
+        <div class="form-group"><label class="form-label" for="message">Message</label><textarea id="message" name="message" class="form-textarea" placeholder="How can we help you?" required></textarea></div>
+        <button type="submit" class="submit-button">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="../static/assets/js/bootstrap.bundle.min.js"></script>
+  <script src="../static/assets/js/demo-store.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const domain = WebzomeDemo.getCurrentDomain();
+    document.getElementById('domainHeader').textContent = domain.domain_name + '.webzome.com';
+
+    function goBack() {
+      window.location.href = `../menu-order.html?domain=${domain.id}`;
+    }
+
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toastMsg');
+      toast.textContent = msg;
+      toast.style.background = isError ? '#e74c3c' : '#28a745';
+      toast.style.display = 'block';
+      toast.style.opacity = '1';
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => { toast.style.display = 'none'; }, 300);
+      }, 2500);
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const brochure = domain.sections.brochure;
+      document.getElementById('brochureMeta').textContent = `${brochure.name} (${brochure.sizeFormatted})`;
+      const previewIframe = document.getElementById('brochurePreview');
+      const previewContainer = document.getElementById('previewContainer');
+      if (brochure.url) {
+        previewIframe.src = brochure.url;
+        previewContainer.style.display = 'block';
+      }
+    });
+
+    document.getElementById('brochureUpload').addEventListener('change', function (event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (file.type !== 'application/pdf') {
+        showToast('Please upload a valid PDF file.', true);
+        this.value = '';
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        showToast('File exceeds 5 MB limit.', true);
+        this.value = '';
+        return;
+      }
+
+      const fileURL = URL.createObjectURL(file);
+      const sizeStr = (file.size / (1024 * 1024)).toFixed(2) + ' MB';
+      document.getElementById('brochurePreview').src = fileURL;
+      document.getElementById('previewContainer').style.display = 'block';
+      document.getElementById('brochureMeta').textContent = `${file.name} (${sizeStr})`;
+
+      WebzomeDemo.updateDomain(domain.id, d => {
+        d.sections.brochure.name = file.name;
+        d.sections.brochure.sizeFormatted = sizeStr;
+      });
+      showToast('Brochure saved successfully!');
+    });
+
+    function openHelpModal() { document.getElementById('helpModal').classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeHelpModal(event) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById('helpModal').classList.remove('active');
+      document.body.style.overflow = 'auto';
+      document.getElementById('helpForm').reset();
+    }
+    function submitHelpForm(event) { event.preventDefault(); alert("Thank you for your message! We'll get back to you soon."); closeHelpModal(); }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeHelpModal(); });
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('show');
+      document.getElementById('hamburger').classList.toggle('active');
+    });
+  </script>
+</body>
+</html>

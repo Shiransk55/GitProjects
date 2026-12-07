@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register FIR - e Justice System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --red: #D10000;
+            --red-dim: #9a0000;
+            --red-soft: rgba(209, 0, 0, 0.12);
+            --red-border: rgba(209, 0, 0, 0.3);
+            --black: #0c0c0c;
+            --dark: #131313;
+            --panel: #1a1a1a;
+            --surface: #222222;
+            --grey: rgb(226, 226, 226);
+            --grey-mid: #aaaaaa;
+            --grey-dim: #555555;
+            --border: rgba(226, 226, 226, 0.08);
+            --border-strong: rgba(226, 226, 226, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            cursor: default;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            background: var(--black);
+            color: var(--grey);
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        #app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        #sidebar {
+            width: 260px;
+            position: fixed;
+            height: 100vh;
+            top: 0;
+            left: 0;
+            z-index: 1030;
+            background: var(--dark);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-brand {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--grey);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .sidebar-brand span {
+            color: var(--red);
+        }
+
+        .sidebar-sub {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.6rem;
+            color: var(--grey-dim);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-top: 3px;
+        }
+
+        .sidebar-section-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.58rem;
+            color: var(--grey-dim);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 16px 20px 6px;
+        }
+
+        .sidebar-menu {
+            padding: 8px 0;
+        }
+
+        .sidebar-menu li a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 20px;
+            font-size: 0.875rem;
+            color: var(--grey-mid);
+            transition: all 0.2s;
+            border-left: 2px solid transparent;
+        }
+
+        .sidebar-menu li a .icon {
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .sidebar-menu li.active a {
+            color: var(--grey);
+            background: var(--red-soft);
+            border-left-color: var(--red);
+        }
+
+        .sidebar-menu li:not(.active):hover a {
+            color: var(--grey);
+            background: var(--surface);
+            border-left-color: var(--border-strong);
+        }
+
+        .sidebar-menu li.separator {
+            height: 1px;
+            background: var(--border);
+            margin: 10px 16px;
+        }
+
+        #main-content {
+            flex-grow: 1;
+            margin-left: 260px;
+            width: calc(100% - 260px);
+            transition: margin-left 0.3s;
+        }
+
+        #sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1020;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        #sidebar-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        #top-navbar {
+            background: var(--dark);
+            border-bottom: 1px solid var(--border);
+            padding: 0 30px;
+            height: 64px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        #sidebar-toggle-btn {
+            display: none;
+            background: var(--red-soft);
+            border: 1px solid var(--red-border);
+            color: var(--red);
+            font-size: 1.1rem;
+            padding: 7px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .page-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--grey);
+            letter-spacing: 1px;
+        }
+
+        .navbar-right img {
+            border-radius: 6px;
+            width: 36px;
+            height: 36px;
+            object-fit: cover;
+            border: 1px solid var(--border-strong);
+        }
+
+        /* PAGE BODY */
+        .page-body {
+            padding: 30px;
+        }
+
+        .form-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .form-card-header {
+            padding: 20px 28px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+        }
+
+        .form-card-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--red), transparent);
+        }
+
+        .form-card-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--grey);
+            letter-spacing: 1px;
+        }
+
+        .form-card-title span {
+            color: var(--red);
+        }
+
+        .form-card-body {
+            padding: 28px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .full-width {
+            grid-column: 1/-1;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--grey-dim);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .form-label i {
+            color: var(--red);
+            margin-right: 5px;
+        }
+
+        .form-control {
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            border-radius: 7px;
+            color: var(--grey);
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 0.9rem;
+            padding: 10px 14px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            width: 100%;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--red-border);
+            box-shadow: 0 0 0 3px var(--red-soft);
+        }
+
+        .form-control::placeholder {
+            color: var(--grey-dim);
+        }
+
+        select.form-control {
+            cursor: pointer;
+        }
+
+        select.form-control option {
+            background: var(--surface);
+            color: var(--grey);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .error-text {
+            font-size: 0.8rem;
+            color: #ff6b6b;
+            margin-top: 3px;
+        }
+
+        .submit-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 28px;
+            background: var(--red);
+            color: #fff;
+            border: none;
+            border-radius: 7px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: var(--red-dim);
+            transform: translateY(-1px);
+        }
+
+        .submit-row {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        @media(max-width:992px) {
+            #sidebar {
+                transform: translateX(-100%);
+            }
+
+            #sidebar.sidebar-open {
+                transform: translateX(0);
+            }
+
+            #main-content {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            #sidebar-toggle-btn {
+                display: block;
+            }
+        }
+
+        @media(max-width:576px) {
+            .page-body {
+                padding: 15px;
+            }
+
+            .form-card-body {
+                padding: 16px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <script src="assets/js/app.js"></script>
+</head>
+
+<body>
+    <div id="app-container">
+        <div id="sidebar-overlay"></div>
+
+        <aside id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand"><span>e</span> Justice System</div>
+                <div class="sidebar-sub">// Police Portal</div>
+            </div>
+            <div class="sidebar-section-label">Main</div>
+            <nav class="sidebar-menu">
+                <ul>
+                    <li><a href="police-dashboard.html"><span class="icon"><i
+                                    class="bi bi-house"></i></span>Dashboard</a></li>
+                    <li class="active"><a href="police-report-crime.html"><span class="icon"><i
+                                    class="bi bi-file-earmark-plus"></i></span>Register FIR</a></li>
+                    <li><a href="police-crime-reports.html"><span class="icon"><i
+                                    class="bi bi-folder2-open"></i></span>Crime Reports</a></li>
+                    <li><a href="police-criminal-records.html"><span class="icon"><i
+                                    class="bi bi-shield-exclamation"></i></span>Criminal Records</a></li>
+                    <li class="separator"></li>
+                </ul>
+            </nav>
+            <div class="sidebar-section-label">Account</div>
+            <nav class="sidebar-menu">
+                <ul>
+                    <li><a href="police-profile.html"><span class="icon"><i class="bi bi-person"></i></span>My
+                            Profile</a></li>
+                    <li><a href="index.html" onclick="event.preventDefault(); EJustice.logout(); window.location.href=\'index.html\';"><span
+                                class="icon"><i class="bi bi-box-arrow-right"></i></span>Logout</a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main id="main-content">
+            <header id="top-navbar">
+                <div class="navbar-left">
+                    <button id="sidebar-toggle-btn"><i class="bi bi-list"></i></button>
+                    <div class="page-title">Register FIR</div>
+                </div>
+                <div class="navbar-right">
+                    <img src="assets/img/profile.jpg" data-current-user-avatar alt="Profile">
+                </div>
+            </header>
+
+            <section class="page-body">
+                <div class="form-card">
+                    <div class="form-card-header">
+                        <i class="bi bi-file-earmark-plus" style="color:var(--red);font-size:1.1rem;"></i>
+                        <div class="form-card-title">// <span>Incident</span> Details</div>
+                    </div>
+                    <div class="form-card-body">
+                        <form id="registerFirForm">
+                            
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label"><i class="bi bi-geo-alt-fill"></i>Location of
+                                        Incident</label>
+                                    <input type="text" class="form-control" name="location"
+                                        placeholder="e.g., 123 Main Street, Central City" maxlength="100" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label"><i class="bi bi-tags-fill"></i>Crime Category</label>
+                                    <select class="form-control" name="category" required>
+                                        <option value="persons">Crimes Against Persons</option>
+                                        <option value="property">Crimes Against Property</option>
+                                        <option value="white_collar">White-Collar Crimes</option>
+                                        <option value="organized">Organized Crime</option>
+                                        <option value="public_order">Public Order Crimes</option>
+                                        <option value="cyber">Cybercrime</option>
+                                        <option value="environmental">Environmental Crimes</option>
+                                        <option value="state">Crimes Against the State or Government</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label"><i class="bi bi-file-earmark-bar-graph-fill"></i>Specific
+                                        Crime Type</label>
+                                    <input type="text" class="form-control" name="type"
+                                        placeholder="e.g., Burglary, Assault, Fraud" maxlength="50" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label"><i class="bi bi-paperclip"></i>Upload Evidence
+                                        (Optional)</label>
+                                    <input type="file" style="padding:8px 14px;" class="form-control" name="evidence"
+                                        accept="image/*,video/*,.pdf" multiple>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label"><i class="bi bi-card-list"></i>Assigned Officer
+                                        Username</label>
+                                    <input type="text" class="form-control" name="officer_username"
+                                        placeholder="e.g. officer_miller" maxlength="20" required>
+                                    
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label"><i class="bi bi-calendar-event-fill"></i>Date &amp; Time
+                                        of Incident</label>
+                                    <input type="datetime-local" class="form-control" name="date_time" required>
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label class="form-label"><i class="bi bi-journal-text"></i>Detailed Description of
+                                        Incident</label>
+                                    <textarea class="form-control" name="description"
+                                        placeholder="Provide as much detail as possible, including date, time, suspects, and events leading up to the incident."
+                                        rows="6" required></textarea>
+                                </div>
+                            </div>
+
+                            <div class="submit-row">
+                                <button type="submit" class="submit-btn">
+                                    <i class="bi bi-send-fill"></i> Submit FIR
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggleBtn = document.getElementById('sidebar-toggle-btn');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        function toggleSidebar() {
+            sidebar.classList.toggle('sidebar-open');
+            sidebarOverlay.classList.toggle('active');
+            document.body.style.overflow = sidebar.classList.contains('sidebar-open') ? 'hidden' : '';
+        }
+        if (sidebarToggleBtn) sidebarToggleBtn.addEventListener('click', toggleSidebar);
+        if (sidebarOverlay) sidebarOverlay.addEventListener('click', toggleSidebar);
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 992) {
+                sidebar.classList.remove('sidebar-open');
+                sidebarOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+<script>
+    document.querySelectorAll('[data-current-user-avatar]').forEach(img => {
+        const u = EJustice.getCurrentUser();
+        if (u && u.photo) img.src = u.photo;
+    });
+    
+        document.getElementById('registerFirForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const fInput = this.querySelector('input[name="evidence"]');
+            const evName = fInput && fInput.files[0] ? fInput.files[0].name : '';
+            const created = EJustice.addReport({
+                location: this.querySelector('input[name="location"]').value,
+                category: this.querySelector('select[name="category"]').value,
+                types: this.querySelector('input[name="type"]').value,
+                assigned_officer_username: this.querySelector('input[name="officer_username"]').value,
+                dateTime: this.querySelector('input[name="date_time"]').value,
+                description: this.querySelector('textarea[name="description"]').value,
+                police_evidence_name: evName,
+                police_evidence_url: evName ? 'assets/img/evidence-sample.jpg' : '',
+                verification: 'verified',
+                status: 'Pending'
+            });
+            Swal.fire({
+                icon: 'success',
+                title: 'Success',
+                text: 'FIR #' + created.id + ' Registered Successfully!',
+                background: '#1a1a1a',
+                color: '#e2e2e2',
+                confirmButtonColor: '#D10000'
+            }).then(() => { window.location.href = 'police-crime-reports.html'; });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Lab Results - NFC Healthcare System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+
+<body class="has-sidebar">
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <div class="sidebar-container" id="sidebarContainer">
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <i class="fas fa-heartbeat"></i>
+        <h4>Health Portal</h4>
+      </div>
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="fas fa-th-large"></i><span>Dashboard</span></a></li>
+        <li class="nav-item"><a href="profile.html" class="nav-link"><i class="fas fa-user"></i><span>My Profile</span></a></li>
+        <li class="nav-item"><a href="medical-history.html" class="nav-link"><i class="fas fa-notes-medical"></i><span>Medical History</span></a></li>
+        <li class="nav-item"><a href="prescriptions.html" class="nav-link"><i class="fas fa-prescription"></i><span>Prescriptions</span></a></li>
+        <li class="nav-item"><a href="medications.html" class="nav-link"><i class="fas fa-pills"></i><span>Medications</span></a></li>
+        <li class="nav-item"><a href="vaccinations.html" class="nav-link"><i class="fas fa-syringe"></i><span>Vaccinations</span></a></li>
+        <li class="nav-item"><a href="test-results.html" class="nav-link active"><i class="fas fa-flask"></i><span>Lab Results</span></a></li>
+      </ul>
+      <div class="nav-divider"></div>
+      <a href="../index.html" class="logout-link"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+    </div>
+  </div>
+
+  <div class="main-wrapper">
+    <div class="header">
+      <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <span></span><span></span><span></span>
+      </button>
+      <h2><i class="fas fa-flask" style="margin-right: 10px"></i> My Lab Results</h2>
+      <div class="user-info">
+        <div class="user-details">
+          <strong id="headerUserName">John Doe</strong>
+          <p id="headerUserId">ID: P10001</p>
+        </div>
+        <div class="user-avatar"><i class="fas fa-user"></i></div>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <h1 class="page-title">
+        <i class="fas fa-file-medical"></i>
+        My Test Results
+      </h1>
+
+      <div class="list-container">
+        <ul class="list-group" id="testResultsList"></ul>
+      </div>
+
+      <!-- Test Result Modal -->
+      <div class="modal fade" id="testResultModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="modalTestName">Test Result</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row mb-3">
+                <div class="col-6">
+                  <label class="fw-bold text-muted small">Test ID:</label>
+                  <div id="modalTestId"></div>
+                </div>
+                <div class="col-6">
+                  <label class="fw-bold text-muted small">Result Date:</label>
+                  <div id="modalResultDate"></div>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="fw-bold text-muted small">Created At:</label>
+                <div id="modalCreatedAt"></div>
+              </div>
+              <div class="mb-3">
+                <label class="fw-bold text-muted small">Status:</label>
+                <div><span id="modalStatus" class="badge"></span></div>
+              </div>
+              <div class="mb-3">
+                <label class="fw-bold text-muted small">Summary / Details:</label>
+                <p id="modalSummary" class="mt-1 p-2 bg-light rounded border"></p>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const p = SmartHealthDemo.getPatient(10001);
+      document.getElementById('headerUserName').textContent = `${p.firstName} ${p.lastName}`;
+      document.getElementById('headerUserId').textContent = `ID: ${SmartHealthDemo.formatPatientId(p.id)}`;
+
+      const list = document.getElementById('testResultsList');
+      if (!p.testResults || p.testResults.length === 0) {
+        list.innerHTML = '<div style="color: #7f8c8d;">No test results available yet.</div>';
+      } else {
+        list.innerHTML = p.testResults.map(tr => {
+          const isPending = ['processing', 'pending'].includes(tr.status.toLowerCase());
+          return `
+            <li class="list-group-item">
+              <div class="test-info-left">
+                <div class="test-icon"><i class="fas fa-flask"></i></div>
+                <div class="test-details">
+                  <div class="test-name">${tr.name}</div>
+                  <div class="test-date">
+                    <i class="fas fa-calendar"></i>
+                    ${SmartHealthDemo.formatDateDisplay(tr.date)}
+                  </div>
+                  <span class="test-status ${isPending ? 'pending' : ''}">${tr.status}</span>
+                  ${tr.summary ? `<div style="font-size: 0.9em; color: #7f8c8d; margin-top: 4px;">${tr.summary}</div>` : ''}
+                </div>
+              </div>
+              <div class="test-actions">
+                <button class="view-btn" data-bs-toggle="modal" data-bs-target="#testResultModal"
+                  data-test-id="${tr.id}"
+                  data-test-name="${tr.name}"
+                  data-result-date="${SmartHealthDemo.formatDateDisplay(tr.date)}"
+                  data-created-at="${tr.createdAt}"
+                  data-status="${tr.status}"
+                  data-summary="${tr.summary || 'No summary available'}">
+                  <i class="fas fa-eye"></i> View
+                </button>
+              </div>
+            </li>
+          `;
+        }).join('');
+      }
+
+      const testResultModal = document.getElementById('testResultModal');
+      if (testResultModal) {
+        testResultModal.addEventListener('show.bs.modal', function (event) {
+          const button = event.relatedTarget;
+          const status = button.getAttribute('data-status');
+          testResultModal.querySelector('#modalTestName').textContent = button.getAttribute('data-test-name');
+          testResultModal.querySelector('#modalTestId').textContent = button.getAttribute('data-test-id');
+          testResultModal.querySelector('#modalResultDate').textContent = button.getAttribute('data-result-date');
+          testResultModal.querySelector('#modalCreatedAt').textContent = button.getAttribute('data-created-at');
+          const modalStatus = testResultModal.querySelector('#modalStatus');
+          modalStatus.textContent = status;
+          modalStatus.className = 'badge';
+          if (status.toLowerCase() === 'ready' || status.toLowerCase() === 'normal') {
+            modalStatus.classList.add('bg-success');
+          } else if (['processing', 'pending'].includes(status.toLowerCase())) {
+            modalStatus.classList.add('bg-warning', 'text-dark');
+          } else {
+            modalStatus.classList.add('bg-secondary');
+          }
+          testResultModal.querySelector('#modalSummary').textContent = button.getAttribute('data-summary');
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>

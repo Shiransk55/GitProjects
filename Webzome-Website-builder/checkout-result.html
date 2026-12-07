@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscription Status – Webzome</title>
+
+  <link rel="stylesheet" href="static/css/bootstrap.min.css">
+  <link rel="stylesheet" href="static/css/style.css">
+  <link rel="stylesheet" href="static/css/serene.css">
+  <link rel="stylesheet" href="static/css/responsive.css">
+  <link rel="stylesheet" href="static/css/subscription.css">
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: #090614;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Sans', 'Segoe UI', sans-serif;
+      color: #fff;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .auth-overlay-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .auth-modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 24px;
+      padding: 36px 32px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      text-align: center;
+      transform: scale(0.85) translateY(30px);
+      opacity: 0;
+      animation: modalPopIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    @keyframes modalPopIn {
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .status-icon-wrap {
+      width: 80px; height: 80px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px; backdrop-filter: blur(10px);
+    }
+
+    .status-icon-wrap.ok {
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      box-shadow: 0 0 30px rgba(34, 197, 94, 0.25);
+    }
+
+    .status-icon-wrap.err {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      box-shadow: 0 0 30px rgba(239, 68, 68, 0.25);
+    }
+
+    .cm-svg { width: 50px; height: 50px; }
+    .cm-circle {
+      stroke: #22c55e; stroke-width: 2.5; fill: none;
+      stroke-dasharray: 166; stroke-dashoffset: 166;
+      animation: drawCircle 0.6s cubic-bezier(0.65, 0, 0.45, 1) 0.2s forwards;
+    }
+    .cm-check {
+      stroke: #22c55e; stroke-width: 3; fill: none;
+      stroke-linecap: round; stroke-linejoin: round;
+      stroke-dasharray: 48; stroke-dashoffset: 48;
+      animation: drawCheck 0.4s ease 0.75s forwards;
+    }
+    @keyframes drawCircle { to { stroke-dashoffset: 0; } }
+    @keyframes drawCheck { to { stroke-dashoffset: 0; } }
+
+    .x-box { position: relative; width: 32px; height: 32px; }
+    .xl { display: block; position: absolute; width: 32px; height: 3px; background: #ef4444; border-radius: 3px; top: 50%; left: 0; }
+    .xl-a { transform: translateY(-50%) rotate(45deg); }
+    .xl-b { transform: translateY(-50%) rotate(-45deg); }
+
+    .modal-title-text {
+      color: white; font-family: 'Rajdhani', sans-serif; font-size: 28px; font-weight: 700; margin-bottom: 10px;
+    }
+    .modal-title-text.ok {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .modal-title-text.err {
+      background: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    .modal-sub-text { color: rgba(255, 255, 255, 0.8); font-size: 15px; line-height: 1.6; margin-bottom: 20px; }
+
+    .plan-pill {
+      display: inline-block; background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2); color: #ff9de9;
+      font-size: 0.88rem; font-weight: 600; padding: 6px 20px;
+      border-radius: 50px; margin-bottom: 20px; letter-spacing: 0.04em;
+    }
+    .plan-pill.err-pill {
+      border-color: rgba(239, 68, 68, 0.35); color: #fca5a5; background: rgba(239, 68, 68, 0.12);
+    }
+
+    .modal-action-btn {
+      display: inline-block; margin-top: 14px; padding: 9px 24px;
+      font-size: 0.88rem; font-weight: 600; border-radius: 50px;
+      text-decoration: none; color: #fff; transition: transform 0.2s ease, opacity 0.2s ease; cursor: pointer;
+    }
+    .modal-action-btn.ok { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3); }
+    .modal-action-btn.err { background: linear-gradient(135deg, #ef4444 0%, #f97316 100%); box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3); }
+    .modal-action-btn:hover { transform: translateY(-2px); opacity: 0.95; color: #fff; text-decoration: none; }
+
+    .modal-divider-line {
+      height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent); margin: 8px 0 20px;
+    }
+    .cd-text { font-size: 0.88rem; color: rgba(255, 255, 255, 0.7); margin-bottom: 12px; }
+    .cd-text b { font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; color: white; }
+
+    .progress-bar-wrap {
+      width: 100%; height: 4px; background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px; overflow: hidden; margin-bottom: 12px;
+    }
+    .progress-bar-fill { height: 100%; width: 100%; border-radius: 999px; }
+    .progress-bar-fill.ok { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .progress-bar-fill.err { background: linear-gradient(135deg, #ef4444 0%, #f97316 100%); }
+  </style>
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+  <div class="bg-overlay"></div>
+
+  <div class="auth-overlay-backdrop">
+    <div class="auth-modal-card" id="resultCard"></div>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const status = params.get('status') || 'success';
+      const planName = params.get('plan') || '1 Year Plan';
+      const price = params.get('price') || '999';
+      const errorMsg = params.get('error') || 'Payment was cancelled or could not be completed. Please try again.';
+      const success = status === 'success';
+      const card = document.getElementById('resultCard');
+
+      if (success) {
+        document.title = 'Subscription Activated – Webzome';
+        card.innerHTML = `
+          <div class="status-icon-wrap ok">
+            <svg class="cm-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+              <circle class="cm-circle" cx="26" cy="26" r="25"/>
+              <path class="cm-check" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+            </svg>
+          </div>
+          <h2 class="modal-title-text ok">Subscription Activated!</h2>
+          <p class="modal-sub-text">Your plan is now live. Your website is ready — welcome aboard!</p>
+          <div class="plan-pill">${planName} &nbsp;·&nbsp; ₹${price}</div>
+          <div class="modal-divider-line"></div>
+          <p class="cd-text">Redirecting to Dashboard in <b id="num">3</b>s…</p>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill ok" id="bar"></div></div>
+          <a href="dashboard.html" class="modal-action-btn ok">Go to Dashboard →</a>
+        `;
+      } else {
+        document.title = 'Subscription Failed – Webzome';
+        card.innerHTML = `
+          <div class="status-icon-wrap err">
+            <div class="x-box"><span class="xl xl-a"></span><span class="xl xl-b"></span></div>
+          </div>
+          <h2 class="modal-title-text err">Payment Failed</h2>
+          <p class="modal-sub-text">${errorMsg}</p>
+          <div class="plan-pill err-pill">${planName}</div>
+          <div class="modal-divider-line"></div>
+          <p class="cd-text">Redirecting back in <b id="num">3</b>s…</p>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill err" id="bar"></div></div>
+          <a href="subscription.html" class="modal-action-btn err">Try Again →</a>
+        `;
+      }
+
+      var total = 3;
+      var targetUrl = success ? 'dashboard.html' : 'subscription.html';
+      var numEl = document.getElementById('num');
+      var barEl = document.getElementById('bar');
+      var remaining = total;
+
+      if (barEl) {
+        barEl.style.transition = 'none';
+        barEl.style.width = '100%';
+        barEl.getBoundingClientRect();
+        barEl.style.transition = 'width ' + total + 's linear';
+        barEl.style.width = '0%';
+      }
+
+      var timer = setInterval(function () {
+        remaining -= 1;
+        if (numEl && remaining >= 0) numEl.textContent = remaining;
+        if (remaining <= 0) {
+          clearInterval(timer);
+          window.location.href = targetUrl;
+        }
+      }, 1000);
+    })();
+  </script>
+</body>
+</html>

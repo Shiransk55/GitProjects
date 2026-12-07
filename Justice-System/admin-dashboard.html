@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - e Justice System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --red: #D10000;
+            --red-dim: #9a0000;
+            --red-soft: rgba(209, 0, 0, 0.12);
+            --red-border: rgba(209, 0, 0, 0.3);
+            --black: #0c0c0c;
+            --dark: #131313;
+            --panel: #1a1a1a;
+            --surface: #222222;
+            --grey: rgb(226, 226, 226);
+            --grey-mid: #aaaaaa;
+            --grey-dim: #555555;
+            --border: rgba(226, 226, 226, 0.08);
+            --border-strong: rgba(226, 226, 226, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            cursor: default;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            background: var(--black);
+            color: var(--grey);
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        #app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        #sidebar {
+            width: 260px;
+            position: fixed;
+            height: 100vh;
+            top: 0;
+            left: 0;
+            z-index: 1030;
+            background: var(--dark);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-brand {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--grey);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .sidebar-brand span {
+            color: var(--red);
+        }
+
+        .sidebar-sub {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.6rem;
+            color: var(--grey-dim);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .sidebar-menu {
+            flex-grow: 1;
+            padding: 16px 0;
+        }
+
+        .sidebar-section-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.58rem;
+            color: var(--grey-dim);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 8px 20px 6px;
+        }
+
+        .sidebar-menu li {
+            margin: 2px 12px;
+            border-radius: 7px;
+        }
+
+        .sidebar-menu li a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--grey-mid);
+            border-radius: 7px;
+            transition: all 0.2s;
+        }
+
+        .sidebar-menu li a .icon {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            background: transparent;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .sidebar-menu li:not(.active):not(.separator) a:hover {
+            color: var(--grey);
+            background: rgba(226, 226, 226, 0.04);
+        }
+
+        .sidebar-menu li:not(.active):not(.separator) a:hover .icon {
+            background: var(--red-soft);
+            color: var(--red);
+        }
+
+        .sidebar-menu li.active a {
+            color: var(--grey);
+            background: var(--red-soft);
+            font-weight: 600;
+        }
+
+        .sidebar-menu li.active a .icon {
+            background: var(--red);
+            color: #fff;
+        }
+
+        .sidebar-menu li.separator {
+            height: 1px;
+            background: var(--border);
+            margin: 10px 20px;
+        }
+
+        #main-content {
+            flex-grow: 1;
+            margin-left: 260px;
+            width: calc(100% - 260px);
+            transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #top-navbar {
+            background: var(--dark);
+            border-bottom: 1px solid var(--border);
+            padding: 0 30px;
+            height: 64px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        #sidebar-toggle-btn {
+            display: none;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--grey);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 6px 10px;
+            transition: all 0.2s;
+        }
+
+        #sidebar-toggle-btn:hover {
+            border-color: var(--red-border);
+            color: var(--red);
+        }
+
+        .navbar-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--grey);
+            letter-spacing: 0.8px;
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .navbar-right img {
+            border-radius: 6px;
+            width: 36px;
+            height: 36px;
+            object-fit: cover;
+            border: 1px solid var(--border-strong);
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .navbar-right img:hover {
+            border-color: var(--red-border);
+        }
+
+        #sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 1020;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        #sidebar-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .dashboard-body {
+            padding: 30px;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: var(--panel);
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.2s, border-color 0.2s;
+            cursor: pointer;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--red-border);
+        }
+
+        .stat-card-top {
+            height: 3px;
+        }
+
+        .stat-card-top.total {
+            background: var(--red);
+        }
+
+        .stat-card-top.pending {
+            background: #fd7e14;
+        }
+
+        .stat-card-top.investigating {
+            background: #ffc107;
+        }
+
+        .stat-card-top.solved {
+            background: #28a745;
+        }
+
+        .stat-header {
+            padding: 16px 18px 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stat-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .stat-icon.total {
+            background: var(--red-soft);
+            color: var(--red);
+        }
+
+        .stat-icon.pending {
+            background: rgba(253, 126, 20, 0.12);
+            color: #fd7e14;
+        }
+
+        .stat-icon.investigating {
+            background: rgba(255, 193, 7, 0.12);
+            color: #ffc107;
+        }
+
+        .stat-icon.solved {
+            background: rgba(40, 167, 69, 0.12);
+            color: #28a745;
+        }
+
+        .stat-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--grey-dim);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .stat-body {
+            padding: 0 18px 16px;
+        }
+
+        .stat-count {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--grey);
+            line-height: 1.1;
+            margin-bottom: 4px;
+        }
+
+        .stat-sub {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.6rem;
+            color: var(--grey-dim);
+            letter-spacing: 0.5px;
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border-strong);
+            border-radius: 12px;
+            margin-bottom: 24px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-top-bar {
+            height: 3px;
+            background: linear-gradient(90deg, var(--red), transparent);
+        }
+
+        .card-header-bar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-icon {
+            width: 34px;
+            height: 34px;
+            background: var(--red-soft);
+            border: 1px solid var(--red-border);
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--red);
+            font-size: 0.95rem;
+        }
+
+        .card-title-text {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--grey);
+            letter-spacing: 0.8px;
+        }
+
+        .card-tag {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.62rem;
+            color: var(--grey-dim);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .data-table th {
+            padding: 14px 20px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--grey-dim);
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border-strong);
+            letter-spacing: 0.5px;
+        }
+
+        .data-table td {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.85rem;
+            color: var(--grey-mid);
+            transition: background 0.2s;
+        }
+
+        .data-table tbody tr:hover td {
+            background: var(--surface);
+            color: var(--grey);
+        }
+
+        .data-table a {
+            color: var(--grey);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.8rem;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .data-table a:hover {
+            color: var(--red);
+        }
+
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+        }
+
+        .chart-card {
+            background: var(--panel);
+            border: 1px solid var(--border-strong);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chart-card-inner {
+            padding: 24px;
+            flex-grow: 1;
+        }
+
+        #crimeChart {
+            max-height: 250px;
+        }
+
+        .pending-display {
+            padding: 40px 24px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+
+        .pending-percentage {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--red);
+            line-height: 1;
+            margin-bottom: 8px;
+            text-shadow: 0 0 20px var(--red-soft);
+        }
+
+        .pending-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--grey-dim);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 992px) {
+            #sidebar {
+                transform: translateX(-100%);
+            }
+
+            #sidebar.sidebar-open {
+                transform: translateX(0);
+            }
+
+            #main-content {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            #sidebar-toggle-btn {
+                display: block;
+            }
+
+            .bottom-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .dashboard-body {
+                padding: 15px;
+            }
+
+            .stats-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <script src="assets/js/app.js"></script>
+</head>
+
+<body>
+    <div id="app-container">
+        <!-- Sidebar Overlay for Mobile -->
+        <div id="sidebar-overlay"></div>
+
+        <!-- Sidebar -->
+        <aside id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand"><span>e</span> Justice System</div>
+                <div class="sidebar-sub">// Admin Portal</div>
+            </div>
+            <nav class="sidebar-menu">
+                <ul>
+                    <div class="sidebar-section-label">Main</div>
+                    <li class="active">
+                        <a href="admin-dashboard.html"><span class="icon"><i class="bi bi-house"></i></span>
+                            Dashboard</a>
+                    </li>
+                    <li>
+                        <a href="users.html"><span class="icon"><i class="bi bi-people"></i></span> Users</a>
+                    </li>
+                    <li>
+                        <a href="crime-reports.html"><span class="icon"><i
+                                    class="bi bi-file-earmark-text"></i></span> Crime Reports</a>
+                    </li>
+                    <li>
+                        <a href="criminal-records.html"><span class="icon"><i
+                                    class="bi bi-shield-exclamation"></i></span> Criminal Records</a>
+                    </li>
+                    <li class="separator"></li>
+                    <div class="sidebar-section-label">Account</div>
+                    <li>
+                        <a href="profile.html"><span class="icon"><i class="bi bi-person"></i></span> My
+                            Profile</a>
+                    </li>
+                    <li>
+                        <a href="index.html" onclick="event.preventDefault(); EJustice.logout(); window.location.href=\'index.html\';">
+                            <span class="icon"><i class="bi bi-box-arrow-right"></i></span> Logout
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main id="main-content">
+            <!-- Top Navbar -->
+            <header id="top-navbar">
+                <div class="navbar-left">
+                    <button id="sidebar-toggle-btn" aria-label="Toggle Sidebar">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <span class="navbar-title">Admin Dashboard</span>
+                </div>
+                <div class="navbar-right">
+                    <!-- Notification Bell -->
+                    <div class="notification-container" style="position: relative; margin-right: 15px;">
+                        <button id="notification-btn"
+                            style="background: none; border: none; color: var(--grey); font-size: 1.2rem; cursor: pointer; position: relative;">
+                            <i class="bi bi-bell"></i>
+                            <span id="notifDot" style="display:none; position: absolute; top: 0; right: -2px; width: 8px; height: 8px; background-color: var(--red); border-radius: 50%;"></span>
+                        </button>
+
+                        <!-- Dropdown -->
+                        <div id="notification-dropdown"
+                            style="display: none; position: absolute; top: 100%; right: 0; width: 300px; background: var(--panel); border: 1px solid var(--border-strong); border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.5); z-index: 1000; margin-top: 10px; max-height: 400px; overflow-y: auto;">
+                            <div
+                                style="padding: 12px 16px; border-bottom: 1px solid var(--border); font-family: 'Rajdhani', sans-serif; font-weight: 600; font-size: 1rem; color: var(--grey);">
+                                Citizen Messages
+                            </div>
+                            <div style="padding: 0;">
+                                <div id="notifList"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <img src="assets/img/profile.jpg" data-current-user-avatar alt="Profile">
+                </div>
+            </header>
+
+            <!-- Dashboard Body -->
+            <section class="dashboard-body">
+                <!-- Stats Cards -->
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-card-top total"></div>
+                        <div class="stat-header">
+                            <div class="stat-icon total"><i class="bi bi-people"></i></div><span
+                                class="stat-label">Citizens</span>
+                        </div>
+                        <div class="stat-body">
+                            <div class="stat-count" id="statCitizen">0</div>
+                            <div class="stat-sub">// Registered Users</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card-top solved"></div>
+                        <div class="stat-header">
+                            <div class="stat-icon solved"><i class="bi bi-check-circle"></i></div><span
+                                class="stat-label">Crimes Solved</span>
+                        </div>
+                        <div class="stat-body">
+                            <div class="stat-count" id="statSolved">0</div>
+                            <div class="stat-sub">// Closed Cases</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card-top pending"></div>
+                        <div class="stat-header">
+                            <div class="stat-icon pending"><i class="bi bi-exclamation-triangle"></i></div><span
+                                class="stat-label">Total Crimes</span>
+                        </div>
+                        <div class="stat-body">
+                            <div class="stat-count" id="statTotal">0</div>
+                            <div class="stat-sub">// Registered Cases</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card-top investigating"></div>
+                        <div class="stat-header">
+                            <div class="stat-icon investigating"><i class="bi bi-shield-check"></i></div><span
+                                class="stat-label">Officers</span>
+                        </div>
+                        <div class="stat-body">
+                            <div class="stat-count" id="statPolice">0</div>
+                            <div class="stat-sub">// Active Personnel</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Citizen Crime Reports -->
+                <div class="card">
+                    <div class="card-top-bar"></div>
+                    <div class="card-header-bar">
+                        <div class="card-header-left">
+                            <div class="card-icon"><i class="bi bi-list-columns"></i></div>
+                            <span class="card-title-text">Citizen Crime Reports</span>
+                        </div>
+                        <span class="card-tag">// Unverified</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Report ID</th>
+                                    <th class="d-none d-md-table-cell">Crime Category</th>
+                                    <th>Crime Type</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="crimeReportsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Bottom Grid -->
+                <div class="bottom-grid">
+                    <!-- Crime Rate Chart -->
+                    <div class="chart-card">
+                        <div class="card-top-bar"></div>
+                        <div class="card-header-bar">
+                            <div class="card-header-left">
+                                <div class="card-icon"><i class="bi bi-graph-up"></i></div>
+                                <span class="card-title-text">Crime Rate Trend</span>
+                            </div>
+                        </div>
+                        <div class="chart-card-inner">
+                            <canvas id="crimeChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Pending Cases -->
+                    <div class="chart-card" style="justify-content: center;">
+                        <div class="card-top-bar"></div>
+                        <div class="card-header-bar">
+                            <div class="card-header-left">
+                                <div class="card-icon"><i class="bi bi-hourglass-split"></i></div>
+                                <span class="card-title-text">Pending Cases</span>
+                            </div>
+                        </div>
+                        <div class="pending-display">
+                            <div class="pending-percentage" id="pendingPercent">0%</div>
+                            <div class="pending-label" id="pendingLabel">0 / 0 total cases</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        
+
+        // Notification Dropdown Toggle
+        const notificationBtn = document.getElementById('notification-btn');
+        const notificationDropdown = document.getElementById('notification-dropdown');
+
+        if (notificationBtn && notificationDropdown) {
+            notificationBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                notificationDropdown.style.display = notificationDropdown.style.display === 'none' ? 'block' : 'none';
+            });
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (notificationDropdown && !notificationDropdown.contains(e.target)) {
+                notificationDropdown.style.display = 'none';
+            }
+        });
+
+        // Sidebar Toggle Functionality
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggleBtn = document.getElementById('sidebar-toggle-btn');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('sidebar-open');
+            sidebarOverlay.classList.toggle('active');
+            document.body.style.overflow = sidebar.classList.contains('sidebar-open') ? 'hidden' : '';
+        }
+
+        sidebarToggleBtn.addEventListener('click', toggleSidebar);
+        sidebarOverlay.addEventListener('click', toggleSidebar);
+
+        if (window.innerWidth <= 992) {
+            document.querySelectorAll('.sidebar-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (sidebar.classList.contains('sidebar-open')) {
+                        toggleSidebar();
+                    }
+                });
+            });
+        }
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 992) {
+                sidebar.classList.remove('sidebar-open');
+                sidebarOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        const ctx = document.getElementById('crimeChart').getContext('2d');
+        let crimeChart;
+
+        const chartData = EJustice.getMonthlyChartData();
+        crimeChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: chartData.labels,
+                datasets: [{
+                    label: 'Cases',
+                    data: chartData.total,
+                    borderColor: '#D10000',
+                    backgroundColor: 'rgba(209, 0, 0, 0.1)',
+                    tension: 0.4,
+                    fill: true,
+                    pointBackgroundColor: '#D10000',
+                    pointBorderColor: '#1a1a1a',
+                    pointBorderWidth: 2,
+                    pointRadius: 4,
+                    pointHoverRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, grid: { color: 'rgba(226, 226, 226, 0.05)' }, ticks: { stepSize: 5, color: '#aaaaaa', font: { family: 'IBM Plex Mono', size: 10 } } },
+                    x: { grid: { display: false }, ticks: { color: '#aaaaaa', font: { family: 'IBM Plex Mono', size: 10 } } }
+                }
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+    document.querySelectorAll('[data-current-user-avatar]').forEach(img => {
+        const u = EJustice.getCurrentUser();
+        if (u && u.photo) img.src = u.photo;
+    });
+    
+            const users = EJustice.getUsers();
+            const reports = EJustice.getReports();
+            const citizens = users.filter(u => u.user_type === 'citizen').length;
+            const police = users.filter(u => u.user_type === 'police').length;
+            const solved = reports.filter(r => r.status === 'Closed').length;
+            const pending = reports.filter(r => r.status === 'Pending').length;
+            const pct = reports.length ? Math.round((pending / reports.length) * 100) : 0;
+
+            document.getElementById('statCitizen').textContent = citizens;
+            document.getElementById('statSolved').textContent = solved;
+            document.getElementById('statTotal').textContent = reports.length;
+            document.getElementById('statPolice').textContent = police;
+            document.getElementById('pendingPercent').textContent = pct + '%';
+            document.getElementById('pendingLabel').textContent = `${pending} / ${reports.length} total cases`;
+
+            const unverified = reports.filter(r => r.verification === 'unverified');
+            document.getElementById('crimeReportsBody').innerHTML = unverified.map(r => `
+                <tr>
+                    <td><a href="complaint-profile.html?id=${r.id}">#${r.id}</a></td>
+                    <td class="d-none d-md-table-cell"><a href="complaint-profile.html?id=${r.id}">${r.category}</a></td>
+                    <td><a href="complaint-profile.html?id=${r.id}">${r.types}</a></td>
+                    <td><a href="complaint-profile.html?id=${r.id}">${EJustice.formatDateTime(r.dateTime)}</a></td>
+                </tr>
+            `).join('') || '<tr><td colspan="4" style="text-align:center;color:var(--grey-dim);padding:20px;">All citizen complaints verified.</td></tr>';
+
+            const msgs = reports.filter(r => r.citizen_message && r.citizen_message.trim());
+            if (msgs.length > 0) document.getElementById('notifDot').style.display = 'block';
+            document.getElementById('notifList').innerHTML = msgs.map(m => `
+                <a href="complaint-profile.html?id=${m.id}"
+                    style="display: block; padding: 12px 16px; border-bottom: 1px solid var(--border); transition: background 0.2s;"
+                    onmouseover="this.style.background='var(--surface)'"
+                    onmouseout="this.style.background='transparent'">
+                    <div style="font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--red); margin-bottom: 4px;">Case #${m.id}</div>
+                    <div style="font-size: 0.85rem; color: var(--grey-mid); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${m.citizen_message}</div>
+                </a>
+            `).join('') || '<div style="padding: 16px; text-align: center; font-size: 0.85rem; color: var(--grey-dim);">No new messages</div>';
+        });
+    </script>
+</body>
+
+</html>

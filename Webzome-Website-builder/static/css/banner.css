@@ -1,0 +1,419 @@
+.banner-thumbnails-wrapper {
+  text-align: center;
+  margin: 20px 0;
+  overflow: visible;
+  width: 100%;
+}
+
+.banner-thumbnails {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  overflow: visible;
+}
+
+.thumbnail {
+  max-width: 120px;
+  padding: 5px 10px;
+  background: rgba(255,255,255,0.1);
+  border: 2px solid #fff;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.thumbnail .thumb-text {
+  display: block;
+  max-width: 100%;
+  font-size: 14px;
+  text-align: center;
+  word-wrap: break-word;
+}
+
+.thumbnail.active {
+  border: 2px solid #FF3399;
+  background: rgba(255, 51, 153, 0.3);
+}
+
+.thumbnail:hover {
+  transform: scale(1.05);
+}
+
+/* Close button inside thumbnail */
+.thumbnail .close-btn {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #FF3399;
+  border: none;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 14px;
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.thumbnail .close-btn:hover {
+  background: #ff0077;
+}
+
+/* Add slider button + count */
+.thumbnail-controls {
+  margin-top: 15px;
+}
+.add-btn {
+  padding: 8px 15px;
+  border: 2px solid #FF3399;
+  background: none;
+  color: #FF3399;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+.add-btn:hover {
+  background: #FF3399;
+  color: #fff;
+}
+
+#sliderCount {
+  margin-top: 10px;
+  color: #ccc;
+}
+
+.limit-note {
+  color: #ff4d4f;
+  font-size: 0.9rem;
+  margin-top: 6px;
+}
+
+
+.banner-customization-wrapper {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.section-header h2 {
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 0;
+  color: #fff;
+}
+
+.section-header h3 {
+  font-size: 1.2rem;
+  margin: 8px 0 0;
+  color: #ccc;
+  font-weight: normal;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(14px);
+  border-radius: 16px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 960px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  color: #fff;
+  position: relative;          /* anchor the absolute back-btn */
+  box-sizing: border-box;      /* padding doesn't add to width */
+  overflow: visible;           /* allow Summernote dropdowns to overflow */
+  margin-top: 10px;
+}
+
+.banner-form .form-group {
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.banner-settings {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: visible; /* allow Summernote dropdowns to overflow */
+}
+
+.banner-settings h4 {
+  margin-bottom: 1rem;
+}
+
+.banner-settings label {
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.banner-settings input[type="text"],
+.banner-settings textarea,
+.banner-settings select {
+  width: 100%;
+  padding: 0.5rem;
+  margin-top: 0.25rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  color: #fff;
+}
+
+/* Banner Help Icon */
+ .help-icon-inline {
+      display: inline-block;
+      margin-left: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      color: #007BFF;
+      border-radius: 50%;
+      border: 1px solid #007BFF;
+      padding: 0 6px;
+      line-height: 18px;
+      font-size: 14px;
+    }
+    .help-icon-inline:hover {
+      background-color: #007BFF;
+      color: #fff;
+    }
+    .info-popup-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+    .info-popup-overlay.active {
+      display: flex;
+    }
+    .info-popup-content {
+      background: linear-gradient(135deg, #3b0a54, #640f63);
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 400px;
+      width: 90%;
+    }
+    .info-popup-content a {
+      color: #007BFF;
+      text-decoration: underline;
+    }
+     .help-icon-inline {
+      display: inline-block;
+      margin-left: 8px;
+      width: 18px;
+      height: 18px;
+      background-color: #fff;
+      color: #333;
+      border-radius: 50%;
+      font-size: 14px;
+      text-align: center;
+      line-height: 18px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .banner-settings .form-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .banner-settings .form-group input[type="checkbox"] {
+      margin: 0;
+    }
+    
+.glass-card-header {
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  margin-top: 0 !important;
+  margin-bottom: 20px !important;
+  width: 100% !important;
+  position: relative !important;
+}
+
+.back-btn {
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  transform: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  cursor: pointer !important;
+  background: transparent !important;
+  border: 2px solid #FF3399 !important;
+  color: #FF3399 !important;
+  border-radius: 10px !important;
+  padding: 8px 18px !important;
+  font-weight: 600 !important;
+  font-size: 0.95rem !important;
+  text-decoration: none !important;
+  transition: all 0.3s ease !important;
+  margin: 0 !important;
+}
+
+.back-btn:hover {
+  background: #FF3399 !important;
+  color: #fff !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(255, 51, 153, 0.35) !important;
+}
+
+@media (max-width: 768px) {
+  .glass-card {
+    padding: 1.2rem;
+    position: relative;
+    margin-top: 10px;
+  }
+  .glass-card-header {
+    margin-top: 0 !important;
+    margin-bottom: 16px !important;
+  }
+  .back-btn {
+    padding: 6px 14px !important;
+    font-size: 0.9rem !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .glass-card {
+    padding: 1rem;
+    position: relative;
+    margin-top: 10px;
+  }
+  .glass-card-header {
+    margin-top: 0 !important;
+    margin-bottom: 14px !important;
+  }
+  .back-btn {
+    padding: 6px 14px !important;
+    font-size: 0.85rem !important;
+  } 
+}
+@media (max-width: 768px) {
+  .banner-customization-wrapper {
+    padding-bottom: 107px !important;
+    }  
+}
+
+/* Constrain Summernote editor to never overflow the card */
+.note-editor {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: visible !important; /* allow dropdowns to escape */
+}
+.note-editor .note-toolbar {
+  flex-wrap: wrap !important;
+  overflow: visible !important;
+}
+.note-editor.note-airframe .note-editing-area .note-editable,
+.note-editor.note-frame .note-editing-area .note-editable {
+    word-wrap: break-word;
+    overflow: auto;
+    padding: 10px;
+    background-color: white;
+}
+
+/* Restore underline inside Summernote editable content
+   (overrides the global `a { text-decoration: none }` from temp_search.css) */
+.note-editable u,
+.note-editable [style*="text-decoration: underline"],
+.note-editable [style*="text-decoration:underline"] {
+  text-decoration: underline !important;
+}
+
+/* Ensure Summernote toolbar buttons (rendered as <a> or <button>) are not
+   affected by global anchor/button resets */
+.note-editor .note-toolbar .note-btn {
+  text-decoration: none !important;
+}
+.note-editor .note-toolbar .note-btn:hover,
+.note-editor .note-toolbar .note-btn:focus {
+  text-decoration: none !important;
+}
+
+select,
+select option {
+  background-color: rgba(30, 30, 50, 0.9);
+  color: #f0f0f0;
+  border: none;
+  padding: 0.5rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: 'Segoe UI', sans-serif;
+  transition: background 0.3s ease;
+}
+
+select:focus {
+  outline: none;
+  box-shadow: 0 0 10px rgba(255, 0, 204, 0.5);
+}
+
+select option:hover {
+  background-color: #333;
+}
+
+label {
+  color: #e0e0ff;
+  font-weight: 500;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="color"] 
+{
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  padding: 0.5rem;
+  margin-top: 0.2rem;
+  transition: 0.3s;
+}
+
+input[type="color"] {
+    background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  padding: 0.5rem;
+  margin-top: 0.2rem;
+  transition: 0.3s;
+  width: 124px;
+  height: 35px;
+}
+
+input:focus {
+  outline: none;
+  box-shadow: 0 0 10px rgba(0, 204, 255, 0.5);
+}
+
+
+
+

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f0f23">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="MindCare">
+    <title>Mental Healthcare Chatbot</title>
+
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192x192.png">
+    <link rel="apple-touch-icon" href="./assets/icons/icon-192x192.png">
+
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" as="style">
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" as="font" crossorigin>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="./assets/css/chat.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="chat-container">
+            <!-- Emergency Banner -->
+            <div id="emergencyBanner" class="emergency-banner">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                If you're having thoughts of self-harm, please contact emergency services or a crisis helpline immediately.
+                <strong class="ms-2">You matter. Help is available.</strong>
+            </div>
+
+            <!-- Chat Header -->
+            <div class="chat-header">
+                <div class="header-content">
+                    <div class="header-left">
+                        <div class="header-avatar">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="header-info">
+                            <h1>MindCare Assistant</h1>
+                            <div class="status">
+                                <div class="status-dot"></div>
+                                <span id="activeUserName">Always here to listen</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="header-actions">
+                        <button type="button" id="clearChatBtn" class="clear-btn" title="Clear chat history">
+                            <i class="fas fa-trash-alt me-1"></i><span>Clear</span>
+                        </button>
+                        <a href="./index.html" id="logoutBtn" class="logout-btn">Logout</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Messages -->
+            <div id="chatMessages" class="chat-messages">
+                <div class="welcome-section">
+                    <div class="welcome-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h2 class="welcome-title">Welcome to MindCare</h2>
+                    <p class="welcome-subtitle">
+                        Your compassionate AI companion for mental wellness. I'm here to provide a safe space where you
+                        can express yourself freely and find support.
+                    </p>
+
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-heart"></i>
+                            </div>
+                            <h4>Safe Space</h4>
+                            <p>Confidential and judgment-free environment</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <h4>24/7 Support</h4>
+                            <p>Available whenever you need to talk</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <h4>Personalized</h4>
+                            <p>Tailored responses for your unique needs</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Typing Indicator -->
+            <div id="typingIndicator" class="typing-indicator">
+                <div class="typing-bubble">
+                    <div class="typing-dots">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suggestion Pills -->
+            <div class="suggestion-container" id="suggestionContainer">
+                <div class="suggestion-pills">
+                    <div class="suggestion-pill" onclick="sendSuggestion('I\'ve been feeling anxious and overwhelmed lately')">
+                        <i class="fas fa-cloud-rain me-1"></i>Feeling anxious
+                    </div>
+                    <div class="suggestion-pill" onclick="sendSuggestion('I\'m having trouble sleeping and it\'s affecting my daily life')">
+                        <i class="fas fa-moon me-1"></i>Sleep issues
+                    </div>
+                    <div class="suggestion-pill" onclick="sendSuggestion('I feel overwhelmed with work and life responsibilities')">
+                        <i class="fas fa-weight-hanging me-1"></i>Work stress
+                    </div>
+                    <div class="suggestion-pill" onclick="sendSuggestion('I need someone to talk to about my feelings')">
+                        <i class="fas fa-comments me-1"></i>Need to talk
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Input -->
+            <div class="chat-input-container">
+                <div class="input-wrapper">
+                    <textarea id="messageInput" class="message-input"
+                        placeholder="Share what's on your mind... I'm here to listen 💙" rows="1"
+                        onkeypress="handleKeyPress(event)" oninput="autoResize(this)"></textarea>
+
+                    <div class="input-buttons">
+                        <button id="cameraBtn" class="camera-btn" onmousedown="event.preventDefault()"
+                            onclick="toggleCamera()" title="Toggle emotion camera preview">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                        <button id="sendBtn" class="send-btn" onmousedown="event.preventDefault()"
+                            onclick="sendMessage()" title="Send message">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Camera Preview -->
+            <video id="cameraPreview" autoplay playsinline muted></video>
+            <div id="emotionLabel">Emotion: N/A</div>
+            <canvas id="cameraCanvas"></canvas>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="./assets/js/chat.js"></script>
+    <script src="./assets/js/pwa.js"></script>
+</body>
+</html>

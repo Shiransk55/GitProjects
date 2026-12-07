@@ -1,0 +1,223 @@
+/* Font enhancement */
+.domain-suffix {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-left: 1rem;
+  background: linear-gradient(90deg, #fff700, #33a0ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  white-space: nowrap;
+}
+
+/* Input wrapper update */
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 0 1rem;
+  height: 60px;
+  overflow: hidden;
+  flex-wrap: nowrap; /* prevent suffix from dropping down */
+}
+
+/* Input field */
+.input-wrapper input {
+  /*flex: 1;*/
+  padding: 12px;
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 1.2rem;
+  font-family: inherit;
+  outline: none;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.heroweb {
+  text-align: center;
+  font-size: 2rem; /* match .hero size */
+  font-weight: bold;
+  color: #fff; /* match .hero text color */
+  margin: 0 auto 25px;
+}
+
+.domain-suffix {
+  flex-shrink: 0;
+}
+
+.input-wrapper input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+  font-style: italic;
+}
+
+/* Section centering remains the same */
+.domain-setup-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 5rem;
+}
+@media (max-width: 426px){
+  .domain-setup-wrapper {
+    padding: 1rem;
+  }
+  .hero{
+    margin-top: 0;
+    padding: 0.5rem 0;
+  }
+}
+@media (min-width: 427px) and (max-width: 768px) {
+    .domain-setup-wrapper {
+        padding: 5rem 5rem 0 5rem;
+    }
+    .section-settings-wrapper {
+        padding: 0 1rem 2rem 1rem !important;
+    }
+    .hero {
+      margin-top: 0rem;
+      padding: 1rem 1rem;
+    }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+    .domain-setup-wrapper {
+        padding: 5rem 5rem 0 5rem;
+    }
+    .section-settings-wrapper {
+        padding: 0 1rem 2rem 1rem !important;
+    }
+    .hero {
+      margin-top: 0rem;
+      padding: 1rem 1rem;
+    }
+}
+@media (min-width: 1025px) and (max-width: 1440px) {
+    .domain-setup-wrapper {
+        padding: 5rem 5rem 0 5rem;
+    }
+    .section-settings-wrapper {
+        padding: 0 1rem 2rem 1rem !important;
+    }
+    .hero {
+      margin-top: 0rem;
+      padding: 1rem 1rem;
+    }
+}
+@media (min-width: 1441px) and (max-width: 2560px) {
+    .domain-setup-wrapper {
+        padding: 5rem 5rem 0 5rem;
+    }
+    .section-settings-wrapper {
+        padding: 0 1rem 2rem 1rem !important;
+    }
+    .hero {
+      margin-top: 0rem;
+      padding: 1rem 1rem;
+    }
+}
+
+.domain-setup {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 2.5rem;
+  max-width: 600px;
+  width: 100%;
+  backdrop-filter: blur(10px);
+  color: white;
+  box-shadow: 0 0 30px rgba(255, 0, 128, 0.2);
+}
+
+/* Button */
+.next-button {
+  margin-top: 1rem;
+  padding: 0.8rem 2.5rem;
+  background: linear-gradient(135deg, #ff00cc, #3333ff);
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-weight: bold;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  align-self: center;
+  position: relative;
+  left: 393px;
+}
+
+.next-button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #ff33cc, #4b4bff);
+}
+
+.next-button:disabled {
+  background: linear-gradient(135deg, #555, #333);
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.next-button:disabled:hover {
+  transform: none;
+  background: linear-gradient(135deg, #555, #333);
+}
+
+@media(max-width:768px){
+  .next-button{
+      left: 50px; 
+  }
+  
+ .domain-suffix {
+    font-size: 0.65rem;
+    margin-left: 0.5rem;
+  }
+  .input-wrapper input {
+    font-size: 1rem;
+  }
+    
+}
+
+/* Search bar styling */
+.list-search-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin: 10px 0 20px auto;
+  width: 300px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.list-search-bar input {
+  flex: 1;
+  padding: 10px 15px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 1rem;
+}
+
+.list-search-bar input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+  font-style: italic;
+}
+
+.list-search-bar button {
+  background: linear-gradient(135deg, #ff00cc, #3333ff);
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease;
+}
+
+.list-search-bar button:hover {
+  background: linear-gradient(135deg, #ff33cc, #4b4bff);
+}
+

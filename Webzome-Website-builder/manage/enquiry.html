@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Webzome – Manage Enquiry</title>
+  <link rel="stylesheet" href="../static/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../static/css/all.min.css">
+  <link rel="stylesheet" href="../static/css/temp_search.css" />
+  <link rel="stylesheet" href="../static/css/enquiry.css" />
+  <link rel="stylesheet" href="../static/css/banner.css" />
+  <link rel="stylesheet" href="../static/css/serene.css" />
+  <link rel="stylesheet" href="../static/css/responsive.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-lite.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="../index.html" style="text-decoration:none;"><h1 class="logo">Webzome</h1></a>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../dashboard.html">Dashboard</a></li>
+        <li><a href="../subscription.html">Subscription</a></li>
+        <li><a href="../index.html" class="logout-nav-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div id="toastMsg" style="
+    display:none;position:fixed;top:20px;right:20px;z-index:9999;
+    padding:12px 20px;border-radius:8px;font-size:14px;color:#fff;
+    background:#28a745;box-shadow:0 4px 15px rgba(0,0,0,0.2);
+    transition:opacity .3s ease;">
+  </div>
+
+  <section class="enquiry-edit-wrapper">
+    <div class="section-header">
+      <h2>Manage Enquiry</h2>
+      <h3 id="domainHeader">mybrand.webzome.com</h3>
+    </div>
+
+    <div class="glass-card englass">
+      <div class="glass-card-header">
+        <button type="button" onclick="goBack()" class="back-btn">
+          <i class="fas fa-arrow-left"></i> Back
+        </button>
+      </div>
+
+      <form id="enquiryForm" class="enquiry-form" onsubmit="return false;">
+        <div class="form-group">
+          <label for="enquiryTitle">Title</label>
+          <input type="text" id="enquiryTitle" name="enquiryTitle" placeholder="Enter Enquiry Section Title" />
+        </div>
+
+        <div class="form-group">
+          <label for="enquiryDescription">Description</label>
+          <textarea id="enquiryDescription" name="enquiryDescription" rows="4" placeholder="Enter enquiry section description..."></textarea>
+        </div>
+      </form>
+
+      <div class="field-settings">
+        <h4>Form Fields</h4>
+        <table class="field-table">
+          <thead>
+            <tr>
+              <th>Fields</th>
+              <th>Publish</th>
+              <th>Required</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Name</td>
+              <td><input type="checkbox" id="showName" checked></td>
+              <td><input type="checkbox" id="requireName" checked></td>
+            </tr>
+            <tr>
+              <td>Phone</td>
+              <td><input type="checkbox" id="showPhone" checked></td>
+              <td><input type="checkbox" id="requirePhone" checked></td>
+            </tr>
+            <tr>
+              <td>Email id</td>
+              <td><input type="checkbox" id="showEmail" checked></td>
+              <td><input type="checkbox" id="requireEmail" checked></td>
+            </tr>
+            <tr>
+              <td>Message</td>
+              <td><input type="checkbox" id="showMessage" checked></td>
+              <td><input type="checkbox" id="requireMessage" checked></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <form id="emailSettingsForm" class="enquiry-form email-settings" onsubmit="return false;"
+            style="margin-top:18px; border-top:1px solid rgba(0,0,0,0.06); padding-top:18px;">
+        <h4>Email Settings</h4>
+
+        <div class="form-group">
+          <label for="defaultEmail">Default Email id</label>
+          <input type="email" id="defaultEmail" name="defaultEmail" placeholder="default@yourdomain.com" />
+        </div>
+
+        <div class="form-group">
+          <label for="fromEmail">From</label>
+          <input type="email" id="fromEmail" name="fromEmail" placeholder="from@yourdomain.com" />
+        </div>
+
+        <div class="form-group">
+          <label for="toEmails">To <small style="font-weight:400;">(required — multiple allowed, separate with comma)</small></label>
+          <input type="text" id="toEmails" name="toEmails" placeholder="user1@domain.com, user2@domain.com" />
+        </div>
+
+        <div class="form-group">
+          <label for="ccEmails">CC <small style="font-weight:400; color:#666;">(optional — multiple allowed)</small></label>
+          <input type="text" id="ccEmails" name="ccEmails" placeholder="cc1@domain.com, cc2@domain.com" />
+        </div>
+
+        <div class="form-group">
+          <label for="bccEmails">BCC <small style="font-weight:400; color:#666;">(optional — multiple allowed)</small></label>
+          <input type="text" id="bccEmails" name="bccEmails" placeholder="bcc1@domain.com, bcc2@domain.com" />
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-bottom">
+        <span>Copyright © 2007-<span id="year"></span> SCOPE INDIA &amp; SUFFIX E SOLUTIONS PRIVATE LIMITED All Rights Reserved.</span>
+        <span>|</span>
+        <a href="#" class="footer-link">Privacy Policy</a>
+        <span>|</span>
+        <a href="#" class="footer-link">Blog</a>
+        <div class="help-button" onclick="openHelpModal()">
+          <svg class="help-icon" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/>
+          </svg>
+          Help
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="helpModal" onclick="closeHelpModal(event)">
+    <div class="help-modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2 class="modal-title">How can we help you?</h2>
+        <div class="close-button" onclick="closeHelpModal()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+          </svg>
+        </div>
+      </div>
+      <form id="helpForm" onsubmit="submitHelpForm(event)">
+        <div class="form-group"><label class="form-label" for="helpName">Name</label><input type="text" id="helpName" name="name" class="form-input" placeholder="Enter your name" required></div>
+        <div class="form-group"><label class="form-label" for="helpEmail">Email</label><input type="email" id="helpEmail" name="email" class="form-input" placeholder="Enter your email" required></div>
+        <div class="form-group"><label class="form-label" for="helpMessage">Message</label><textarea id="helpMessage" name="message" class="form-textarea" placeholder="How can we help you?" required></textarea></div>
+        <button type="submit" class="submit-button">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-lite.min.js"></script>
+  <script src="../static/assets/js/demo-store.js"></script>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const domain = WebzomeDemo.getCurrentDomain();
+    document.getElementById('domainHeader').textContent = domain.domain_name + '.webzome.com';
+
+    function goBack() {
+      window.location.href = `../menu-order.html?domain=${domain.id}`;
+    }
+
+    document.getElementById("hamburger").addEventListener("click", () => {
+      document.getElementById("navLinks").classList.toggle("show");
+      document.getElementById("hamburger").classList.toggle("active");
+    });
+
+    function openHelpModal() { document.getElementById('helpModal').classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeHelpModal(event) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById('helpModal').classList.remove('active');
+      document.body.style.overflow = 'auto';
+      document.getElementById('helpForm').reset();
+    }
+    function submitHelpForm(event) { event.preventDefault(); alert("Thank you for your message! We'll get back to you soon."); closeHelpModal(); }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeHelpModal(); });
+
+    let saveTimer = null;
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toastMsg');
+      toast.textContent = msg;
+      toast.style.background = isError ? '#e74c3c' : '#28a745';
+      toast.style.display = 'block';
+      toast.style.opacity = '1';
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => { toast.style.display = 'none'; }, 300);
+      }, 2500);
+    }
+
+    function scheduleSave() {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        WebzomeDemo.updateDomain(domain.id, d => {
+          d.sections.enquiry = {
+            title: document.getElementById('enquiryTitle').value.trim(),
+            description: $('#enquiryDescription').summernote('code'),
+            showName: document.getElementById('showName').checked,
+            requireName: document.getElementById('requireName').checked,
+            showPhone: document.getElementById('showPhone').checked,
+            requirePhone: document.getElementById('requirePhone').checked,
+            showEmail: document.getElementById('showEmail').checked,
+            requireEmail: document.getElementById('requireEmail').checked,
+            showMessage: document.getElementById('showMessage').checked,
+            requireMessage: document.getElementById('requireMessage').checked,
+            defaultEmail: document.getElementById('defaultEmail').value.trim(),
+            fromEmail: document.getElementById('fromEmail').value.trim(),
+            toEmails: document.getElementById('toEmails').value.trim(),
+            ccEmails: document.getElementById('ccEmails').value.trim(),
+            bccEmails: document.getElementById('bccEmails').value.trim()
+          };
+        });
+        showToast('Saved successfully!');
+      }, 600);
+    }
+
+    $(document).ready(function () {
+      const enq = domain.sections.enquiry;
+      document.getElementById('enquiryTitle').value = enq.title || '';
+      document.getElementById('defaultEmail').value = enq.defaultEmail || '';
+      document.getElementById('fromEmail').value = enq.fromEmail || '';
+      document.getElementById('toEmails').value = enq.toEmails || '';
+      document.getElementById('ccEmails').value = enq.ccEmails || '';
+      document.getElementById('bccEmails').value = enq.bccEmails || '';
+
+      const checkIds = ['showName', 'requireName', 'showPhone', 'requirePhone', 'showEmail', 'requireEmail', 'showMessage', 'requireMessage'];
+      checkIds.forEach(id => {
+        document.getElementById(id).checked = !!enq[id];
+        document.getElementById(id).addEventListener('change', scheduleSave);
+      });
+
+      $('#enquiryDescription').summernote({
+        placeholder: 'Type the description here...',
+        tabsize: 2,
+        height: 200,
+        toolbar: [
+          ['style', ['bold', 'italic', 'underline', 'clear']],
+          ['font', ['strikethrough', 'superscript', 'subscript']],
+          ['color', ['forecolor', 'backcolor']],
+          ['para', ['ul', 'ol', 'paragraph']],
+          ['insert', ['link']],
+          ['view', ['codeview']]
+        ],
+        callbacks: { onChange: scheduleSave }
+      });
+      $('#enquiryDescription').summernote('code', enq.description || '');
+
+      ['enquiryTitle', 'defaultEmail', 'fromEmail', 'toEmails', 'ccEmails', 'bccEmails'].forEach(id => {
+        document.getElementById(id).addEventListener('input', scheduleSave);
+      });
+    });
+  </script>
+</body>
+</html>

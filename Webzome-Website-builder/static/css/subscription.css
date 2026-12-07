@@ -1,0 +1,980 @@
+/* ============================================================
+   subscription.css
+   Styles specific to the Subscription Plans page.
+   Assumes style.css, serene.css, responsive.css are loaded.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+
+/* ── CSS variables scoped to this page ── */
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --text-dim: rgba(255, 255, 255, 0.6);
+  --strike: #ff6b6b;
+  --accent: #667eea;
+  --accent2: #764ba2;
+}
+
+/* ── Page wrapper ── */
+.subs-page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 60px 20px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── Background layers (fixed, full-page) ──
+   .bg-grid  uses .grid-background logic from style.css but needs
+   position:fixed and a slightly different opacity — not available there */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.12) 1px, transparent 0);
+  background-size: 50px 50px;
+  animation: gridMove 20s linear infinite;
+}
+
+.bg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100px 100px;
+  animation: overlayMove 30s linear infinite reverse;
+}
+
+/* ── Page header ── */
+.page-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.page-header h1 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, #8a2be2 0%, #da70d6 30%, #ff69b4 60%, #4169e1 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 4s ease-in-out infinite;
+  line-height: 1.1;
+}
+/* gradientShift keyframe already defined in style.css — not repeated here */
+
+.page-header p {
+  color: var(--text-dim);
+  font-size: 1rem;
+  margin-top: 10px;
+  max-width: 500px;
+  margin-inline: auto;
+}
+
+/* ── Plans grid ── */
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  justify-content: center;
+}
+
+/* ── Plan card ── */
+.plan-card {
+  position: relative;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 36px 26px 32px;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(14px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  animation: fadeSlideUp 0.5s ease both;
+  overflow: hidden;
+}
+
+.plan-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.plan-card:nth-child(1) { animation-delay: 0.05s; }
+.plan-card:nth-child(2) { animation-delay: 0.15s; }
+.plan-card:nth-child(3) { animation-delay: 0.25s; }
+.plan-card:nth-child(4) { animation-delay: 0.35s; }
+
+.plan-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(102, 126, 234, 0.15), 0 0 0 1px rgba(102, 126, 234, 0.2);
+  border-color: rgba(102, 126, 234, 0.3);
+}
+
+/* ── Free Plan card ── */
+.plan-card.free-plan-card {
+  border-color: rgba(6, 182, 212, 0.35);
+  background: rgba(6, 182, 212, 0.03);
+}
+
+.plan-card.free-plan-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(6, 182, 212, 0.18), 0 0 0 1px rgba(6, 182, 212, 0.35);
+  border-color: rgba(6, 182, 212, 0.5);
+}
+
+.plan-card.free-plan-card .offer-price {
+  background: linear-gradient(45deg, #06b6d4, #3b82f6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0 10px rgba(6, 182, 212, 0.3));
+}
+
+.plan-card.free-plan-card .plan-btn:not(.is-current):not(.is-disabled) {
+  background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+}
+
+.plan-card.free-plan-card .plan-btn:not(.is-current):not(.is-disabled):hover {
+  box-shadow: 0 8px 25px rgba(6, 182, 212, 0.35);
+}
+
+/* ── Popular card ── */
+.plan-card.popular {
+  border-color: rgba(233, 30, 99, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 1px rgba(233, 30, 99, 0.25), 0 0 40px rgba(233, 30, 99, 0.08);
+}
+
+.plan-card.popular:hover {
+  box-shadow: 0 20px 50px rgba(233, 30, 99, 0.2), 0 0 0 1px rgba(233, 30, 99, 0.4);
+}
+
+/* ── Current Active Card ── */
+.plan-card.current {
+  border-color: rgba(16, 185, 129, 0.5);
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.3), 0 0 35px rgba(16, 185, 129, 0.12);
+}
+
+.plan-card.current:hover {
+  box-shadow: 0 20px 50px rgba(16, 185, 129, 0.2), 0 0 0 1px rgba(16, 185, 129, 0.4);
+}
+
+/* ── Badges ── */
+.popular-badge, .free-badge, .current-badge {
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 18px;
+  border-radius: 0 0 12px 12px;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.popular-badge {
+  background: linear-gradient(45deg, #e91e63, #9c27b0);
+  box-shadow: 0 4px 14px rgba(233, 30, 99, 0.35);
+}
+
+.free-badge {
+  background: linear-gradient(45deg, #06b6d4, #3b82f6);
+  box-shadow: 0 4px 14px rgba(6, 182, 212, 0.35);
+}
+
+.current-badge {
+  background: linear-gradient(45deg, #059669, #10b981);
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ── Card internals ── */
+.plan-name {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 6px;
+  margin-top: 10px;
+}
+
+.plan-duration {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  margin-bottom: 22px;
+  letter-spacing: 0.02em;
+}
+
+/* ── Pricing block ── */
+.plan-card .pricing-block {
+  margin-bottom: 24px;
+}
+
+.actual-price-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.price-type-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-dim);
+}
+
+.price-type-label.offer-label {
+  display: block;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 2px;
+}
+
+.plan-card .original-price {
+  font-size: 0.95rem;
+  color: var(--strike);
+  opacity: 0.85;
+  font-weight: 500;
+  position: relative;
+  display: inline-block;
+}
+
+.plan-card .original-price::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 1.5px;
+  background: #f43f5e;
+  transform: translateY(-50%) scaleX(1);
+}
+
+.offer-price-row {
+  margin: 4px 0 10px;
+}
+
+.offer-price {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: clamp(2rem, 5vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(45deg, #e91e63, #9c27b0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 8px rgba(233, 30, 99, 0.25));
+}
+
+.plan-card.popular .offer-price {
+  background: linear-gradient(45deg, #ff69b4, #a020f0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0 12px rgba(255, 105, 180, 0.35));
+}
+
+.saved-price-row {
+  margin-top: 6px;
+}
+
+.price-sub {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  margin-top: 4px;
+}
+
+/* ── Card divider ── */
+.card-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  margin-bottom: 22px;
+}
+
+/* ── Features list ──
+   NOTE: .features exists in style.css/responsive.css for the landing page
+   sections. .features-list is a new distinct class for plan cards. */
+.features-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 28px;
+  flex: 1;
+}
+
+.features-list li {
+  font-size: 0.87rem;
+  color: rgba(255, 255, 255, 0.75);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.features-list li::before {
+  content: '⬤';
+  font-size: 0.45rem;
+  color: #a533ff;
+  flex-shrink: 0;
+}
+
+/* ── Plan CTA button ──
+   NOTE: .submit-btn in style.css is similar but is 100% width, input-scoped.
+   .plan-btn reuses the same gradient + shimmer pattern as a distinct class. */
+.plan-btn {
+  display: block;
+  width: 100%;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.plan-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+  transition: left 0.5s ease;
+}
+
+.plan-btn:hover::before { left: 100%; }
+
+.plan-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.35);
+}
+
+.plan-card.popular .plan-btn {
+  background: linear-gradient(135deg, #e91e63 0%, #9c27b0 100%);
+}
+
+.plan-card.popular .plan-btn:hover {
+  box-shadow: 0 8px 25px rgba(233, 30, 99, 0.35);
+}
+
+.plan-btn.is-current {
+  background: rgba(16, 185, 129, 0.16) !important;
+  border: 1px solid rgba(16, 185, 129, 0.45) !important;
+  color: #34d399 !important;
+  cursor: default !important;
+  pointer-events: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.plan-btn.is-disabled {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: rgba(255, 255, 255, 0.4) !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* ── Savings pill ── */
+.savings-pill {
+  display: inline-block;
+  margin-top: 8px;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  color: #22c55e;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+}
+
+/* ── Free trial footer note ── */
+.free-trial-note {
+  margin-top: 44px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  max-width: 480px;
+  line-height: 1.7;
+}
+
+.free-trial-note a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* ── Keyframe animations not in existing CSS ── */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeSlideDown {
+  from { opacity: 0; transform: translateY(-14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .subs-page { padding: 40px 16px 60px; }
+  .page-header { margin-bottom: 32px; }
+  .plans-grid,
+  .plans-grid.plans-grid-3,
+  .plans-grid.plans-grid-4 {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 859px) {
+  .plans-grid,
+  .plans-grid.plans-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 680px;
+    gap: 20px;
+    margin-inline: auto;
+  }
+
+  /* When 3 cards are displayed on 2-col tablet, center the 3rd card */
+  .plans-grid.plans-grid-3,
+  .plans-grid:has(> .plan-card:nth-child(3):last-child) {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 680px;
+    gap: 20px;
+    margin-inline: auto;
+  }
+  .plans-grid.plans-grid-3 > .plan-card:nth-child(3),
+  .plans-grid:has(> .plan-card:nth-child(3):last-child) > .plan-card:nth-child(3) {
+    grid-column: 1 / -1;
+    max-width: 330px;
+    justify-self: center;
+    width: 100%;
+  }
+}
+
+@media (min-width: 860px) and (max-width: 1023px) {
+  .plans-grid,
+  .plans-grid.plans-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 680px;
+    gap: 20px;
+    margin-inline: auto;
+  }
+
+  .plans-grid.plans-grid-3,
+  .plans-grid:has(> .plan-card:nth-child(3):last-child) {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 960px;
+    gap: 18px;
+    margin-inline: auto;
+  }
+  .plans-grid.plans-grid-3 > .plan-card,
+  .plans-grid:has(> .plan-card:nth-child(3):last-child) > .plan-card {
+    padding: 30px 18px 26px;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1439px) {
+  /* 4 Cards (New users with Starter Pack) */
+  .plans-grid,
+  .plans-grid.plans-grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 1240px;
+    gap: 18px;
+    margin-inline: auto;
+  }
+  .plans-grid.plans-grid-4 .plan-card,
+  .plans-grid:has(> .plan-card:nth-child(4)) .plan-card {
+    padding: 32px 20px 28px;
+  }
+
+  /* 3 Cards (Normal users) */
+  .plans-grid.plans-grid-3,
+  .plans-grid:not(:has(> .plan-card:nth-child(4))) {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 1060px;
+    gap: 24px;
+    margin-inline: auto;
+  }
+  .plans-grid.plans-grid-3 .plan-card,
+  .plans-grid:not(:has(> .plan-card:nth-child(4))) .plan-card {
+    padding: 36px 26px 32px;
+  }
+
+  .offer-price {
+    font-size: clamp(1.8rem, 2.2vw, 2.4rem);
+  }
+  .plan-name {
+    font-size: 1.15rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .subs-page {
+    padding: 50px 80px 100px;
+    justify-content: flex-start;
+  }
+
+  /* 4 Cards */
+  .plans-grid,
+  .plans-grid.plans-grid-4 {
+    max-width: min(1560px, 92vw);
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    margin-inline: auto;
+  }
+
+  /* 3 Cards */
+  .plans-grid.plans-grid-3,
+  .plans-grid:not(:has(> .plan-card:nth-child(4))) {
+    max-width: min(1200px, 86vw);
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-inline: auto;
+  }
+
+  .plan-card {
+    padding: 44px 32px 40px;
+  }
+
+  .page-header h1 {
+    font-size: clamp(3rem, 4vw, 5rem);
+  }
+
+  .page-header p {
+    font-size: 1.1rem;
+    max-width: 640px;
+  }
+
+  .page-header {
+    margin-bottom: 60px;
+  }
+
+  .features-list li {
+    font-size: 1rem;
+    gap: 12px;
+  }
+
+  .offer-price {
+    font-size: clamp(2.6rem, 3.2vw, 3.4rem);
+  }
+
+  .plan-btn {
+    padding: 16px 24px;
+    font-size: 1.05rem;
+  }
+
+  .free-trial-note {
+    font-size: 0.95rem;
+    max-width: 640px;
+    margin-top: 60px;
+  }
+}
+
+@media (min-width: 1920px) {
+  /* 4 Cards */
+  .plans-grid,
+  .plans-grid.plans-grid-4 {
+    max-width: min(1800px, 90vw);
+    grid-template-columns: repeat(4, 1fr);
+    gap: 36px;
+    margin-inline: auto;
+  }
+
+  /* 3 Cards */
+  .plans-grid.plans-grid-3,
+  .plans-grid:not(:has(> .plan-card:nth-child(4))) {
+    max-width: min(1380px, 82vw);
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-inline: auto;
+  }
+
+  .plan-card {
+    padding: 52px 44px 48px;
+  }
+
+  .offer-price {
+    font-size: clamp(3.2rem, 3.5vw, 4.4rem);
+  }
+}
+
+@media (min-width: 2560px) {
+  .subs-page {
+    padding: 120px 120px 140px;
+  }
+
+  /* 4 Cards */
+  .plans-grid,
+  .plans-grid.plans-grid-4 {
+    max-width: min(2200px, 86vw);
+    grid-template-columns: repeat(4, 1fr);
+    gap: 52px;
+    margin-inline: auto;
+  }
+
+  /* 3 Cards */
+  .plans-grid.plans-grid-3,
+  .plans-grid:not(:has(> .plan-card:nth-child(4))) {
+    max-width: min(1680px, 75vw);
+    grid-template-columns: repeat(3, 1fr);
+    gap: 52px;
+    margin-inline: auto;
+  }
+
+  .plan-card {
+    padding: 64px 56px 60px;
+    border-radius: 28px;
+  }
+
+  .page-header h1 { font-size: 6rem; }
+  .page-header p  { font-size: 1.3rem; max-width: 800px; }
+
+  .features-list li { font-size: 1.15rem; }
+  .plan-name        { font-size: 1.6rem; }
+  .plan-duration    { font-size: 1rem; }
+  .offer-price      { font-size: 5rem; }
+  .plan-btn         { padding: 20px 28px; font-size: 1.2rem; }
+
+  .free-trial-note {
+    font-size: 1.1rem;
+    max-width: 800px;
+  }
+}
+
+/* ============================================================
+   CHECKOUT STATUS MODAL
+   ============================================================ */
+
+/* Overlay */
+.checkout-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 5, 20, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 20px;
+  animation: overlayFadeIn 0.3s ease both;
+}
+
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Card */
+.checkout-modal-card {
+  position: relative;
+  background: rgba(18, 10, 40, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 48px 40px 40px;
+  max-width: 440px;
+  width: 100%;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 40px 80px rgba(0, 0, 0, 0.6),
+    0 0 60px rgba(102, 50, 220, 0.12);
+  opacity: 0;
+  transform: translateY(32px) scale(0.96);
+  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.checkout-modal-card.modal-card-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Inner state containers */
+.modal-state {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0;
+}
+
+/* ── Icon wrappers ── */
+.modal-icon-wrap {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  position: relative;
+}
+
+/* Success ring */
+.success-icon-wrap {
+  background: rgba(34, 197, 94, 0.08);
+  border: 2px solid rgba(34, 197, 94, 0.3);
+  box-shadow: 0 0 32px rgba(34, 197, 94, 0.15);
+}
+
+/* Animated SVG checkmark */
+.checkmark-svg {
+  width: 52px;
+  height: 52px;
+}
+
+.checkmark-circle {
+  stroke: #22c55e;
+  stroke-width: 2.5;
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  stroke-miterlimit: 10;
+  animation: strokeDraw 0.6s cubic-bezier(0.65, 0, 0.45, 1) 0.2s forwards;
+}
+
+.checkmark-check {
+  stroke: #22c55e;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: strokeDraw 0.4s ease 0.75s forwards;
+}
+
+@keyframes strokeDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Failed ring */
+.failed-icon-wrap {
+  background: rgba(239, 68, 68, 0.08);
+  border: 2px solid rgba(239, 68, 68, 0.3);
+  box-shadow: 0 0 32px rgba(239, 68, 68, 0.15);
+  animation: iconPulseRed 2s ease-in-out 0.5s infinite;
+}
+
+@keyframes iconPulseRed {
+  0%, 100% { box-shadow: 0 0 32px rgba(239, 68, 68, 0.15); }
+  50%       { box-shadow: 0 0 44px rgba(239, 68, 68, 0.28); }
+}
+
+/* X icon made from CSS spans */
+.x-icon {
+  position: relative;
+  width: 32px;
+  height: 32px;
+}
+
+.x-line {
+  display: block;
+  position: absolute;
+  width: 32px;
+  height: 3px;
+  background: #ef4444;
+  border-radius: 3px;
+  top: 50%;
+  left: 0;
+  transform-origin: center;
+}
+
+.x-line-left  {
+  transform: translateY(-50%) rotate(45deg);
+  animation: xLineIn 0.35s ease 0.3s both;
+}
+.x-line-right {
+  transform: translateY(-50%) rotate(-45deg);
+  animation: xLineIn 0.35s ease 0.45s both;
+}
+
+@keyframes xLineIn {
+  from { opacity: 0; transform: translateY(-50%) rotate(var(--r, 45deg)) scaleX(0); }
+  to   { opacity: 1; transform: translateY(-50%) rotate(var(--r, 45deg)) scaleX(1); }
+}
+
+.x-line-left  { --r: 45deg; }
+.x-line-right { --r: -45deg; }
+
+/* ── Text ── */
+.modal-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  margin-bottom: 10px;
+}
+
+.success-title {
+  background: linear-gradient(135deg, #22c55e, #4ade80);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.failed-title {
+  background: linear-gradient(135deg, #ef4444, #f97316);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.modal-subtitle {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 18px;
+  max-width: 320px;
+  margin-inline: auto;
+}
+
+/* Plan badge pill */
+.modal-plan-badge {
+  display: none;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.15), rgba(118, 75, 162, 0.15));
+  border: 1px solid rgba(102, 126, 234, 0.3);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 6px 18px;
+  border-radius: 50px;
+  margin-bottom: 18px;
+}
+
+/* Divider */
+.modal-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  margin: 8px 0 20px;
+}
+
+/* Redirect countdown text */
+.modal-redirect-msg {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.45);
+  margin-bottom: 12px;
+}
+
+.countdown-num {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Progress bar */
+.modal-progress-bar-wrap {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+
+.modal-progress-bar {
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #22c55e, #4ade80);
+}
+
+.modal-progress-bar.failed-bar {
+  background: linear-gradient(90deg, #ef4444, #f97316);
+}
+
+/* CTA buttons */
+.modal-cta-btn {
+  display: inline-block;
+  width: 100%;
+  padding: 14px 24px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+.success-cta {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(34, 197, 94, 0.25);
+}
+
+.success-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(34, 197, 94, 0.35);
+  color: #fff;
+  text-decoration: none;
+}
+
+.failed-cta {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(249, 115, 22, 0.15));
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.failed-cta:hover {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.25), rgba(249, 115, 22, 0.25));
+  transform: translateY(-2px);
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .checkout-modal-card {
+    padding: 36px 24px 30px;
+    border-radius: 18px;
+  }
+
+  .modal-title {
+    font-size: 1.45rem;
+  }
+
+  .modal-icon-wrap {
+    width: 70px;
+    height: 70px;
+  }
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Redirecting... - e Justice System</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *{box-sizing:border-box;margin:0;padding:0;}
+        body{background:#0c0c0c;min-height:100vh;display:flex;align-items:center;justify-content:center;}
+    </style>
+    <script src="assets/js/app.js"></script>
+</head>
+<body>
+<script>
+    Swal.fire({
+        title: 'Success!',
+        text: "Report Updated Successfully.",
+        icon: 'success',
+        confirmButtonText: 'Continue',
+        confirmButtonColor: '#D10000',
+        background: '#1a1a1a',
+        color: 'rgb(226,226,226)',
+        iconColor: '#28a745',
+        customClass: {
+            popup: 'ejs-popup',
+            title: 'ejs-title',
+            confirmButton: 'ejs-confirm'
+        }
+    }).then(() => {
+        window.location.href = "admin-dashboard.html";
+    });
+</script>
+</body>
+</html>

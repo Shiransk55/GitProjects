@@ -1,0 +1,65 @@
+.domain-setup {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 2rem;
+  margin: 2rem auto;
+  backdrop-filter: blur(10px);
+  color: white;
+  box-shadow: 0 0 20px rgba(255, 0, 128, 0.2);
+}
+
+.setup-title {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  color: #fff;
+}
+
+#setupForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+#setupForm .form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+#setupForm label {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #ccc;
+}
+
+#setupForm input {
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 1rem;
+  backdrop-filter: blur(5px);
+}
+
+#setupForm input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.next-button {
+  margin-top: 1rem;
+  padding: 0.8rem 2rem;
+  background: linear-gradient(135deg, #ff00cc, #3333ff);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  align-self: center;
+}
+
+.next-button:hover {
+  background: linear-gradient(135deg, #ff33cc, #4b4bff);
+}

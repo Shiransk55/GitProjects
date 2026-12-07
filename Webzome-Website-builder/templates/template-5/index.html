@@ -1,0 +1,693 @@
+<!-- template-5 -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Design & Development</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+  <link rel="stylesheet" href="css/all.min.css">
+  <link rel="stylesheet" href="style5.css" />
+  <style>
+    .error-msg {
+      color: #ff4d4d;
+      font-size: 0.85rem;
+      margin-top: 4px;
+      display: block;
+    }
+
+    .form-group input.error,
+    .form-group textarea.error {
+      border-color: #ff4d4d !important;
+    }
+  </style>
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="100" tabindex="0">
+
+  <!-- Navbar -->
+  <nav id="navbar" class="navbar navbar-expand-lg fixed-top glass-navbar">
+    <div class="container">
+      <a class="navbar-brand text-white fw-bold" href="#">MyWebsite</a>
+
+      <!-- <a class="navbar-brand" href="#">-->
+      <!--<img src="images/logo.PNG" alt="Logo" height="40">-->
+      <!--</a>-->
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navContent">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="#photos">Photos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#videos">Videos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact Us</a></li>
+        </ul>
+        <a href="assets/Our Solar System.pdf" download
+          class="btn brous btn-success rounded-pill me-3 d-flex align-items-center px-3"
+          style="background: linear-gradient(to right, #ecdd38, #573f09); border: none;">
+          <i class="fas fa-download me-2"></i> Brochure
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== Hero Section ===== -->
+  <section id="home" class="hero-section text-white text-center">
+    <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-touch="true">
+
+      <div class="carousel-inner">
+
+        <!-- Slide 1 -->
+        <div class="carousel-item active d-flex align-items-center justify-content-center">
+          <img src="images/goldban.jpg" class="carousel-bg-image" alt="Team designing website">
+          <div class="carousel-overlay"></div>
+          <div class="carousel-caption">
+            <h1 class="display-3 fw-bold mb-3">Website Design & <br>Development</h1>
+            <div class="lead mb-0" style="width: 800px; margin: 0 auto;">Make it your dream website</div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-item d-flex align-items-center justify-content-center">
+          <img src="images/purban3.jpg" class="carousel-bg-image" alt="SEO dashboard">
+          <div class="carousel-overlay"></div>
+          <div class="carousel-caption">
+            <h1 class="display-3 fw-bold mb-3">SEO & Growth</h1>
+            <div class="lead mb-0" style="width: 800px; margin: 0 auto;">Reach the audience you deserve</div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="carousel-item d-flex align-items-center justify-content-center">
+          <img src="images/cyan3.jpg" class="carousel-bg-image" alt="Team designing website">
+          <div class="carousel-overlay"></div>
+          <div class="carousel-caption">
+            <h1 class="display-3 fw-bold mb-3">Website Design & <br>Development</h1>
+            <div class="lead mb-0" style="width: 800px; margin: 0 auto;">Make it your dream website</div>
+          </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="carousel-item d-flex align-items-center justify-content-center">
+          <img src="images/purban2.jpg" class="carousel-bg-image" alt="SEO dashboard">
+          <div class="carousel-overlay"></div>
+          <div class="carousel-caption">
+            <h1 class="display-3 fw-bold mb-3">SEO & Growth</h1>
+            <div class="lead mb-0" style="width: 800px; margin: 0 auto;">Reach the audience you deserve</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- LEFT ARROW -->
+      <button class="carousel-control-prev custom-arrow" type="button" data-bs-target="#heroCarousel"
+        data-bs-slide="prev" aria-label="Previous slide">
+        <span class="arrow-head">
+          <i class="fas fa-chevron-circle-left"></i>
+        </span>
+      </button>
+
+      <!-- RIGHT ARROW -->
+      <button class="carousel-control-next custom-arrow" type="button" data-bs-target="#heroCarousel"
+        data-bs-slide="next" aria-label="Next slide">
+        <span class="arrow-head">
+          <i class="fas fa-chevron-circle-right"></i>
+        </span>
+      </button>
+
+    </div>
+  </section>
+
+  <!-- About Us -->
+  <section id="about" class="py-5 bg-light">
+    <div class="container" data-aos="fade-up">
+      <div class="row align-items-stretch">
+
+        <!-- Text Section -->
+        <div class="col-lg-6 d-flex flex-column justify-content-center text-col right">
+          <div class="h-100 d-flex flex-column">
+            <h2 class="fw-bold">About Us</h2>
+            <p>We combine creativity, strategy, and technology to deliver stunning websites that drive real business
+              results. Whether you're a startup or a large enterprise, we tailor our approach to meet your unique needs.
+            </p>
+            <p>Our approach blends creativity with strategy, ensuring every design is not just visually appealing but
+              also purposeful and user-centric. We believe great design starts with empathy — understanding the people
+              we're designing for.</p>
+            <p>With a strong foundation in modern web technologies, we build scalable, performance-driven products that
+              solve real-world problems. Whether you're launching a new idea or transforming an existing brand, we're
+              here to elevate your vision.</p>
+          </div>
+        </div>
+
+        <!-- Image Section -->
+        <div class="col-lg-6">
+          <div id="aboutCarousel" class="carousel slide position-relative" data-bs-ride="carousel">
+            <div class="carousel-inner rounded-4 overflow-hidden">
+              <div class="carousel-item active">
+                <img src="images/purban2.jpg" class="d-block w-100 img-fluid floating-image"
+                  alt="Slide 1" style="height: 345px; object-fit: cover;">
+              </div>
+              <div class="carousel-item">
+                <img src="images/ab1.jpg" class="d-block w-100 img-fluid floating-image"
+                  alt="Slide 2" style="height: 345px; object-fit: cover;">
+              </div>
+              <div class="carousel-item">
+                <img src="images/abgreen1.jpg" class="d-block w-100 img-fluid floating-image"
+                  alt="Slide 3" style="height: 345px; object-fit: cover;">
+              </div>
+            </div>
+            <button class="carousel-control-prev custom-carousel-btn" type="button" data-bs-target="#aboutCarousel"
+              data-bs-slide="prev">
+              <span class="custom-carousel-icon left" aria-hidden="true"></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next custom-carousel-btn" type="button" data-bs-target="#aboutCarousel"
+              data-bs-slide="next">
+              <span class="custom-carousel-icon right" aria-hidden="true"></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="py-5" style="background: linear-gradient(to right, #3a360e, #bdbb0f, #ae9213);">
+    <div class="container" data-aos="fade-up">
+      <div class="text-center text-white mb-5">
+        <h2 class="fw-bold display-6">Our Services</h2>
+        <p class="text-light">Explore the wide range of training and support we offer to boost your career.</p>
+      </div>
+      <div class="row g-3">
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="bg-white text-dark rounded px-3 py-3 shadow-sm h-100 d-flex align-items-center">Custom Website
+            Development</div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="bg-white text-dark rounded px-3 py-3 shadow-sm h-100 d-flex align-items-center">UI/UX Design &
+            Strategy</div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="bg-white text-dark rounded px-3 py-3 shadow-sm h-100 d-flex align-items-center">Responsive Web
+            Design</div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="bg-white text-dark rounded px-3 py-3 shadow-sm h-100 d-flex align-items-center">E-commerce
+            Development</div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="bg-white text-dark rounded px-3 py-3 shadow-sm h-100 d-flex align-items-center">Web Application
+            Development</div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="bg-white text-dark rounded px-3 py-3 shadow-sm h-100 d-flex align-items-center">Branding & Visual
+            Identity</div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="bg-white text-dark rounded px-3 py-3 shadow-sm h-100 d-flex align-items-center">Landing Page
+            Optimization</div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="bg-white text-dark rounded px-3 py-3 shadow-sm h-100 d-flex align-items-center">Content Strategy &
+            Copywriting</div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="bg-white text-dark rounded px-3 py-3 shadow-sm h-100 d-flex align-items-center">SEO & Performance
+            Optimization</div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="bg-white text-dark rounded px-3 py-3 shadow-sm h-100 d-flex align-items-center">Web Hosting</div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="bg-white text-dark rounded px-3 py-3 shadow-sm h-100 d-flex align-items-center">Maintenance &
+            Support</div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="bg-white text-dark rounded px-3 py-3 shadow-sm h-100 d-flex align-items-center">Creative
+            Prototyping & Wireframing</div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="bg-white text-dark rounded px-3 py-3 shadow-sm h-100 d-flex align-items-center">Digital Marketing
+            Services</div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="bg-white text-dark rounded px-3 py-3 shadow-sm h-100 d-flex align-items-center">Digital
+            Transformation Consulting</div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="bg-white text-dark rounded px-3 py-3 shadow-sm h-100 d-flex align-items-center">Live Support</div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="bg-white text-dark rounded px-3 py-3 shadow-sm h-100 d-flex align-items-center">Advertisement
+            Boosting</div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="bg-white text-dark rounded px-3 py-3 shadow-sm h-100 d-flex align-items-center">Corporate Culture
+            & Ethics</div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="bg-white text-dark rounded px-3 py-3 shadow-sm h-100 d-flex align-items-center">Interview
+            Preparation</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Products Section ===== -->
+  <section id="products" class="products-section" data-aos="fade-up">
+    <div class="container">
+      <h2 class="section-title">Our Featured Products</h2>
+      <p>A glimpse into our latest products and innovations. Explore the products and create as per your vision.</p>
+      <div class="products-grid" id="productsGrid">
+        <div class="product-card">
+          <img src="images/launch.jpg" alt="Product 1">
+          <h3 class="product-name">Startup Launcher</h3>
+        </div>
+        <div class="product-card">
+          <img src="images/ecom.jpg" alt="Product 2">
+          <h3 class="product-name">E-Commerce Engine</h3>
+        </div>
+        <div class="product-card">
+          <img src="images/uiux.jpg" alt="Product 3">
+          <h3 class="product-name">UI/UX Studio Suite</h3>
+        </div>
+        <div class="product-card">
+          <img src="images/smartprod.jpg" alt="Product 4">
+          <h3 class="product-name">Smart Product Showcase</h3>
+        </div>
+      </div>
+      <div class="pagination" id="productsPagination"></div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="photos" class="gallery-section" data-aos="fade-up">
+    <h2 class="gallery-heading">Our Creative Showcase</h2>
+    <p>A glimpse into our latest designs, concepts, and digital innovations. Explore the moments that shape our visual
+      identity.</p>
+    <div class="gallery-grid" id="galleryGrid"></div>
+    <div class="pagination" id="pagination"></div>
+  </section>
+
+  <!-- Video Section -->
+  <section id="videos" class="video-section">
+    <div class="video-gallery">
+      <h2 style="text-align:center;">Our Video Highlights</h2>
+      <p style="text-align:center; margin-bottom: 20px;">
+        Discover our projects, tutorials, and insights through our curated video gallery.
+      </p>
+      <div class="main-video-wrapper">
+        <span class="arrow left" onclick="prevVideo()">&#8249;</span>
+        <span class="arrow right" onclick="nextVideo()">&#8250;</span>
+        <div id="mainVideoContainer">
+          <div id="mainVideo"></div>
+        </div>
+      </div>
+      <div class="thumbnail-row" id="thumbnailRow"></div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section" data-aos="fade-up">
+    <h2 style="text-align:center;">Get in Touch</h2>
+    <p style="text-align:center; margin-bottom: 20px;">
+      We're here to assist you. Reach out through any of our locations below
+    </p>
+    <div class="carousel" id="carousel">
+      <div class="slide">
+        <div class="map">
+          <iframe src="https://maps.google.com/maps?q=New York&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+        </div>
+        <div class="details">
+          <h3>New York Office</h3>
+          <p>Address 1 , NY</p>
+          <p>Phone: +1 234 567 890</p>
+          <p>Email: ny@example.com</p>
+        </div>
+      </div>
+      <div class="slide">
+        <div class="map">
+          <iframe src="https://maps.google.com/maps?q=London&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+        </div>
+        <div class="details">
+          <h3>London Office</h3>
+          <p>Address 2 , London</p>
+          <p>Phone: +44 20 7946 0958</p>
+          <p>Email: london@example.com</p>
+        </div>
+      </div>
+      <div class="slide">
+        <div class="map">
+          <iframe src="https://maps.google.com/maps?q=Sydney&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+        </div>
+        <div class="details">
+          <h3>Sydney Office</h3>
+          <p>Address 3 , Sydney</p>
+          <p>Phone: +61 2 9999 9999</p>
+          <p>Email: sydney@example.com</p>
+        </div>
+      </div>
+    </div>
+    <div class="dots">
+      <button class="dot-btn" onclick="goToSlide(0)">New York</button>
+      <button class="dot-btn" onclick="goToSlide(1)">London</button>
+      <button class="dot-btn" onclick="goToSlide(2)">Sydney</button>
+    </div>
+  </section>
+
+  <!-- Form Section -->
+  <section class="contact-wrapper">
+    <h2>Enquire Us</h2>
+    <p class="p">Have questions or need assistance? Reach out to us and we'll respond promptly.</p>
+    <form id="contactForm" class="contact-form">
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" name="contact_name" required>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="text" name="contact_number" required maxlength="10"
+          oninput="this.value = this.value.replace(/[^0-9]/g, '');">
+      </div>
+      <div class="form-group">
+        <label>Email ID</label>
+        <input type="email" name="email_id" required>
+      </div>
+      <div class="form-group full-width">
+        <label>Message</label>
+        <textarea name="message" required></textarea>
+      </div>
+      <div class="form-group full-width">
+        <button class="subbtn" type="submit">Submit</button>
+      </div>
+    </form>
+    <div id="thankYouMessage" class="contact-thank-you" style="display: none;">
+      <h3>Thank You!</h3>
+      <p>We have received your message and will get back to you shortly.</p>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer class="simple-footer">
+    <div class="footer-grid">
+      <div class="footer-left">
+        <p>
+          <span>Copyright</span>&copy; <span id="currentYear"></span> MyWebsite All rights reserved. Designed and
+          Developed by
+          <a href="https://www.suffixesolutions.com/">Suffix E Solutions</a>
+        </p>
+      </div>
+      <div class="footer-right">
+        <a href="https://facebook.com" target="_blank" title="Facebook">
+          <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/facebook.svg" alt="Facebook"
+            class="icon facebook" />
+        </a>
+        <a href="https://instagram.com" target="_blank" title="Instagram">
+          <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/instagram.svg" alt="Instagram"
+            class="icon instagram" />
+        </a>
+        <a href="https://x.com" target="_blank" title="Twitter/X">
+          <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/x.svg" alt="Twitter/X" class="icon twitter" />
+        </a>
+        <a href="https://linkedin.com" target="_blank" title="LinkedIn">
+          <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/linkedin.svg" alt="LinkedIn"
+            class="icon linkedin" />
+        </a>
+        <a href="https://youtube.com" target="_blank" title="YouTube">
+          <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/youtube.svg" alt="YouTube"
+            class="icon youtube" />
+        </a>
+        <a href="https://pinterest.com" target="_blank" title="Pinterest">
+          <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/pinterest.svg" alt="Pinterest"
+            class="icon pinterest" />
+        </a>
+        <a href="https://tiktok.com" target="_blank" title="TikTok">
+          <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/tiktok.svg" alt="TikTok" class="icon tiktok" />
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Contact carousel script -->
+  <script>
+    let currentSlide = 0;
+    const carousel = document.getElementById('carousel');
+    const dots = document.querySelectorAll('.dot-btn');
+
+    function updateCarousel() {
+      carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentSlide);
+      });
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % dots.length;
+      updateCarousel();
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + dots.length) % dots.length;
+      updateCarousel();
+    }
+
+    function goToSlide(index) {
+      currentSlide = index;
+      updateCarousel();
+    }
+
+    updateCarousel();
+  </script>
+
+  <!-- Footer year -->
+  <script>
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+  </script>
+
+  <!-- Contact form submit -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      function validateForm() {
+        let isValid = true;
+        $('.error-msg').remove();
+        $('input, textarea').removeClass('error');
+
+        const name = $('input[name="contact_name"]');
+        if (name.val().trim() === '') {
+          name.addClass('error').after('<span class="error-msg">Name is required</span>');
+          isValid = false;
+        }
+
+        const phone = $('input[name="contact_number"]');
+        const phoneRegex = /^\d{10}$/;
+        if (!phoneRegex.test(phone.val().trim())) {
+          phone.addClass('error').after('<span class="error-msg">Enter a valid 10-digit phone number</span>');
+          isValid = false;
+        }
+
+        const email = $('input[name="email_id"]');
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email.val().trim())) {
+          email.addClass('error').after('<span class="error-msg">Enter a valid email address</span>');
+          isValid = false;
+        }
+
+        const message = $('textarea[name="message"]');
+        if (message.val().trim() === '') {
+          message.addClass('error').after('<span class="error-msg">Message is required</span>');
+          isValid = false;
+        }
+
+        return isValid;
+      }
+
+      $('#contactForm').on('submit', function (e) {
+        e.preventDefault();
+
+        if (!validateForm()) return;
+
+        const domainId = "demo";
+        const formData = {
+          domain_id: domainId,
+          contact_name: $('input[name="contact_name"]').val(),
+          contact_number: $('input[name="contact_number"]').val(),
+          email_id: $('input[name="email_id"]').val(),
+          message: $('textarea[name="message"]').val()
+        };
+
+        const submitBtn = $(this).find('button[type="submit"]');
+        const originalText = submitBtn.text();
+        submitBtn.text('Sending...').prop('disabled', true);
+
+        setTimeout(function () {
+          $('#contactForm').fadeOut(300, function () {
+            $('#thankYouMessage').fadeIn(300);
+            setTimeout(function () {
+              $('#thankYouMessage').fadeOut(300, function () {
+                $('#contactForm')[0].reset();
+                submitBtn.text(originalText).prop('disabled', false);
+                $('.error-msg').remove();
+                $('input, textarea').removeClass('error');
+                $('#contactForm').fadeIn(300);
+              });
+            }, 4000);
+          });
+        }, 400);
+      });
+    });
+  </script>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="https://player.vimeo.com/api/player.js"></script>
+
+  <script>
+    // Photos Section - start
+    const galleryGrid = document.getElementById("galleryGrid");
+    const pagination = document.getElementById("pagination");
+
+    if (galleryGrid && pagination) {
+      const images = [
+        "images/ab1.jpg", "images/gal1.jpg", "images/about_img.jpg", "images/gal3.jpg", "images/seo.jpg",
+        "images/gal4.jpg", "images/webdes.jpg", "images/gal5.jpg", "images/gal6.jpg", "images/gal7.jpg",
+        "images/ab1.jpg", "images/gal3.jpg", "images/about_img.jpg", "images/gal5.jpg", "images/seo.jpg",
+        "images/webdes.jpg", "images/gal5.jpg", "images/gal6.jpg", "images/gal7.jpg", "images/ab1.jpg",
+      ];
+
+      const itemsPerPage = 12;
+      let currentPage = 1;
+
+      function renderGallery(page) {
+        galleryGrid.innerHTML = "";
+        const start = (page - 1) * itemsPerPage;
+        const end = start + itemsPerPage;
+        const itemsToShow = images.slice(start, end);
+
+        itemsToShow.forEach(src => {
+          const div = document.createElement("div");
+          div.className = "gallery-item";
+          div.innerHTML = `<img src="${src}" alt="Gallery Image">`;
+          galleryGrid.appendChild(div);
+        });
+
+        renderPagination();
+      }
+
+      function renderPagination() {
+        pagination.innerHTML = "";
+        const totalPages = Math.ceil(images.length / itemsPerPage);
+        if (totalPages <= 1) return; // No pagination needed if only 1 page
+
+        for (let i = 1; i <= totalPages; i++) {
+          const btn = document.createElement("button");
+          btn.textContent = i;
+          if (i === currentPage) btn.classList.add("active");
+
+          btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.currentTarget.blur();
+
+            currentPage = i;
+            renderGallery(currentPage);
+            const galleryGrid = document.getElementById("galleryGrid");
+            if (galleryGrid) {
+              const yOffset = -100; // Account for fixed navbar
+              const y = galleryGrid.getBoundingClientRect().top + window.pageYOffset + yOffset;
+              window.scrollTo({ top: y, behavior: "smooth" });
+            }
+          });
+
+          pagination.appendChild(btn);
+        }
+      }
+
+      renderGallery(currentPage);
+    }
+    // Photos Section - end
+
+    // ── Products Pagination ───────────────────────────────────────────
+    const productsGrid = document.getElementById("productsGrid");
+    const productsPagination = document.getElementById("productsPagination");
+
+    if (productsGrid && productsPagination) {
+      const productCards = Array.from(productsGrid.getElementsByClassName("product-card"));
+      if (productCards.length > 0) {
+        const itemsPerPage = 8;
+        let currentPage = 1;
+
+        function showPage(page) {
+          const start = (page - 1) * itemsPerPage;
+          const end = start + itemsPerPage;
+          productCards.forEach((card, idx) => {
+            if (idx >= start && idx < end) {
+              card.style.display = "";
+            } else {
+              card.style.display = "none";
+            }
+          });
+          renderProductsPagination();
+        }
+
+        function renderProductsPagination() {
+          productsPagination.innerHTML = "";
+          const totalPages = Math.ceil(productCards.length / itemsPerPage);
+          if (totalPages <= 1) return; // No pagination needed if only 1 page
+          for (let i = 1; i <= totalPages; i++) {
+            const btn = document.createElement("button");
+            btn.textContent = i;
+            if (i === currentPage) btn.classList.add("active");
+            btn.addEventListener("click", (e) => {
+              e.preventDefault();
+              e.currentTarget.blur();
+              currentPage = i;
+              showPage(currentPage);
+              const productsGrid = document.getElementById("productsGrid");
+              if (productsGrid) {
+                const yOffset = -100; // Account for fixed navbar
+                const y = productsGrid.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                window.scrollTo({ top: y, behavior: "smooth" });
+              }
+            });
+            productsPagination.appendChild(btn);
+          }
+        }
+
+        showPage(currentPage);
+      }
+    }
+  </script>
+
+  <!-- All gallery, video, AOS logic handled by external script5.js -->
+  <script src="script5.js"></script>
+
+  <div class="social-sidebar">
+    <a href="https://facebook.com" target="_blank" class="social-icon fb" aria-label="Facebook"><i
+        class="fab fa-facebook-f"></i></a>
+    <a href="https://instagram.com" target="_blank" class="social-icon ig" aria-label="Instagram"><i
+        class="fab fa-instagram"></i></a>
+    <a href="https://x.com" target="_blank" class="social-icon tw" aria-label="Twitter/X"><i
+        class="fab fa-x-twitter"></i></a>
+    <a href="https://linkedin.com" target="_blank" class="social-icon ln" aria-label="LinkedIn"><i
+        class="fab fa-linkedin-in"></i></a>
+    <a href="https://youtube.com" target="_blank" class="social-icon yt" aria-label="YouTube"><i
+        class="fab fa-youtube"></i></a>
+    <a href="https://pinterest.com" target="_blank" class="social-icon pt" aria-label="Pinterest"><i
+        class="fab fa-pinterest-p"></i></a>
+    <a href="https://tiktok.com" target="_blank" class="social-icon tk" aria-label="TikTok"><i
+        class="fab fa-tiktok"></i></a>
+  </div>
+
+</body>
+
+</html>

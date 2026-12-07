@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Webzome – Manage Home Sliders</title>
+  <link rel="stylesheet" href="../static/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../static/css/all.min.css">
+  <link rel="stylesheet" href="../static/css/temp_search.css" />
+  <link rel="stylesheet" href="../static/css/banner.css" />
+  <link rel="stylesheet" href="../static/css/serene.css" />
+  <link rel="stylesheet" href="../static/css/responsive.css" />
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.js"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container nav-container">
+    <a href="../index.html" style="text-decoration:none;"><h1 class="logo">Webzome</h1></a>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../dashboard.html">Dashboard</a></li>
+      <li><a href="../subscription.html">Subscription</a></li>
+      <li><a href="../index.html" class="logout-nav-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div id="toastMsg" style="
+  display:none;position:fixed;top:20px;right:20px;z-index:9999;
+  padding:12px 20px;border-radius:8px;font-size:14px;color:#fff;
+  background:#28a745;box-shadow:0 4px 15px rgba(0,0,0,0.2);
+  transition:opacity .3s ease;">
+</div>
+
+<section class="banner-customization-wrapper">
+  <div class="section-header">
+    <h2>Manage Home Sliders</h2>
+    <h3 id="domainHeader">mybrand.webzome.com</h3>
+  </div>
+  <div class="glass-card">
+    <div class="glass-card-header">
+      <button type="button" onclick="goBack()" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back
+      </button>
+    </div>
+
+    <div class="banner-thumbnails-wrapper">
+      <div class="banner-thumbnails" id="thumbnailsContainer"></div>
+      <div class="thumbnail-controls">
+        <button id="addSliderBtn" class="add-btn">+ Add Slider</button>
+        <p id="sliderCount">0 of 4</p>
+        <p id="sliderLimitNote" class="limit-note" style="display:none;">Maximum 4 sliders reached.</p>
+      </div>
+    </div>
+
+    <div id="bannerSettingsContainer"></div>
+  </div>
+</section>
+
+<!-- Help Info Popup -->
+<div class="info-popup-overlay" id="bannerHelpPopup" onclick="closeHelpInfo(event)">
+  <div class="info-popup-content" onclick="event.stopPropagation()">
+    <h3>Slider Type Help</h3>
+    <p>You may:</p>
+    <ul>
+      <li>Use <strong>color names</strong> like <code>red</code>, <code>blue</code>, <code>yellow</code> etc.</li>
+      <li>Or use <strong>hex values</strong> like <code>#FF33AA</code></li>
+    </ul>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-content">
+    <div class="footer-bottom">
+      <span>Copyright © 2007-<span id="year"></span> SCOPE INDIA & SUFFIX E SOLUTIONS PRIVATE LIMITED All Rights Reserved.</span>
+      <span>|</span>
+      <a href="#" class="footer-link">Privacy Policy</a>
+      <span>|</span>
+      <a href="#" class="footer-link">Blog</a>
+      <div class="help-button" onclick="openHelpModal()">
+        <svg class="help-icon" viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/>
+        </svg>
+        Help
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="helpModal" onclick="closeHelpModal(event)">
+  <div class="help-modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h2 class="modal-title">How can we help you?</h2>
+      <div class="close-button" onclick="closeHelpModal()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+        </svg>
+      </div>
+    </div>
+    <form id="helpForm" onsubmit="submitHelpForm(event)">
+      <div class="form-group"><label class="form-label" for="name">Name</label><input type="text" id="name" name="name" class="form-input" placeholder="Enter your name" required></div>
+      <div class="form-group"><label class="form-label" for="email">Email</label><input type="email" id="email" name="email" class="form-input" placeholder="Enter your email" required></div>
+      <div class="form-group"><label class="form-label" for="message">Message</label><textarea id="message" name="message" class="form-textarea" placeholder="How can we help you?" required></textarea></div>
+      <button type="submit" class="submit-button">Send Message</button>
+    </form>
+  </div>
+</div>
+
+<!-- Banner Upload Modal -->
+<div class="modal fade" id="bannerUploadModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="false">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content bg-dark text-white">
+      <div class="modal-header">
+        <h5 class="modal-title">Upload Banner Image</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>
+          <strong>Supported types:</strong> .png | .jpg | .jpeg | .webp <br>
+          <strong>Suggested dimension:</strong> (w) 1920 x (h) 600px <br>
+          <strong>Maximum size:</strong> 2 Mb
+        </p>
+        <input type="file" id="bannerInput" accept="image/png, image/jpeg, image/jpg, image/webp" class="form-control mb-3">
+        <div class="text-center">
+          <img id="bannerCropImage" style="max-width:100%; display:none;" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="finalBannerUploadBtn" class="btn btn-primary" disabled>Upload Banner</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../static/assets/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+<script src="../static/assets/js/demo-store.js"></script>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+const domain = WebzomeDemo.getCurrentDomain();
+document.getElementById('domainHeader').textContent = domain.domain_name + '.webzome.com';
+
+function goBack() {
+  window.location.href = `../menu-order.html?domain=${domain.id}`;
+}
+
+function openHelpModal() { document.getElementById('helpModal').classList.add('active'); document.body.style.overflow = 'hidden'; }
+function closeHelpModal(event) {
+  if (event && event.target !== event.currentTarget) return;
+  document.getElementById('helpModal').classList.remove('active');
+  document.body.style.overflow = 'auto';
+  document.getElementById('helpForm').reset();
+}
+function submitHelpForm(event) { event.preventDefault(); alert("Thank you for your message! We'll get back to you soon."); closeHelpModal(); }
+function openHelpInfo() { document.getElementById("bannerHelpPopup").classList.add("active"); }
+function closeHelpInfo(event) {
+  if (event && event.target !== event.currentTarget) return;
+  document.getElementById("bannerHelpPopup").classList.remove("active");
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeHelpModal(); closeHelpInfo(); } });
+document.getElementById("hamburger").addEventListener("click", () => {
+  document.getElementById("navLinks").classList.toggle("show");
+  document.getElementById("hamburger").classList.toggle("active");
+});
+
+const bannerSettingsContainer = document.getElementById("bannerSettingsContainer");
+const thumbnailsContainer = document.getElementById("thumbnailsContainer");
+const addSliderBtn = document.getElementById("addSliderBtn");
+const sliderCount = document.getElementById("sliderCount");
+
+let savedBanners = JSON.parse(JSON.stringify(domain.sections.banners || []));
+const maxSliders = 4;
+let activeSliders = [];
+
+function showToast(msg, isError = false) {
+  const toast = document.getElementById('toastMsg');
+  toast.textContent = msg;
+  toast.style.background = isError ? '#e74c3c' : '#28a745';
+  toast.style.display = 'block';
+  toast.style.opacity = '1';
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    setTimeout(() => { toast.style.display = 'none'; }, 300);
+  }, 2500);
+}
+
+function persistBanners() {
+  WebzomeDemo.updateDomain(domain.id, d => {
+    d.sections.banners = savedBanners;
+  });
+  showToast('Saved successfully!');
+}
+
+function createThumbnail(index, title) {
+  const numIndex = Number(index);
+  const div = document.createElement("div");
+  div.className = "thumbnail";
+  div.dataset.slider = numIndex;
+  div.innerHTML = `<span class="thumb-text">${title || 'Slider ' + numIndex}</span>
+    <button class="close-btn" onclick="removeThumbnail(${numIndex})">&times;</button>`;
+  div.addEventListener("click", (e) => {
+    if (e.target.classList.contains("close-btn")) return;
+    showForm(numIndex);
+  });
+  return div;
+}
+
+function generateBannerForm(index) {
+  const numIndex = Number(index);
+  const data = savedBanners.find(b => Number(b.image_order) === numIndex);
+  const type = data?.slider_type || 'image';
+  const colorVal = data?.background_color || '#1e1b4b';
+  const imgUrl = data?.image_url || '';
+  const imageTitle = data?.image_title || '';
+
+  return `
+    <div class="banner-settings" id="slider-form-${numIndex}">
+      <h4>Slider ${numIndex}</h4>
+      <label for="type-${numIndex}">Slider Type</label>
+      <select id="type-${numIndex}" name="type-${numIndex}" onchange="toggleBannerFields(${numIndex})">
+        <option value="image" ${type === 'image' ? 'selected' : ''}>Background Image + Text</option>
+        <option value="color" ${type === 'color' ? 'selected' : ''}>Background Color + Text</option>
+      </select>
+
+      <div id="image-fields-${numIndex}" ${type === 'color' ? 'style="display:none;"' : ''}>
+        <label>Upload Image</label><br><br>
+        <button type="button" class="btn btn-primary choose-banner-btn" data-index="${numIndex}">Choose File</button>
+        <div class="mt-3 text-center">
+          <img id="bannerPreview-${numIndex}" src="${imgUrl}" alt="Preview" style="${imgUrl ? 'display:block;' : 'display:none;'} max-width:100%; height:auto; border:1px solid #ddd; border-radius:8px; padding:4px;">
+        </div>
+      </div>
+
+      <div id="color-fields-${numIndex}" ${type === 'image' ? 'style="display:none;"' : ''}>
+        <label for="color-${numIndex}">Background Color <span class="help-icon-inline" onclick="openHelpInfo()">?</span></label><br>
+        <input type="color" id="color-${numIndex}" name="color-${numIndex}" value="${colorVal}" size="8" />
+      </div>
+
+      <label for="image-title-${numIndex}">Slider Title</label>
+      <input type="text" id="image-title-${numIndex}" name="image-title-${numIndex}" class="form-control mb-2" placeholder="Enter a title for this slide..." value="${imageTitle}" />
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+        <label for="text-${numIndex}" style="margin-bottom: 0;">Slider Description</label>
+        <small id="char-count-${numIndex}" style="color: #aaa; font-size: 0.82rem;">0 / 250 characters</small>
+      </div>
+      <textarea id="text-${numIndex}" name="text-${numIndex}" rows="2" maxlength="250" placeholder="Your slider text..."></textarea>
+    </div>
+  `;
+}
+
+function updateSliderCharCount(index, contents) {
+  const numIndex = Number(index);
+  const maxLen = 250;
+  let tempDiv = document.createElement("div");
+  tempDiv.innerHTML = contents || '';
+  let plainText = (tempDiv.textContent || tempDiv.innerText || "").replace(/\u200b/g, '').trim();
+  const countEl = document.getElementById(`char-count-${numIndex}`);
+  if (countEl) countEl.textContent = `${plainText.length} / ${maxLen} characters`;
+  return plainText;
+}
+
+function showForm(index) {
+  const numIndex = Number(index);
+  bannerSettingsContainer.innerHTML = generateBannerForm(numIndex);
+  const savedData = savedBanners.find(b => Number(b.image_order) === numIndex);
+
+  document.querySelectorAll(".thumbnail").forEach(t => t.classList.remove("active"));
+  document.querySelector(`.thumbnail[data-slider="${numIndex}"]`)?.classList.add("active");
+
+  setTimeout(() => {
+    $(`#text-${numIndex}`).summernote({
+      placeholder: 'Your slider text (max 250 characters)...',
+      tabsize: 2,
+      height: 200,
+      toolbar: [
+        ['style', ['bold', 'italic', 'underline', 'clear']],
+        ['font', ['fontname', 'fontsize', 'strikethrough']],
+        ['color', ['forecolor', 'backcolor']],
+        ['para', ['ul', 'ol', 'paragraph']],
+        ['insert', ['link']],
+        ['view', ['codeview']]
+      ],
+      callbacks: {
+        onChange: function(contents) {
+          updateSliderCharCount(numIndex, contents);
+          let data = savedBanners.find(b => Number(b.image_order) === numIndex);
+          if (!data) { data = { image_order: numIndex }; savedBanners.push(data); }
+          data.image_content = contents;
+          clearTimeout(window[`timeout_${numIndex}`]);
+          window[`timeout_${numIndex}`] = setTimeout(persistBanners, 800);
+        }
+      }
+    });
+
+    if (savedData?.image_content) {
+      $(`#text-${numIndex}`).summernote('code', savedData.image_content);
+      updateSliderCharCount(numIndex, savedData.image_content);
+    }
+  }, 50);
+}
+
+bannerSettingsContainer.addEventListener("input", function(e) {
+  const match = e.target.id?.match(/\d+$/);
+  if (!match) return;
+  const index = Number(match[0]);
+  let data = savedBanners.find(b => Number(b.image_order) === index);
+  if (!data) { data = { image_order: index }; savedBanners.push(data); }
+  if (e.target.id.startsWith("type-")) data.slider_type = e.target.value;
+  if (e.target.id.startsWith("color-")) data.background_color = e.target.value;
+  if (e.target.id.startsWith("image-title-")) {
+    data.image_title = e.target.value;
+    const thumbSpan = document.querySelector(`.thumbnail[data-slider="${index}"] .thumb-text`);
+    if (thumbSpan) thumbSpan.textContent = e.target.value.trim() || `Slider ${index}`;
+  }
+  clearTimeout(window[`timeout_${index}`]);
+  window[`timeout_${index}`] = setTimeout(persistBanners, 800);
+});
+
+function removeThumbnail(index) {
+  const numIndex = Number(index);
+  savedBanners = savedBanners.filter(b => Number(b.image_order) !== numIndex);
+  const thumb = document.querySelector(`.thumbnail[data-slider="${numIndex}"]`);
+  const wasActive = thumb ? thumb.classList.contains("active") : false;
+  if (thumb) thumb.remove();
+  activeSliders = activeSliders.filter(n => Number(n) !== numIndex);
+  updateSliderCount();
+  if (wasActive) {
+    if (activeSliders.length > 0) showForm(activeSliders[0]);
+    else bannerSettingsContainer.innerHTML = "";
+  }
+  persistBanners();
+}
+
+function addThumbnail() {
+  if (activeSliders.length >= maxSliders) {
+    showToast('Maximum 4 sliders reached.', true);
+    return;
+  }
+  for (let i = 1; i <= maxSliders; i++) {
+    if (!activeSliders.includes(i)) {
+      const newThumb = createThumbnail(i);
+      thumbnailsContainer.appendChild(newThumb);
+      activeSliders.push(i);
+      activeSliders.sort((a, b) => a - b);
+      updateSliderCount();
+      showForm(i);
+      break;
+    }
+  }
+}
+
+function updateSliderCount() {
+  sliderCount.textContent = `${activeSliders.length} of ${maxSliders}`;
+  document.getElementById('sliderLimitNote').style.display = activeSliders.length >= maxSliders ? 'block' : 'none';
+}
+
+function toggleBannerFields(index) {
+  const numIndex = Number(index);
+  const type = document.getElementById(`type-${numIndex}`)?.value;
+  document.getElementById(`image-fields-${numIndex}`).style.display = type === "image" ? "block" : "none";
+  document.getElementById(`color-fields-${numIndex}`).style.display = type === "color" ? "block" : "none";
+  let data = savedBanners.find(b => Number(b.image_order) === numIndex);
+  if (!data) { data = { image_order: numIndex }; savedBanners.push(data); }
+  data.slider_type = type;
+  persistBanners();
+}
+
+addSliderBtn.addEventListener("click", addThumbnail);
+
+function initThumbnails() {
+  thumbnailsContainer.innerHTML = "";
+  activeSliders = [];
+  if (savedBanners.length > 0) {
+    savedBanners.forEach(b => {
+      const order = Number(b.image_order);
+      activeSliders.push(order);
+      thumbnailsContainer.appendChild(createThumbnail(order, b.image_title));
+    });
+  } else {
+    activeSliders = [1];
+    thumbnailsContainer.appendChild(createThumbnail(1));
+  }
+  updateSliderCount();
+  if (activeSliders.length > 0) showForm(activeSliders[0]);
+}
+
+initThumbnails();
+
+let bannerCropper;
+let currentSliderIndex = null;
+const bannerInput = document.getElementById("bannerInput");
+const bannerCropImage = document.getElementById("bannerCropImage");
+const finalBannerUploadBtn = document.getElementById("finalBannerUploadBtn");
+
+document.addEventListener("click", function(e) {
+  const btn = e.target.closest(".choose-banner-btn");
+  if (!btn) return;
+  currentSliderIndex = Number(btn.getAttribute("data-index"));
+  bannerInput.value = '';
+  bannerCropImage.style.display = 'none';
+  if (bannerCropper) { bannerCropper.destroy(); bannerCropper = null; }
+  finalBannerUploadBtn.disabled = true;
+  bootstrap.Modal.getOrCreateInstance(document.getElementById("bannerUploadModal")).show();
+});
+
+bannerInput.addEventListener("change", function(e) {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(evt) {
+    bannerCropImage.src = evt.target.result;
+    bannerCropImage.style.display = "block";
+    if (bannerCropper) bannerCropper.destroy();
+    bannerCropper = new Cropper(bannerCropImage, { aspectRatio: 16/9, viewMode: 1, autoCropArea: 1 });
+    finalBannerUploadBtn.disabled = false;
+  };
+  reader.readAsDataURL(file);
+});
+
+finalBannerUploadBtn.addEventListener("click", function() {
+  if (!bannerCropper || currentSliderIndex === null) return;
+  const canvas = bannerCropper.getCroppedCanvas();
+  if (!canvas) return;
+  const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+  const preview = document.getElementById(`bannerPreview-${currentSliderIndex}`);
+  if (preview) { preview.src = dataUrl; preview.style.display = "block"; }
+  let data = savedBanners.find(b => Number(b.image_order) === currentSliderIndex);
+  if (!data) { data = { image_order: currentSliderIndex }; savedBanners.push(data); }
+  data.image_url = dataUrl;
+  persistBanners();
+  bootstrap.Modal.getOrCreateInstance(document.getElementById("bannerUploadModal")).hide();
+});
+</script>
+</body>
+</html>

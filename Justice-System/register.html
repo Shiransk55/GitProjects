@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e Justice System - Create Account</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #D10000;
+            --red-dim: #9a0000;
+            --red-soft: rgba(209, 0, 0, 0.12);
+            --red-border: rgba(209, 0, 0, 0.3);
+            --black: #0c0c0c;
+            --dark: #131313;
+            --panel: #1a1a1a;
+            --surface: #222222;
+            --grey: rgb(226, 226, 226);
+            --grey-mid: #aaaaaa;
+            --grey-dim: #555555;
+            --border: rgba(226, 226, 226, 0.08);
+            --border-strong: rgba(226, 226, 226, 0.15);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; cursor: default; }
+
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            background: var(--black);
+            color: var(--grey);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Grid background */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(226,226,226,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(226,226,226,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 50% 50% at 10% 50%, rgba(209,0,0,0.07) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 40% at 90% 50%, rgba(209,0,0,0.05) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* ── NAVBAR ── */
+        .navbar {
+            background: var(--dark);
+            border-bottom: 1px solid var(--border);
+            height: 64px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .nav-left { display: flex; align-items: center; gap: 16px; }
+
+        .back-btn {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--grey-mid);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .back-btn:hover { border-color: var(--red-border); color: var(--red); }
+
+        .logo-text {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--grey);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .logo-text span { color: var(--red); }
+
+        .nav-right a {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 20px;
+            border: 1px solid var(--red-border);
+            border-radius: 6px;
+            color: var(--red);
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            letter-spacing: 0.3px;
+        }
+
+        .nav-right a:hover { background: var(--red); color: #fff; border-color: var(--red); }
+
+        /* ── REGISTER SECTION ── */
+        .register-section {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: calc(100vh - 64px);
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .register-card {
+            background: var(--panel);
+            border: 1px solid var(--border-strong);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 600px;
+            overflow: hidden;
+            animation: slideUp 0.5s ease both;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-top-bar {
+            height: 3px;
+            background: linear-gradient(90deg, var(--red), transparent);
+        }
+
+        .card-header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-header-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--red-soft);
+            border: 1px solid var(--red-border);
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--red);
+            font-size: 1rem;
+        }
+
+        .card-header-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--grey);
+            letter-spacing: 1px;
+        }
+
+        .card-header-tag {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--grey-dim);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        /* Progress steps */
+        .card-steps {
+            border-bottom: 1px solid var(--border);
+            padding: 16px 28px;
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .step-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            background: var(--red-soft);
+            border: 1px solid var(--red-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--red);
+            flex-shrink: 0;
+        }
+
+        .step-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--grey-dim);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .step-divider {
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+            margin: 0 10px;
+        }
+
+        /* Form body */
+        .card-body { padding: 28px 28px; }
+
+        /* Section label inside form */
+        .field-section-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.62rem;
+            color: var(--red);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .field-section-label::before { content: '//'; opacity: 0.5; }
+
+        .field-section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        /* Form rows */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 0;
+        }
+
+        .form-row.single { grid-template-columns: 1fr; }
+
+        .form-group { margin-bottom: 18px; }
+
+        .form-group label {
+            display: block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--grey-dim);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .form-group input:not([type="file"]),
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 11px 14px;
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            border-radius: 7px;
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 0.875rem;
+            color: var(--grey);
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder { color: var(--grey-dim); }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--red-border);
+            background: #272727;
+            box-shadow: 0 0 0 3px rgba(209,0,0,0.08);
+        }
+
+        /* Error inline */
+        .field-error {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 6px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--red);
+            letter-spacing: 0.5px;
+        }
+
+        .field-error i { font-size: 0.75rem; }
+
+        /* File upload */
+        .file-upload-wrapper {
+            position: relative;
+        }
+
+        .file-upload-box {
+            width: 100%;
+            padding: 14px;
+            background: var(--surface);
+            border: 1px dashed var(--border-strong);
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .file-upload-box:hover { border-color: var(--red-border); }
+
+        .file-upload-box i {
+            color: var(--red);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .file-upload-text span {
+            display: block;
+            font-size: 0.82rem;
+            color: var(--grey-mid);
+        }
+
+        .file-upload-text small {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.62rem;
+            color: var(--grey-dim);
+            letter-spacing: 0.5px;
+        }
+
+        .file-upload-box input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        #file-list {
+            margin-top: 8px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--red);
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Submit */
+        .submit-btn {
+            width: 100%;
+            padding: 13px;
+            background: var(--red);
+            color: #fff;
+            border: none;
+            border-radius: 7px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 8px;
+        }
+
+        .submit-btn:hover { background: var(--red-dim); transform: translateY(-1px); }
+        .submit-btn:active { transform: translateY(0); }
+
+        .card-footer {
+            border-top: 1px solid var(--border);
+            padding: 18px 28px;
+            text-align: center;
+        }
+
+        .card-footer p {
+            font-size: 0.855rem;
+            color: var(--grey-dim);
+        }
+
+        .card-footer a {
+            color: var(--red);
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .card-footer a:hover { color: var(--grey); }
+
+        @media (max-width: 600px) {
+            .form-row { grid-template-columns: 1fr; gap: 0; }
+            .card-body { padding: 24px 20px; }
+            .card-header { padding: 16px 20px; }
+            .card-steps { padding: 14px 20px; }
+            .card-footer { padding: 16px 20px; }
+            .step-label { display: none; }
+            .logo-text { font-size: 1.1rem; }
+        }
+    </style>
+    <script src="assets/js/app.js"></script>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="index.html" class="back-btn"><i class="bi bi-arrow-left"></i></a>
+                <div class="logo-text"><span>e</span> Justice System</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Register -->
+    <section class="register-section">
+        <div class="register-card">
+            <div class="card-top-bar"></div>
+
+            <div class="card-header">
+                <div class="card-header-left">
+                    <div class="card-header-icon"><i class="bi bi-person-plus"></i></div>
+                    <div class="card-header-title">Create Account</div>
+                </div>
+                <div class="card-header-tag">// NEW USER</div>
+            </div>
+
+            <div class="card-steps">
+                <div class="step">
+                    <div class="step-num">01</div>
+                    <div class="step-label">Identity</div>
+                </div>
+                <div class="step-divider"></div>
+                <div class="step">
+                    <div class="step-num">02</div>
+                    <div class="step-label">Contact</div>
+                </div>
+                <div class="step-divider"></div>
+                <div class="step">
+                    <div class="step-num">03</div>
+                    <div class="step-label">Security</div>
+                </div>
+                <div class="step-divider"></div>
+                <div class="step">
+                    <div class="step-num">04</div>
+                    <div class="step-label">Profile</div>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <form id="registerForm">
+                    
+
+                    <!-- Identity -->
+                    <div class="field-section-label">Identity</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" placeholder="Enter your full name" pattern="[A-Za-z. ]+" title="Only letters, spaces, and periods are allowed" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="username">Username</label>
+                            <input type="text" id="username" name="username" placeholder="Choose a username" required>
+                            <div class="field-error" id="usernameError" style="display:none;"><i class="bi bi-exclamation-circle"></i><span></span></div>
+                        </div>
+                    </div>
+
+                    <!-- Contact -->
+                    <div class="field-section-label">Contact</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                            <div class="field-error" id="emailError" style="display:none;"><i class="bi bi-exclamation-circle"></i><span></span></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="e.g., 9864523848" pattern="[0-9]{10}" title="10 numbers required and only numbers" required>
+                        </div>
+                    </div>
+
+                    <!-- Security -->
+                    <div class="field-section-label">Security</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" placeholder="Choose a secure password" required>
+                            <div class="field-error" id="passwordError" style="display:none;"><i class="bi bi-exclamation-circle"></i><span></span></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirm_password">Confirm Password</label>
+                            <input type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter your password" required>
+                        </div>
+                    </div>
+
+                    <!-- Profile -->
+                    <div class="field-section-label">Profile</div>
+                    <div class="form-row single">
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <textarea id="address" name="address" placeholder="Enter your address"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-row single">
+                        <div class="form-group">
+                            <label for="photo">Profile Photo</label>
+                            <div class="file-upload-wrapper">
+                                <div class="file-upload-box">
+                                    <i class="bi bi-image"></i>
+                                    <div class="file-upload-text">
+                                        <span>Click to upload photo</span>
+                                        <small>PNG, JPG, WEBP accepted</small>
+                                    </div>
+                                    <input type="file" id="photo" name="photo" accept="image/*">
+                                </div>
+                            </div>
+                            <div id="file-list"></div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Create Account</button>
+                </form>
+            </div>
+
+            <div class="card-footer">
+                <p>Already have an account? <a href="login.html">Sign In</a></p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        
+
+        document.getElementById('photo').addEventListener('change', function() {
+            const fileInput = this;
+            const fileList = document.getElementById('file-list');
+            if (fileInput.files.length > 0) {
+                const fileName = fileInput.files[0].name;
+                fileList.innerHTML = `<i class="bi bi-check-circle"></i><span>${fileName}</span>`;
+            } else {
+                fileList.innerHTML = "";
+            }
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        let uploadedPhotoData = 'assets/img/profile.jpg';
+        document.getElementById('photo').addEventListener('change', function () {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = ev => { uploadedPhotoData = ev.target.result; };
+                reader.readAsDataURL(file);
+            }
+        });
+        document.getElementById('registerForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            ['usernameError','emailError','passwordError'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = 'none';
+            });
+            const password = document.getElementById('password').value;
+            const confirm = document.getElementById('confirm_password').value;
+            if (password !== confirm) {
+                const el = document.getElementById('passwordError');
+                el.querySelector('span').textContent = 'Passwords do not match';
+                el.style.display = 'flex';
+                return;
+            }
+            const res = EJustice.addUser({
+                name: document.getElementById('name').value,
+                username: document.getElementById('username').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value,
+                photo: uploadedPhotoData,
+                user_type: 'citizen'
+            });
+            if (!res.ok) {
+                const errId = res.field === 'email' ? 'emailError' : 'usernameError';
+                const el = document.getElementById(errId);
+                el.querySelector('span').textContent = res.error;
+                el.style.display = 'flex';
+                return;
+            }
+            Swal.fire({
+                title: 'Account Created!',
+                text: 'You can now sign in with your new credentials.',
+                icon: 'success',
+                confirmButtonColor: '#D10000',
+                background: '#1a1a1a',
+                color: '#e2e2e2'
+            }).then(() => { window.location.href = 'login.html'; });
+        });
+    </script>
+    
+</body>
+</html>

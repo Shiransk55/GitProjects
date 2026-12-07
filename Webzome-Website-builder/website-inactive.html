@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Inactive – Webzome</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #030307;
+      color: #cbd5e1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .glowing-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.6;
+    }
+    .orb-1 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.18) 0%, transparent 70%);
+      top: -200px; left: -150px;
+      animation: floatOrbit 16s ease-in-out infinite alternate;
+    }
+    .orb-2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
+      bottom: -150px; right: -100px;
+      animation: floatOrbit 12s ease-in-out infinite alternate-reverse;
+    }
+    .orb-3 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+      top: 30%; right: 20%;
+      animation: floatOrbit 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrbit {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, 30px) scale(1.1); }
+    }
+
+    .card {
+      position: relative;
+      z-index: 10;
+      background: rgba(13, 13, 22, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 28px;
+      padding: 56px 44px;
+      max-width: 540px;
+      width: 90%;
+      text-align: center;
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow:
+        0 24px 80px rgba(0, 0, 0, 0.7),
+        0 0 50px rgba(99, 102, 241, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      animation: cardEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes cardEntrance {
+      from { opacity: 0; transform: translateY(30px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .icon-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 84px; height: 84px;
+      border-radius: 50%;
+      background: rgba(99, 102, 241, 0.08);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      margin-bottom: 24px;
+      animation: heartbeatPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes heartbeatPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.2); }
+      50% { transform: scale(1.05); box-shadow: 0 0 20px 6px rgba(99, 102, 241, 0.1); }
+    }
+
+    .icon-wrap svg {
+      width: 38px; height: 38px;
+      color: #818cf8; fill: none; stroke: currentColor; stroke-width: 1.8;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(99, 102, 241, 0.06);
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      color: #a5b4fc;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+
+    .status-pill .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #6366f1;
+      box-shadow: 0 0 8px #6366f1;
+      animation: dotBlink 1.6s step-end infinite;
+    }
+
+    @keyframes dotBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 12px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .domain-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 6px 14px;
+      font-size: 13.5px;
+      font-family: 'Courier New', Monaco, monospace;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+
+    .powered {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      color: #475569;
+      z-index: 10;
+    }
+
+    .powered a { color: #64748b; text-decoration: none; font-weight: 600; transition: color 0.2s; }
+    .powered a:hover { color: #94a3b8; }
+  </style>
+</head>
+<body>
+
+  <div class="glowing-orb orb-1"></div>
+  <div class="glowing-orb orb-2"></div>
+  <div class="glowing-orb orb-3"></div>
+
+  <div class="card">
+    <div class="icon-wrap">
+      <svg viewBox="0 0 24 24">
+        <path d="M18.36 6.64a9 9 0 1 1-12.73 0M12 2v10" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <div class="status-pill">
+      <span class="dot"></span>
+      Currently Inactive
+    </div>
+
+    <h1>This Website Is Currently Inactive</h1>
+
+    <div class="domain-tag" id="inactiveDomainTag">creativehub.webzome.com</div>
+  </div>
+
+  <div class="powered">
+    Powered by <a href="index.html">Webzome</a>
+  </div>
+
+  <script>
+    const d = new URLSearchParams(window.location.search).get('site');
+    if (d) {
+      document.getElementById('inactiveDomainTag').textContent = d + '.webzome.com';
+      document.title = 'Website Inactive – ' + d;
+    }
+  </script>
+</body>
+</html>

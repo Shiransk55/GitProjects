@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users Management - e Justice System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root{--red:#D10000;--red-dim:#9a0000;--red-soft:rgba(209,0,0,0.12);--red-border:rgba(209,0,0,0.3);--black:#0c0c0c;--dark:#131313;--panel:#1a1a1a;--surface:#222222;--grey:rgb(226,226,226);--grey-mid:#aaaaaa;--grey-dim:#555555;--border:rgba(226,226,226,0.08);--border-strong:rgba(226,226,226,0.15);--blue:rgba(13,110,253,0.15);--blue-text:#6ea8fe;}
+        *{box-sizing:border-box;margin:0;padding:0;cursor:default;}
+        body{font-family:'IBM Plex Sans',sans-serif;background:var(--black);color:var(--grey);min-height:100vh;}
+        a{text-decoration:none;color:inherit;} ul{list-style:none;}
+        #app-container{display:flex;min-height:100vh;}
+
+        #sidebar{width:260px;position:fixed;height:100vh;top:0;left:0;z-index:1030;background:var(--dark);border-right:1px solid var(--border);display:flex;flex-direction:column;transition:transform 0.3s cubic-bezier(0.4,0,0.2,1);overflow-y:auto;}
+        .sidebar-header{padding:24px 20px;border-bottom:1px solid var(--border);}
+        .sidebar-brand{font-family:'Rajdhani',sans-serif;font-size:1.2rem;font-weight:700;color:var(--grey);letter-spacing:1px;text-transform:uppercase;}
+        .sidebar-brand span{color:var(--red);}
+        .sidebar-sub{font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:var(--grey-dim);letter-spacing:1.5px;text-transform:uppercase;margin-top:3px;}
+        .sidebar-section-label{font-family:'IBM Plex Mono',monospace;font-size:0.58rem;color:var(--grey-dim);letter-spacing:2px;text-transform:uppercase;padding:16px 20px 6px;}
+        .sidebar-menu{padding:8px 0;}
+        .sidebar-menu li a{display:flex;align-items:center;gap:12px;padding:10px 20px;font-size:0.875rem;color:var(--grey-mid);transition:all 0.2s;border-left:2px solid transparent;}
+        .sidebar-menu li a .icon{font-size:1rem;flex-shrink:0;}
+        .sidebar-menu li.active a{color:var(--grey);background:var(--red-soft);border-left-color:var(--red);}
+        .sidebar-menu li:not(.active):hover a{color:var(--grey);background:var(--surface);border-left-color:var(--border-strong);}
+        .sidebar-menu li.separator{height:1px;background:var(--border);margin:10px 16px;}
+
+        #main-content{flex-grow:1;margin-left:260px;width:calc(100% - 260px);transition:margin-left 0.3s;}
+        #sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:1020;opacity:0;transition:opacity 0.3s;}
+        #sidebar-overlay.active{display:block;opacity:1;}
+
+        #top-navbar{background:var(--dark);border-bottom:1px solid var(--border);padding:0 30px;height:64px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;}
+        .navbar-left{display:flex;align-items:center;gap:14px;}
+        #sidebar-toggle-btn{display:none;background:var(--red-soft);border:1px solid var(--red-border);color:var(--red);font-size:1.1rem;padding:7px 10px;border-radius:6px;cursor:pointer;}
+        .page-title{font-family:'Rajdhani',sans-serif;font-size:1.4rem;font-weight:700;color:var(--grey);letter-spacing:1px;}
+        .navbar-right img{border-radius:6px;width:36px;height:36px;object-fit:cover;border:1px solid var(--border-strong);}
+
+        .users-container{padding:28px;}
+
+        /* STATS */
+        .stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:24px;}
+        .stat-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:transform 0.2s,border-color 0.2s;cursor:pointer;}
+        .stat-card:hover{transform:translateY(-3px);border-color:var(--border-strong);}
+        .stat-top{height:3px;background:var(--red);}
+        .stat-inner{padding:18px 20px;}
+        .stat-label-mono{font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:var(--grey-dim);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+        .stat-label-mono i{color:var(--red);}
+        .stat-count{font-family:'Rajdhani',sans-serif;font-size:2.2rem;font-weight:700;color:var(--grey);line-height:1;}
+        .stat-footer-text{font-size:0.78rem;color:var(--grey-dim);margin-top:6px;}
+
+        /* TABLE CARD */
+        .table-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:24px;}
+        .table-card-header{padding:18px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;position:relative;}
+        .table-card-header::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red),transparent);}
+        .table-title{font-family:'Rajdhani',sans-serif;font-size:1.1rem;font-weight:700;color:var(--grey);letter-spacing:0.8px;display:flex;align-items:center;gap:8px;}
+        .table-title i{color:var(--red);}
+
+        .btn-add{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;background:var(--red);color:#fff;border:none;border-radius:7px;font-family:'Rajdhani',sans-serif;font-size:0.9rem;font-weight:700;letter-spacing:0.8px;cursor:pointer;transition:all 0.2s;}
+        .btn-add:hover{background:var(--red-dim);}
+
+        .user-table{width:100%;border-collapse:collapse;}
+        .user-table th{padding:13px 24px;font-family:'IBM Plex Mono',monospace;font-size:0.62rem;color:var(--grey-dim);text-transform:uppercase;letter-spacing:1.5px;border-bottom:1px solid var(--border);text-align:left;}
+        .user-table td{padding:14px 24px;border-bottom:1px solid var(--border);font-size:0.875rem;color:var(--grey-mid);}
+        .user-table tbody tr:hover{background:var(--surface);}
+        .user-table tbody tr:last-child td{border-bottom:none;}
+
+        .user-info-cell{display:flex;align-items:center;gap:12px;}
+        .user-avatar{width:38px;height:38px;border-radius:6px;object-fit:cover;border:1px solid var(--border-strong);}
+        .user-name{font-weight:600;color:var(--grey);font-size:0.9rem;}
+        .user-email{font-size:0.78rem;color:var(--grey-dim);}
+
+        .role-badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:4px;font-family:'IBM Plex Mono',monospace;font-size:0.65rem;letter-spacing:0.5px;}
+        .role-admin{background:var(--red-soft);color:var(--red);border:1px solid var(--red-border);}
+        .role-police{background:var(--blue);color:var(--blue-text);border:1px solid rgba(13,110,253,0.3);}
+        .role-citizen{background:rgba(255,193,7,0.12);color:#ffc107;border:1px solid rgba(255,193,7,0.3);}
+
+        .date-text{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--grey-dim);}
+
+        @media(max-width:992px){
+            #sidebar{transform:translateX(-100%);}
+            #sidebar.sidebar-open{transform:translateX(0);}
+            #main-content{margin-left:0;width:100%;}
+            #sidebar-toggle-btn{display:block;}
+            .user-table th:nth-child(3),.user-table td:nth-child(3){display:none;}
+        }
+        @media(max-width:768px){
+            .stats-row{grid-template-columns:repeat(2,1fr);}
+        }
+        @media(max-width:576px){
+            .users-container{padding:15px;}
+            .stats-row{grid-template-columns:1fr;}
+        }
+    </style>
+    <script src="assets/js/app.js"></script>
+</head>
+<body>
+    <div id="app-container">
+        <div id="sidebar-overlay"></div>
+
+        <aside id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand"><span>e</span> Justice System</div>
+                <div class="sidebar-sub">// Admin Portal</div>
+            </div>
+            <div class="sidebar-section-label">Main</div>
+            <nav class="sidebar-menu"><ul>
+                <li><a href="admin-dashboard.html"><span class="icon"><i class="bi bi-house"></i></span>Dashboard</a></li>
+                <li class="active"><a href="users.html"><span class="icon"><i class="bi bi-people"></i></span>Users</a></li>
+                <li><a href="crime-reports.html"><span class="icon"><i class="bi bi-file-earmark-text"></i></span>Crime Reports</a></li>
+                <li><a href="criminal-records.html"><span class="icon"><i class="bi bi-shield-exclamation"></i></span>Criminal Records</a></li>
+                <li class="separator"></li>
+            </ul></nav>
+            <div class="sidebar-section-label">Account</div>
+            <nav class="sidebar-menu"><ul>
+                <li><a href="profile.html"><span class="icon"><i class="bi bi-person"></i></span>My Profile</a></li>
+                <li><a href="index.html" onclick="event.preventDefault(); EJustice.logout(); window.location.href=\'index.html\';"><span class="icon"><i class="bi bi-box-arrow-right"></i></span>Logout</a>
+                </li>
+            </ul></nav>
+        </aside>
+
+        <main id="main-content">
+            <header id="top-navbar">
+                <div class="navbar-left">
+                    <button id="sidebar-toggle-btn"><i class="bi bi-list"></i></button>
+                    <div class="page-title">Users</div>
+                </div>
+                <div class="navbar-right">
+                    <img src="assets/img/profile.jpg" data-current-user-avatar alt="Profile">
+                </div>
+            </header>
+
+            <div class="users-container">
+                <!-- Stats -->
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-top"></div>
+                        <div class="stat-inner">
+                            <div class="stat-label-mono"><i class="bi bi-people-fill"></i>Total Users</div>
+                            <div class="stat-count" id="statUsersTotal">0</div>
+                            <div class="stat-footer-text">All registered users</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top" style="background:#28a745;"></div>
+                        <div class="stat-inner">
+                            <div class="stat-label-mono"><i class="bi bi-person-check-fill" style="color:#28a745;"></i>Active</div>
+                            <div class="stat-count" id="statUsersActive">0</div>
+                            <div class="stat-footer-text">Active accounts</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top" style="background:#555;"></div>
+                        <div class="stat-inner">
+                            <div class="stat-label-mono"><i class="bi bi-person-x-fill" style="color:var(--grey-dim);"></i>Disabled</div>
+                            <div class="stat-count" id="statUsersDisabled">0</div>
+                            <div class="stat-footer-text">Deactivated accounts</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top" style="background:#ffc107;"></div>
+                        <div class="stat-inner">
+                            <div class="stat-label-mono"><i class="bi bi-clock-history" style="color:#ffc107;"></i>Pending</div>
+                            <div class="stat-count" id="statUsersPending">0</div>
+                            <div class="stat-footer-text">Awaiting verification</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Users Table -->
+                <div class="table-card">
+                    <div class="table-card-header">
+                        <div class="table-title"><i class="bi bi-people-fill"></i> All System Users</div>
+                        <a href="add-user.html">
+                            <button class="btn-add"><i class="bi bi-plus-circle"></i> Add Police</button>
+                        </a>
+                    </div>
+                    <div style="overflow-x:auto;">
+                        <table class="user-table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Role</th>
+                                    <th>Joined</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggleBtn = document.getElementById('sidebar-toggle-btn');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        function toggleSidebar(){
+            sidebar.classList.toggle('sidebar-open');
+            sidebarOverlay.classList.toggle('active');
+            document.body.style.overflow = sidebar.classList.contains('sidebar-open') ? 'hidden' : '';
+        }
+        if(sidebarToggleBtn) sidebarToggleBtn.addEventListener('click', toggleSidebar);
+        if(sidebarOverlay) sidebarOverlay.addEventListener('click', toggleSidebar);
+        window.addEventListener('resize', ()=>{
+            if(window.innerWidth > 992){
+                sidebar.classList.remove('sidebar-open');
+                sidebarOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+        
+        </script>
+<script>
+    document.querySelectorAll('[data-current-user-avatar]').forEach(img => {
+        const u = EJustice.getCurrentUser();
+        if (u && u.photo) img.src = u.photo;
+    });
+    
+        document.addEventListener('DOMContentLoaded', () => {
+            const users = EJustice.getUsers();
+            document.getElementById('statUsersTotal').textContent = users.length;
+            document.getElementById('statUsersActive').textContent = users.filter(u => u.status === 'active').length;
+            document.getElementById('statUsersDisabled').textContent = users.filter(u => u.status === 'deactive').length;
+            document.getElementById('statUsersPending').textContent = users.length;
+
+            document.getElementById('usersTableBody').innerHTML = users.map(u => {
+                const roleClass = u.user_type === 'admin' ? 'role-admin' : u.user_type === 'police' ? 'role-police' : 'role-citizen';
+                return `
+                    <tr onclick="window.location='user-profile.html?id=${u.id}'" style="cursor:pointer;">
+                        <td>
+                            <a href="user-profile.html?id=${u.id}">
+                                <div class="user-info-cell">
+                                    <img src="${u.photo || 'assets/img/profile.jpg'}" alt="User" class="user-avatar">
+                                    <div>
+                                        <div class="user-name">${u.name}</div>
+                                        <div class="user-email">${u.email}</div>
+                                    </div>
+                                </div>
+                            </a>
+                        </td>
+                        <td><span class="role-badge ${roleClass}">${u.user_type}</span></td>
+                        <td><span class="date-text">${u.created_at}</span></td>
+                    </tr>
+                `;
+            }).join('');
+        });
+    </script>
+</body>
+</html>

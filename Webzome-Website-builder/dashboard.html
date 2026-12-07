@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Webzome | Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="static/css/bootstrap.min.css">
+  <link rel="stylesheet" href="static/css/all.min.css">
+  <link rel="stylesheet" href="static/css/temp_search.css">
+  <link rel="stylesheet" href="static/css/domain_search.css">
+  <link rel="stylesheet" href="static/css/serene.css">
+  <link rel="stylesheet" href="static/css/responsive.css">
+  <link rel="stylesheet" href="static/css/website_list.css">
+  <style>
+    /* ── Expiry Warning Banner ─────────────────────────── */
+    .expiry-warning-banner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(135deg, rgba(220,38,38,0.18) 0%, rgba(185,28,28,0.14) 100%);
+      border: 1.5px solid rgba(239,68,68,0.5);
+      border-radius: 14px;
+      padding: 16px 22px;
+      margin: 0 auto 20px auto;
+      max-width: 900px;
+      animation: bannerPulse 2.5s ease-in-out infinite;
+      backdrop-filter: blur(10px);
+    }
+    @keyframes bannerPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.2); }
+      50%       { box-shadow: 0 0 0 8px rgba(239,68,68,0); }
+    }
+    .expiry-warning-banner .warn-icon {
+      flex-shrink: 0;
+      width: 40px; height: 40px;
+      background: rgba(239,68,68,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .expiry-warning-banner .warn-text { flex: 1; }
+    .expiry-warning-banner .warn-text strong {
+      display: block; color: #fca5a5; font-size: 14.5px; font-weight: 700; margin-bottom: 2px;
+    }
+    .expiry-warning-banner .warn-text span { color: #fecaca; font-size: 13px; }
+    @media (max-width: 550px) {
+      .expiry-warning-banner .warn-text span { display: none; }
+    }
+    .expiry-warning-banner .renew-btn {
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 14px rgba(239,68,68,0.35);
+    }
+    .expiry-warning-banner .renew-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(239,68,68,0.5);
+      color: #fff;
+    }
+
+    #expiryPopupBackdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 9000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    #expiryPopupBackdrop.show { opacity: 1; pointer-events: all; }
+
+    #expiryPopup {
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -44%) scale(0.92);
+      z-index: 9001;
+      width: min(480px, 92vw);
+      background: linear-gradient(160deg, #1a0a0a 0%, #0d0d14 60%, #0a0a12 100%);
+      border: 1.5px solid rgba(239,68,68,0.45);
+      border-radius: 20px;
+      box-shadow: 0 0 0 1px rgba(239,68,68,0.1), 0 40px 80px rgba(0,0,0,0.7), 0 0 60px rgba(239,68,68,0.1);
+      padding: 0;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    #expiryPopup.show { opacity: 1; pointer-events: all; transform: translate(-50%, -50%) scale(1); }
+
+    .ep-stripe {
+      height: 4px;
+      background: linear-gradient(90deg, #dc2626, #ef4444, #f97316, #ef4444, #dc2626);
+      background-size: 300% 100%;
+      animation: stripeFlow 3s linear infinite;
+    }
+    @keyframes stripeFlow { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+    .ep-body { padding: 24px 28px 28px; }
+    .ep-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .ep-icon-wrap {
+      flex-shrink: 0; width: 52px; height: 52px; border-radius: 14px;
+      background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.3);
+      display: flex; align-items: center; justify-content: center; font-size: 26px;
+      animation: bellRing 2.5s ease infinite;
+    }
+    @keyframes bellRing {
+      0%,85%,100% { transform: rotate(0deg); }
+      88% { transform: rotate(-12deg); } 92% { transform: rotate(12deg); }
+      96% { transform: rotate(-8deg); } 99% { transform: rotate(4deg); }
+    }
+    .ep-title-group { flex: 1; }
+    .ep-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: #f87171; margin-bottom: 4px; display: flex; align-items: center; gap: 6px;
+    }
+    .ep-label-dot { width: 6px; height: 6px; border-radius: 50%; background: #ef4444; animation: blink 1.2s step-end infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+    .ep-title { font-size: 18px; font-weight: 700; color: #f1f5f9; line-height: 1.3; }
+    .ep-close {
+      flex-shrink: 0; width: 32px; height: 32px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04);
+      color: #94a3b8; font-size: 16px; cursor: pointer; display: flex;
+      align-items: center; justify-content: center; transition: all 0.15s; line-height: 1;
+    }
+    .ep-close:hover { background: rgba(239,68,68,0.15); border-color: rgba(239,68,68,0.3); color: #fca5a5; }
+    .ep-divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(239,68,68,0.25), transparent); margin-bottom: 20px; }
+    .ep-message { font-size: 13.5px; color: #94a3b8; line-height: 1.65; margin-bottom: 20px; }
+    .ep-message strong { color: #fca5a5; }
+    .ep-actions { display: flex; gap: 10px; }
+    .ep-btn-primary {
+      flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); color: #fff;
+      font-size: 14px; font-weight: 700; padding: 12px 20px; border-radius: 10px;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s; box-shadow: 0 4px 18px rgba(239,68,68,0.4);
+    }
+    .ep-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(239,68,68,0.55); color: #fff; text-decoration: none; }
+    .ep-btn-secondary {
+      flex: 0 0 auto; padding: 12px 18px; border-radius: 10px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      color: #94a3b8; font-size: 13px; cursor: pointer; transition: all 0.15s; white-space: nowrap;
+    }
+    .ep-btn-secondary:hover { background: rgba(255,255,255,0.1); color: #e2e8f0; }
+    .ep-footer { margin-top: 16px; font-size: 11.5px; color: #475569; text-align: center; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" style="text-decoration:none;"><h1 class="logo">Webzome</h1></a>
+
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="dashboard.html" class="active is-expiring">Dashboard</a></li>
+        <li><a href="subscription.html">Subscription</a></li>
+        <li><a href="index.html" class="logout-nav-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Domain and Project Setup Section -->
+  <section class="domain-setup-wrapper">
+    <div class="domain-setup container">
+      <h2 class="setup-title">Set up a new website</h2>
+      <form id="setupForm" novalidate>
+        <div class="form-group domain-field">
+          <label for="domain">Choose Your Domain</label>
+          <div class="input-wrapper" id="domainWrapper">
+            <input type="text" id="domain" name="domain" placeholder="e.g., myproject" required
+              pattern="[a-zA-Z0-9]([a-zA-Z0-9\-]*[a-zA-Z0-9])?" minlength="1" maxlength="60"
+              title="Domain name must start and end with an alphanumeric character, and can only contain hyphens in between.">
+            <span class="domain-suffix">.webzome.com</span>
+          </div>
+          <div id="availabilityStatus" class="availability-status"></div>
+        </div>
+
+        <button type="submit" class="next-button" id="submitBtn">Next</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="section-settings-wrapper">
+    <header class="hero">
+      <h2>My Websites</h2>
+    </header>
+
+    <!-- Global Expiry Warning Banner -->
+    <div class="expiry-warning-banner" id="expiryBanner" role="alert" style="display:none;">
+      <div class="warn-icon"><i class="fas fa-crown" style="color: red;"></i></div>
+      <div class="warn-text">
+        <strong>Your current plan is approaching expiration.</strong>
+        <span>
+          <strong id="expiringDomainLabel">greengrowth.webzome.com</strong> expires in <strong>5 days</strong>.
+          Please upgrade your plan to ensure continued service.
+        </span>
+      </div>
+      <a href="subscription.html" class="renew-btn" id="renewNowBtn">Renew Now →</a>
+    </div>
+
+    <section class="container list_container">
+      <form class="list_form" id="websiteListForm" onsubmit="return false;"></form>
+    </section>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-bottom">
+        <span>All Rights Reserved</span>
+        <span>SCOPE INDIA & SUFFIX E SOLUTIONS PRIVATE LIMITED</span>
+        <span>© 2007-2025</span>
+        <span>|</span>
+        <a href="email-preview.html" class="footer-link">Email Templates</a>
+        <span>|</span>
+        <a href="website-list.html" class="footer-link">Website List View</a>
+
+        <div class="help-button" onclick="openHelpModal()">
+          <svg class="help-icon" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z" />
+          </svg>
+          Help
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Help Modal -->
+  <div class="modal-overlay" id="helpModal" onclick="closeHelpModal(event)">
+    <div class="help-modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2 class="modal-title">How can we help you?</h2>
+        <div class="close-button" onclick="closeHelpModal()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+          </svg>
+        </div>
+      </div>
+
+      <form id="helpForm" onsubmit="submitHelpForm(event)">
+        <div class="form-group">
+          <label class="form-label" for="name">Name</label>
+          <input type="text" id="name" name="name" class="form-input" placeholder="Enter your name" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="email">Email</label>
+          <input type="email" id="email" name="email" class="form-input" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="message">Message</label>
+          <textarea id="message" name="message" class="form-textarea" placeholder="How can we help you?" required></textarea>
+        </div>
+        <button type="submit" class="submit-button">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SUBSCRIPTION EXPIRY POPUP NOTIFICATION -->
+  <div id="expiryPopupBackdrop" onclick="dismissExpiryPopup()"></div>
+  <div id="expiryPopup" role="dialog" aria-modal="true" aria-labelledby="expiryPopupTitle">
+    <div class="ep-stripe"></div>
+    <div class="ep-body">
+      <div class="ep-header">
+        <div class="ep-icon-wrap"><i style="color: #dc2626;" class="fa-solid fa-bell"></i></div>
+        <div class="ep-title-group">
+          <div class="ep-label">
+            <span class="ep-label-dot"></span>
+            Subscription Alert
+          </div>
+          <div class="ep-title" id="expiryPopupTitle">Plan Expiring Soon!</div>
+        </div>
+        <button class="ep-close" onclick="dismissExpiryPopup()" title="Dismiss" aria-label="Dismiss notification">✕</button>
+      </div>
+      <div class="ep-divider"></div>
+      <p class="ep-message">
+        Your current plan is approaching expiration. Please <strong>upgrade your plan</strong> to ensure continued service and keep your website online for visitors.
+      </p>
+      <div class="ep-actions">
+        <a href="subscription.html" class="ep-btn-primary" id="expiryPopupRenewBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17 8l-1.41 1.41L17.17 11H9v2h8.17l-1.58 1.58L17 16l4-4-4-4z"/>
+            <path d="M5 5h7V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h7v-2H5V5z"/>
+          </svg>
+          Renew Now
+        </a>
+        <button class="ep-btn-secondary" onclick="dismissExpiryPopup()" id="expiryPopupDismissBtn">Remind Later</button>
+      </div>
+      <p class="ep-footer">This reminder appears once per session &mdash; plan expiry leads to automatic site unpublishing.</p>
+    </div>
+  </div>
+
+  <script src="static/assets/js/bootstrap.bundle.min.js"></script>
+  <script src="static/assets/js/demo-store.js"></script>
+  <script>
+    function openHelpModal() {
+      document.getElementById('helpModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeHelpModal(event) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById('helpModal').classList.remove('active');
+      document.body.style.overflow = 'auto';
+      document.getElementById('helpForm').reset();
+    }
+    function submitHelpForm(event) {
+      event.preventDefault();
+      alert("Thank you for your message! We'll get back to you soon.");
+      closeHelpModal();
+    }
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        closeHelpModal();
+        if (typeof window.dismissExpiryPopup === 'function') window.dismissExpiryPopup();
+      }
+    });
+
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.getElementById("navLinks");
+    hamburger.addEventListener("click", () => {
+      navLinks.classList.toggle("show");
+      hamburger.classList.toggle("active");
+    });
+
+    function renderDomains() {
+      const state = WebzomeDemo.loadState();
+      const form = document.getElementById('websiteListForm');
+      if (!state.domains.length) {
+        form.innerHTML = `<div style="justify-content:center;"><p style="color:white;">You don't have any websites yet.</p></div>`;
+        return;
+      }
+
+      let hasExpiring = false;
+      form.innerHTML = state.domains.map((domain, idx) => {
+        const isActive = domain.website_status === 'PUBLISHED' && !domain.is_expired;
+        if (domain.is_expiring_soon && isActive) {
+          hasExpiring = true;
+          document.getElementById('expiringDomainLabel').textContent = domain.domain_name + '.webzome.com';
+        }
+        const previewUrl = isActive
+          ? `templates/template-${domain.template_id || 1}/index.html`
+          : `website-inactive.html?site=${encodeURIComponent(domain.domain_name)}`;
+
+        return `
+          <div class="list_row${domain.is_expiring_soon ? ' row-expiring' : ''}" id="row-domain-${domain.id}">
+            <label class="input_style">${idx + 1}</label>
+            <div class="input-wrapper1">
+              <input type="text" id="domain_${domain.id}" name="domain" value="${domain.domain_name}" readonly>
+              <span class="domain-suffix1">.webzome.com</span>
+            </div>
+            <div class="visits" title="Total website visitors">
+              <i class="fas fa-chart-line"></i> <span>${domain.visit_count || 0}</span>
+            </div>
+            <div class="action-buttons-container">
+              <button class="action-btn preview" type="button" title="Preview" onclick="window.open('${previewUrl}', '_blank')">
+                <i class="fas fa-display icon"></i>
+              </button>
+              <button class="action-btn manage-content" type="button" title="Manage Content" onclick="openManage(${domain.id}, ${domain.template_id || 1})">
+                <i class="fas fa-pen icon"></i>
+              </button>
+              <button class="action-btn manage-subscription" type="button" title="Manage Subscription" onclick="window.location.href='subscription.html'">
+                <i class="fas fa-crown icon"></i>
+              </button>
+            </div>
+            <div class="status-section">
+              <div class="status-indicator ${isActive ? 'active' : 'disabled'}"
+                   title="${isActive ? 'Active' : 'Inactive'}"
+                   data-domain-id="${domain.id}"
+                   onclick="toggleWebsiteStatus(${domain.id}, this)"
+                   style="cursor:pointer;"></div>
+              <div class="status-dates">
+                <span class="since">Since: ${domain.created_date}</span>
+                ${domain.subscription_end ? `<span class="expires" title="Plan: ${domain.subscription_plan}" ${!isActive ? 'style="display:none;"' : ''}>Exp: ${domain.subscription_end}</span>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('expiryBanner').style.display = hasExpiring ? 'flex' : 'none';
+    }
+
+    function openManage(domainId, templateId) {
+      WebzomeDemo.setCurrentDomainId(domainId);
+      window.location.href = `menu-order.html?domain=${domainId}&template=${templateId}`;
+    }
+
+    function toggleWebsiteStatus(domainId, dotElement) {
+      WebzomeDemo.updateDomain(domainId, d => {
+        d.website_status = d.website_status === 'PUBLISHED' ? 'UNPUBLISHED' : 'PUBLISHED';
+      });
+      renderDomains();
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      renderDomains();
+
+      const form = document.getElementById('setupForm');
+      const domainInput = document.getElementById('domain');
+      const domainWrapper = document.getElementById('domainWrapper');
+      const submitBtn = document.getElementById('submitBtn');
+      const availabilityStatus = document.getElementById('availabilityStatus');
+      let checkTimeout;
+
+      function validateDomainFormat(domain) {
+        const pattern = /^[a-zA-Z0-9][a-zA-Z0-9-]*[a-zA-Z0-9]$|^[a-zA-Z0-9]$/;
+        return pattern.test(domain) && domain.length >= 1 && domain.length <= 63;
+      }
+
+      domainInput.addEventListener('input', function () {
+        clearTimeout(checkTimeout);
+        const domain = this.value.trim();
+        availabilityStatus.innerHTML = '';
+        domainWrapper.classList.remove('is-valid', 'is-invalid');
+        submitBtn.disabled = false;
+
+        if (!domain) return;
+        if (!validateDomainFormat(domain)) {
+          domainWrapper.classList.add('is-invalid');
+          availabilityStatus.innerHTML = '<span class="status-taken">✗ Invalid format (letters, numbers, hyphens only)</span>';
+          return;
+        }
+
+        availabilityStatus.innerHTML = '<span class="status-checking">Checking availability...</span>';
+        checkTimeout = setTimeout(() => {
+          if (WebzomeDemo.isDomainAvailable(domain)) {
+            domainWrapper.classList.remove('is-invalid');
+            domainWrapper.classList.add('is-valid');
+            availabilityStatus.innerHTML = '<span class="status-available">✓ Domain is available!</span>';
+            submitBtn.disabled = false;
+          } else {
+            domainWrapper.classList.remove('is-valid');
+            domainWrapper.classList.add('is-invalid');
+            availabilityStatus.innerHTML = '<span class="status-taken">✗ Domain is already taken</span>';
+            submitBtn.disabled = true;
+          }
+        }, 300);
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const domain = domainInput.value.trim();
+        if (!domain || !validateDomainFormat(domain)) {
+          domainWrapper.classList.add('is-invalid');
+          return;
+        }
+        if (!WebzomeDemo.isDomainAvailable(domain)) {
+          domainWrapper.classList.add('is-invalid');
+          availabilityStatus.innerHTML = '<span class="status-taken">✗ Domain is already taken</span>';
+          return;
+        }
+        const created = WebzomeDemo.addDomain(domain);
+        window.location.href = `templates.html?domain=${created.id}`;
+      });
+    });
+
+    (function () {
+      var SESSION_KEY = 'wz_expiry_popup_dismissed_v2';
+      function showExpiryPopup(force) {
+        if (!force && sessionStorage.getItem(SESSION_KEY)) return;
+        var backdrop = document.getElementById('expiryPopupBackdrop');
+        var popup = document.getElementById('expiryPopup');
+        if (!backdrop || !popup) return;
+        backdrop.classList.add('show');
+        requestAnimationFrame(() => requestAnimationFrame(() => popup.classList.add('show')));
+      }
+      window.showExpiryPopup = showExpiryPopup;
+      window.dismissExpiryPopup = function () {
+        var backdrop = document.getElementById('expiryPopupBackdrop');
+        var popup = document.getElementById('expiryPopup');
+        if (popup) popup.classList.remove('show');
+        if (backdrop) setTimeout(() => backdrop.classList.remove('show'), 300);
+        sessionStorage.setItem(SESSION_KEY, '1');
+      };
+      setTimeout(() => showExpiryPopup(false), 1200);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Tracking - Surveillance System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .search-section {
+            background: white;
+            border-radius: 7px;
+            padding: 40px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+
+        .search-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .search-icon {
+            font-size: 64px;
+            margin-bottom: 15px;
+            color: #2291c1;
+        }
+
+        .search-header h1 {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .search-header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .search-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .plate-input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 7px;
+            font-size: 18px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-family: monospace;
+            transition: all 0.3s;
+            text-align: center;
+            letter-spacing: 3px;
+        }
+
+        .plate-input:focus {
+            outline: none;
+            border-color: #2291c1;
+            box-shadow: 0 0 0 4px rgba(34, 145, 193, 0.15);
+        }
+
+        .search-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #2291c1 0%, #71baeb 20%, #71baeb 70%, #2291c1 90%, #71baeb 100%);
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(34, 145, 193, 0.4);
+        }
+
+        .demo-plates {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .plate-chip {
+            border: 1px solid #bcdff2;
+            background: #eef7fc;
+            color: #186f95;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-family: monospace;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .plate-chip:hover {
+            background: #d7eefb;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2291c1;
+            padding: 15px 20px;
+            border-radius: 7px;
+            margin-top: 20px;
+            color: #2291c1;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .recent-searches {
+            background: white;
+            border-radius: 7px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .recent-searches h2 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .search-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .search-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 7px;
+            transition: all 0.3s;
+        }
+
+        .search-item:hover {
+            border-color: #2291c1;
+            box-shadow: 0 3px 12px rgba(34, 145, 193, 0.15);
+        }
+
+        .search-plate {
+            font-size: 18px;
+            font-weight: 700;
+            font-family: monospace;
+            color: #333;
+            letter-spacing: 2px;
+        }
+
+        .search-time {
+            color: #999;
+            font-size: 14px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .spinner {
+            display: inline-block;
+            animation: spin 1s linear infinite;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="dashboard.html" class="navbar-brand">
+            <img src="assets/img/logo.png" alt="Logo">
+            <span>Surveillance System</span>
+        </a>
+        <div class="navbar-menu">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="vehicle-tracking.html" class="active">Vehicle Tracking</a>
+            <a href="login.html">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container container-narrow">
+        <div class="search-section">
+            <div class="search-header">
+                <div class="search-icon"><i class="bi bi-search"></i></div>
+                <h1>Vehicle Tracking System</h1>
+                <p>Enter a license plate to track vehicle movement across all cameras</p>
+            </div>
+
+            <form id="trackingForm" class="search-form">
+                <div class="form-group">
+                    <label for="license_plate">License Plate Number</label>
+                    <input
+                        type="text"
+                        id="license_plate"
+                        name="license_plate"
+                        class="plate-input"
+                        placeholder="X985VD"
+                        pattern="[A-Za-z0-9]+"
+                        required
+                        autofocus
+                    >
+                </div>
+
+                <button type="submit" id="searchBtn" class="search-btn">
+                    <span><i class="bi bi-search"></i></span>
+                    <span>Track Vehicle</span>
+                </button>
+
+                <div class="demo-plates">
+                    <span>Sample plates in demo:</span>
+                    <button type="button" class="plate-chip" onclick="fillPlate('X985VD')">X985VD</button>
+                    <button type="button" class="plate-chip" onclick="fillPlate('845ZDS')">845ZDS</button>
+                    <button type="button" class="plate-chip" onclick="fillPlate('JV316S')">JV316S</button>
+                    <button type="button" class="plate-chip" onclick="fillPlate('P254NB')">P254NB</button>
+                </div>
+
+                <div class="info-box">
+                    <i class="bi bi-exclamation-octagon"></i> The system will scan all tracking cameras to locate the vehicle and generate a complete route map with timestamps and images.
+                </div>
+            </form>
+        </div>
+
+        <div class="recent-searches">
+            <h2><i class="bi bi-card-list"></i> Recent Searches</h2>
+            <div id="recentSearchesContainer"></div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        function fillPlate(plate) {
+            const input = document.getElementById('license_plate');
+            input.value = plate;
+            input.focus();
+        }
+
+        function renderRecentSearches() {
+            const recent = SurveillanceApp.getRecentSearches().slice(0, 5);
+            const container = document.getElementById('recentSearchesContainer');
+
+            if (!recent.length) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon"><i class="bi bi-mailbox"></i></div>
+                        <p>No recent searches</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="search-list">
+                    ${recent.map(s => `
+                        <div class="search-item">
+                            <div>
+                                <div class="search-plate">${s.license_plate}</div>
+                                <div class="search-time">${s.searched_at}</div>
+                            </div>
+                            <a href="tracking-result.html?searchId=${s.id}&plate=${encodeURIComponent(s.license_plate)}"
+                               style="color:#2291c1; text-decoration: none; font-weight: 600;">
+                                View Results &rarr;
+                            </a>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        document.getElementById('license_plate').addEventListener('input', function (e) {
+            e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        });
+
+        document.getElementById('trackingForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const plate = document.getElementById('license_plate').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+            if (!plate) return;
+
+            const btn = document.getElementById('searchBtn');
+            btn.innerHTML = '<span class="spinner"><i class="bi bi-hourglass-split"></i></span> <span>Tracking...</span>';
+            btn.disabled = true;
+
+            const entry = SurveillanceApp.recordSearch(plate);
+            setTimeout(() => {
+                window.location.href = `processing.html?searchId=${entry.id}&plate=${encodeURIComponent(entry.license_plate)}`;
+            }, 350);
+        });
+
+        window.addEventListener('load', renderRecentSearches);
+    </script>
+</body>
+</html>

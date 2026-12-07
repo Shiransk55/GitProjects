@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Webzome – Manage Social Media</title>
+  <link rel="stylesheet" href="../static/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../static/css/all.min.css">
+  <link rel="stylesheet" href="../static/css/temp_search.css" />
+  <link rel="stylesheet" href="../static/css/social.css" />
+  <link rel="stylesheet" href="../static/css/banner.css" />
+  <link rel="stylesheet" href="../static/css/serene.css" />
+  <link rel="stylesheet" href="../static/css/responsive.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="../index.html" style="text-decoration:none;"><h1 class="logo">Webzome</h1></a>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../dashboard.html">Dashboard</a></li>
+        <li><a href="../subscription.html">Subscription</a></li>
+        <li><a href="../index.html" class="logout-nav-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div id="toastMsg" style="
+    display:none;position:fixed;top:20px;right:20px;z-index:9999;
+    padding:12px 20px;border-radius:8px;font-size:14px;color:#fff;
+    background:#28a745;box-shadow:0 4px 15px rgba(0,0,0,0.2);
+    transition:opacity .3s ease;">
+  </div>
+
+  <section class="social-media-edit-wrapper">
+    <div class="section-header">
+      <h2>Manage Social Media</h2>
+      <h3 id="domainHeader">mybrand.webzome.com</h3>
+    </div>
+    <div class="glass-card">
+      <div class="glass-card-header">
+        <button type="button" onclick="goBack()" class="back-btn">
+          <i class="fas fa-arrow-left"></i> Back
+        </button>
+      </div>
+
+      <form id="socialForm" onsubmit="return false;"></form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-bottom">
+        <span>Copyright © 2007-<span id="year"></span> SCOPE INDIA & SUFFIX E SOLUTIONS PRIVATE LIMITED All Rights Reserved.</span>
+        <span>|</span>
+        <a href="#" class="footer-link">Privacy Policy</a>
+        <span>|</span>
+        <a href="#" class="footer-link">Blog</a>
+        <div class="help-button" onclick="openHelpModal()">
+          <svg class="help-icon" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/>
+          </svg>
+          Help
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="helpModal" onclick="closeHelpModal(event)">
+    <div class="help-modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2 class="modal-title">How can we help you?</h2>
+        <div class="close-button" onclick="closeHelpModal()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+          </svg>
+        </div>
+      </div>
+      <form id="helpForm" onsubmit="submitHelpForm(event)">
+        <div class="form-group"><label class="form-label" for="name">Name</label><input type="text" id="name" name="name" class="form-input" placeholder="Enter your name" required></div>
+        <div class="form-group"><label class="form-label" for="email">Email</label><input type="email" id="email" name="email" class="form-input" placeholder="Enter your email" required></div>
+        <div class="form-group"><label class="form-label" for="message">Message</label><textarea id="message" name="message" class="form-textarea" placeholder="How can we help you?" required></textarea></div>
+        <button type="submit" class="submit-button">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="../static/assets/js/bootstrap.bundle.min.js"></script>
+  <script src="../static/assets/js/demo-store.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const domain = WebzomeDemo.getCurrentDomain();
+    document.getElementById('domainHeader').textContent = domain.domain_name + '.webzome.com';
+
+    function goBack() {
+      window.location.href = `../menu-order.html?domain=${domain.id}`;
+    }
+
+    const PLATFORMS = [
+      { key: 'facebook', label: 'Facebook Page URL', placeholder: 'https://facebook.com/yourpage' },
+      { key: 'instagram', label: 'Instagram Page URL', placeholder: 'https://instagram.com/yourhandle' },
+      { key: 'twitter', label: 'Twitter/X Page URL', placeholder: 'https://x.com/yourhandle' },
+      { key: 'linkedin', label: 'LinkedIn Profile URL', placeholder: 'https://linkedin.com/in/yourprofile' },
+      { key: 'youtube', label: 'YouTube Channel URL', placeholder: 'https://youtube.com/@yourchannel' },
+      { key: 'pinterest', label: 'Pinterest Page URL', placeholder: 'https://pinterest.com/yourprofile' },
+      { key: 'tiktok', label: 'TikTok Page URL', placeholder: 'https://tiktok.com/@yourhandle' }
+    ];
+
+    let timeout;
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toastMsg');
+      toast.textContent = msg;
+      toast.style.background = isError ? '#e74c3c' : '#28a745';
+      toast.style.display = 'block';
+      toast.style.opacity = '1';
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => { toast.style.display = 'none'; }, 300);
+      }, 2500);
+    }
+
+    function saveSocialData() {
+      WebzomeDemo.updateDomain(domain.id, d => {
+        PLATFORMS.forEach(p => {
+          const urlEl = document.querySelector(`input[name="${p.key}"]`);
+          const ordEl = document.querySelector(`select[name="${p.key}_order"]`);
+          d.sections.social.platforms[p.key] = {
+            url: urlEl ? urlEl.value.trim() : '',
+            order: ordEl ? parseInt(ordEl.value, 10) : 1
+          };
+        });
+      });
+      showToast('Saved successfully!');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('socialForm');
+      const saved = domain.sections.social.platforms;
+      form.innerHTML = PLATFORMS.map((p, idx) => {
+        const current = saved[p.key] || { url: '', order: idx + 1 };
+        const options = [1, 2, 3, 4, 5, 6, 7].map(n =>
+          `<option value="${n}" ${Number(current.order) === n ? 'selected' : ''}>${n}</option>`
+        ).join('');
+        return `
+          <div class="social-row">
+            <div class="form-group flex-grow-1">
+              <label class="input-label">${p.label}</label>
+              <input type="url" name="${p.key}" value="${current.url || ''}" class="text-input" placeholder="${p.placeholder}" />
+            </div>
+            <div class="form-group order-group">
+              <label class="input-label">Order</label>
+              <select name="${p.key}_order" class="menu-order-select" data-platform="${p.key}">${options}</select>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      form.addEventListener('input', (e) => {
+        if (e.target.classList.contains('menu-order-select')) return;
+        clearTimeout(timeout);
+        timeout = setTimeout(saveSocialData, 700);
+      });
+
+      const selects = Array.from(document.querySelectorAll('.menu-order-select'));
+      selects.forEach(s => s.dataset.prev = s.value);
+      let isSwapping = false;
+      selects.forEach(select => {
+        select.addEventListener('focus', () => { if (!isSwapping) select.dataset.prev = select.value; });
+        select.addEventListener('mousedown', () => { if (!isSwapping) select.dataset.prev = select.value; });
+        select.addEventListener('change', () => {
+          if (isSwapping) return;
+          const prev = select.dataset.prev || '';
+          const chosen = select.value;
+          const colliding = selects.find(s => s !== select && s.value === chosen);
+          if (colliding) {
+            isSwapping = true;
+            colliding.value = prev;
+            colliding.dataset.prev = prev;
+            isSwapping = false;
+          }
+          select.dataset.prev = select.value;
+          saveSocialData();
+        });
+      });
+    });
+
+    function openHelpModal() { document.getElementById('helpModal').classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeHelpModal(event) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById('helpModal').classList.remove('active');
+      document.body.style.overflow = 'auto';
+      document.getElementById('helpForm').reset();
+    }
+    function submitHelpForm(event) { event.preventDefault(); alert("Thank you for your message! We'll get back to you soon."); closeHelpModal(); }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeHelpModal(); });
+    document.getElementById("hamburger").addEventListener("click", () => {
+      document.getElementById("navLinks").classList.toggle("show");
+      document.getElementById("hamburger").classList.toggle("active");
+    });
+  </script>
+</body>
+</html>

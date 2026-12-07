@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SentinelAI — Home Surveillance &amp; Theft Detection UI</title>
+  <meta name="description" content="Pure UI/UX command dashboard for AI-powered home surveillance using YOLOv8 person detection and VideoMAE spatiotemporal theft recognition." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Rail -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <circle cx="12" cy="11" r="3" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">SentinelAI</span>
+          <span class="brand-sub">Home Surveillance</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Primary Navigation">
+        <button class="nav-item active" data-view="monitor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="2" y="3" width="20" height="14" rx="2" />
+            <path d="M8 21h8M12 17v4" />
+          </svg>
+          <span>Live Monitor</span>
+          <span class="nav-badge live-dot">LIVE</span>
+        </button>
+
+        <button class="nav-item" data-view="alerts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+            <line x1="12" y1="9" x2="12" y2="13" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          <span>Evidence Vault</span>
+          <span class="nav-badge count-badge" id="alert-count-badge">3</span>
+        </button>
+
+        <button class="nav-item" data-view="analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 3v18h18" />
+            <path d="M18 9l-5 5-4-4-3 3" />
+          </svg>
+          <span>Model &amp; Pipeline</span>
+        </button>
+
+        <button class="nav-item" data-view="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span>System Config</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="model-pill">
+          <span class="pill-dot"></span>
+          <div>
+            <div class="pill-title">YOLOv8n + VideoMAE</div>
+            <div class="pill-meta" id="sidebar-device-label">CUDA Mode • Skip 3/8</div>
+          </div>
+        </div>
+        <div class="demo-notice">
+          Static UI/UX Showcase • Client-Side Simulation
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <!-- Top Command Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="page-title">Live Surveillance Monitor</h1>
+            <p class="page-subtitle" id="page-subtitle">Real-time person localization &amp; 16-frame action recognition</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="status-chip" id="global-status-chip" data-state="normal">
+            <span class="status-pulse"></span>
+            <span id="global-status-text">SYSTEM NORMAL</span>
+          </div>
+
+          <div class="clock-chip mono" id="live-clock">--:--:--</div>
+
+          <button class="btn btn-danger-outline btn-sm" id="reset-alert-btn" title="Reset alert_sent flag so next theft event dispatches SMTP email">
+            Reset Cooldown
+          </button>
+        </div>
+      </header>
+
+      <!-- Alert Banner (Shown dynamically when THEFT state triggers) -->
+      <div class="theft-banner hidden" id="theft-banner" role="alert">
+        <div class="theft-banner-content">
+          <span class="banner-icon">⚠</span>
+          <div>
+            <strong>!!! THEFT DETECTED !!!</strong>
+            <span id="theft-banner-detail">CAM-01 Front Porch • Confidence 88.4% • Evidence snapshot captured</span>
+          </div>
+        </div>
+        <div class="theft-banner-actions">
+          <button class="btn btn-sm btn-light" id="inspect-latest-btn">Inspect Evidence</button>
+          <button class="btn btn-sm btn-ghost-light" id="dismiss-banner-btn">Acknowledge</button>
+        </div>
+      </div>
+
+      <!-- VIEW 1: LIVE MONITOR -->
+      <main class="view active" id="view-monitor">
+        <div class="monitor-layout">
+          <!-- Left / Primary Feed Column -->
+          <section class="feed-column">
+            <!-- Camera Toolbar -->
+            <div class="toolbar card">
+              <div class="toolbar-group">
+                <span class="toolbar-label">Source</span>
+                <div class="segmented" id="source-selector">
+                  <button class="seg-btn active" data-source="simulated">Simulated Feeds</button>
+                  <button class="seg-btn" data-source="webcam">Live Webcam</button>
+                  <button class="seg-btn" data-source="upload">Upload Video</button>
+                </div>
+                <input type="file" id="video-upload-input" accept="video/*" hidden />
+              </div>
+
+              <div class="toolbar-group">
+                <span class="toolbar-label">Scenario</span>
+                <div class="segmented" id="scenario-selector">
+                  <button class="seg-btn active" data-scenario="normal">Normal</button>
+                  <button class="seg-btn" data-scenario="loitering">Loitering</button>
+                  <button class="seg-btn danger" data-scenario="theft">Trigger Theft</button>
+                </div>
+              </div>
+
+              <div class="toolbar-group">
+                <button class="btn btn-sm btn-secondary" id="layout-toggle-btn">Grid View (4)</button>
+                <button class="btn btn-sm btn-secondary" id="ir-toggle-btn">Night IR</button>
+              </div>
+            </div>
+
+            <!-- Primary Camera Viewport -->
+            <div class="viewport-grid single-mode" id="viewport-grid">
+              <div class="camera-card primary-cam" data-cam="0">
+                <div class="cam-header">
+                  <div class="cam-id">
+                    <span class="rec-dot"></span>
+                    <span>CAM-01 • Front Porch</span>
+                  </div>
+                  <div class="cam-badges">
+                    <span class="cam-tag mono" id="cam0-fps">30 FPS</span>
+                    <span class="cam-tag mono" id="cam0-persons">1 Person</span>
+                    <span class="cam-tag status-tag normal" id="cam0-state">Normal</span>
+                  </div>
+                </div>
+                <div class="canvas-wrap">
+                  <canvas id="cam-canvas-0" width="960" height="540"></canvas>
+                  <video id="webcam-video" autoplay muted playsinline hidden></video>
+                  <video id="uploaded-video" loop muted playsinline hidden></video>
+                  <div class="scanline-overlay" aria-hidden="true"></div>
+                </div>
+              </div>
+
+              <div class="camera-card secondary-cam" data-cam="1">
+                <div class="cam-header">
+                  <div class="cam-id"><span class="rec-dot"></span><span>CAM-02 • Living Room</span></div>
+                  <div class="cam-badges"><span class="cam-tag status-tag normal" id="cam1-state">Normal</span></div>
+                </div>
+                <div class="canvas-wrap">
+                  <canvas id="cam-canvas-1" width="640" height="360"></canvas>
+                </div>
+              </div>
+
+              <div class="camera-card secondary-cam" data-cam="2">
+                <div class="cam-header">
+                  <div class="cam-id"><span class="rec-dot"></span><span>CAM-03 • Garage Entry</span></div>
+                  <div class="cam-badges"><span class="cam-tag status-tag normal" id="cam2-state">Normal</span></div>
+                </div>
+                <div class="canvas-wrap">
+                  <canvas id="cam-canvas-2" width="640" height="360"></canvas>
+                </div>
+              </div>
+
+              <div class="camera-card secondary-cam" data-cam="3">
+                <div class="cam-header">
+                  <div class="cam-id"><span class="rec-dot"></span><span>CAM-04 • Back Patio</span></div>
+                  <div class="cam-badges"><span class="cam-tag status-tag normal" id="cam3-state">Normal</span></div>
+                </div>
+                <div class="canvas-wrap">
+                  <canvas id="cam-canvas-3" width="640" height="360"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- 16-Frame VideoMAE Temporal Buffer Strip -->
+            <div class="card buffer-card">
+              <div class="card-head">
+                <div>
+                  <h3>VideoMAE 16-Frame Temporal Buffer</h3>
+                  <p class="muted">Sliding <code class="mono">deque(maxlen=16)</code> • UniformTemporalSubsample(16) • 224×224px</p>
+                </div>
+                <span class="mono badge-soft" id="buffer-status">16 / 16 Frames Ready</span>
+              </div>
+              <div class="buffer-strip" id="buffer-strip" aria-label="16 Frame Temporal Buffer">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </section>
+
+          <!-- Right / AI Telemetry Column -->
+          <aside class="telemetry-column">
+            <!-- Confidence Gauge & Softmax Output -->
+            <div class="card telemetry-card">
+              <div class="card-head">
+                <h3>VideoMAE Theft Confidence</h3>
+                <span class="mono badge-soft" id="threshold-pill">Threshold: 60%</span>
+              </div>
+
+              <div class="gauge-wrap">
+                <div class="gauge-value-row">
+                  <span class="gauge-number mono" id="confidence-value">12.4%</span>
+                  <span class="gauge-class normal" id="confidence-label">NORMAL</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="confidence-bar" style="width: 12.4%"></div>
+                  <div class="threshold-marker" id="threshold-marker" style="left: 60%" title="Classification Threshold"></div>
+                </div>
+                <div class="softmax-row mono">
+                  <span>Normal [0]: <strong id="prob-normal">87.6%</strong></span>
+                  <span>Theft [1]: <strong id="prob-theft">12.4%</strong></span>
+                </div>
+              </div>
+
+              <div class="sparkline-wrap">
+                <div class="sparkline-head">
+                  <span class="muted">Temporal Confidence Stream</span>
+                  <span class="mono muted">Last 60 ticks</span>
+                </div>
+                <canvas id="sparkline-canvas" width="340" height="92"></canvas>
+              </div>
+            </div>
+
+            <!-- Adaptive Inference Telemetry -->
+            <div class="card telemetry-card">
+              <div class="card-head">
+                <h3>Inference Pipeline</h3>
+                <button class="btn-link mono" id="toggle-device-btn">Switch CUDA/CPU</button>
+              </div>
+              <div class="kv-grid">
+                <div class="kv-item">
+                  <span class="kv-label">Compute Device</span>
+                  <span class="kv-val mono" id="tele-device">CUDA (GPU)</span>
+                </div>
+                <div class="kv-item">
+                  <span class="kv-label">YOLOv8n Skip</span>
+                  <span class="kv-val mono" id="tele-yolo-skip">Every 3 frames</span>
+                </div>
+                <div class="kv-item">
+                  <span class="kv-label">VideoMAE Skip</span>
+                  <span class="kv-val mono" id="tele-mae-skip">Every 8 frames</span>
+                </div>
+                <div class="kv-item">
+                  <span class="kv-label">Email Dispatch</span>
+                  <span class="kv-val mono" id="tele-email-state">Armed (Ready)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Event Feed -->
+            <div class="card telemetry-card event-feed-card">
+              <div class="card-head">
+                <h3>Live Event Stream</h3>
+                <button class="btn-link" id="view-all-alerts-btn">Open Vault →</button>
+              </div>
+              <ul class="event-list" id="live-event-list">
+                <!-- Populated by JS -->
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </main>
+
+      <!-- VIEW 2: EVIDENCE VAULT & ALERTS -->
+      <main class="view" id="view-alerts">
+        <div class="view-header-bar">
+          <div class="filter-pills" id="vault-filters">
+            <button class="filter-pill active" data-filter="all">All Incidents</button>
+            <button class="filter-pill" data-filter="theft">Theft Alerts</button>
+            <button class="filter-pill" data-filter="warning">Suspicious Activity</button>
+            <button class="filter-pill" data-filter="email">Email Dispatched</button>
+          </div>
+          <div class="vault-actions">
+            <button class="btn btn-sm btn-secondary" id="simulate-incident-btn">+ Capture Test Evidence</button>
+            <button class="btn btn-sm btn-danger-outline" id="clear-vault-btn">Clear Demo Log</button>
+          </div>
+        </div>
+
+        <div class="vault-grid" id="vault-grid">
+          <!-- Populated by JS -->
+        </div>
+      </main>
+
+      <!-- VIEW 3: MODEL & PIPELINE ANALYTICS -->
+      <main class="view" id="view-analytics">
+        <div class="analytics-grid">
+          <!-- Architecture Flow -->
+          <div class="card full-span">
+            <div class="card-head">
+              <div>
+                <h3>Dual-Model Inference Architecture</h3>
+                <p class="muted">How <code class="mono">surveillance.py</code> fuses YOLOv8n spatial person localization with VideoMAE temporal action classification</p>
+              </div>
+              <span class="badge-soft mono">MCG-NJU/videomae-base + YOLOv8n</span>
+            </div>
+            <div class="pipeline-flow">
+              <div class="pipe-node">
+                <span class="pipe-step mono">01</span>
+                <h4>Video Capture</h4>
+                <p>OpenCV stream (<code class="mono">VIDEO_SOURCE</code>) at 30 FPS</p>
+              </div>
+              <div class="pipe-arrow">→</div>
+              <div class="pipe-node">
+                <span class="pipe-step mono">02</span>
+                <h4>YOLOv8n Detector</h4>
+                <p>Detects <code class="mono">classes=[0]</code> (person) bounding boxes</p>
+              </div>
+              <div class="pipe-arrow">→</div>
+              <div class="pipe-node">
+                <span class="pipe-step mono">03</span>
+                <h4>16-Frame Buffer</h4>
+                <p>Subsample, ImageNet norm, resize &amp; crop 224×224</p>
+              </div>
+              <div class="pipe-arrow">→</div>
+              <div class="pipe-node">
+                <span class="pipe-step mono">04</span>
+                <h4>VideoMAE Classifier</h4>
+                <p>12 Transformer layers, 768 hidden, 12 attention heads</p>
+              </div>
+              <div class="pipe-arrow">→</div>
+              <div class="pipe-node highlight">
+                <span class="pipe-step mono">05</span>
+                <h4>SMTP Evidence Alert</h4>
+                <p>Triggers at <code class="mono">&gt;0.60</code> prob, attaches <code class="mono">evidence.jpg</code></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Evaluation Metrics KPIs -->
+          <div class="kpi-row full-span">
+            <div class="card kpi-card">
+              <span class="kpi-label">Model Architecture</span>
+              <strong class="kpi-value mono">VideoMAE</strong>
+              <span class="kpi-sub">16 frames • patch 16 • tubelet 2</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Training Config</span>
+              <strong class="kpi-value mono">15 Epochs</strong>
+              <span class="kpi-sub">LR 5e-5 • Batch Size 2</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Validation Accuracy</span>
+              <strong class="kpi-value mono accent-green">93.8%</strong>
+              <span class="kpi-sub">Demo benchmark (test split)</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Theft Precision / F1</span>
+              <strong class="kpi-value mono">95.0% / 0.94</strong>
+              <span class="kpi-sub">Binary classification (Normal vs Theft)</span>
+            </div>
+          </div>
+
+          <!-- Training Loss & Accuracy Curve -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Fine-Tuning Convergence (15 Epochs)</h3>
+                <p class="muted">Simulated representation of <code class="mono">train_theft_detector.py</code></p>
+              </div>
+            </div>
+            <canvas id="training-chart" width="560" height="260"></canvas>
+          </div>
+
+          <!-- Model Config Spec -->
+          <div class="card">
+            <div class="card-head">
+              <h3>Model Hyperparameters &amp; Spec</h3>
+              <span class="mono badge-soft">final_theft_model/config.json</span>
+            </div>
+            <div class="spec-table">
+              <div class="spec-row"><span>Architecture</span><code class="mono">VideoMAEForVideoClassification</code></div>
+              <div class="spec-row"><span>Label Mapping</span><code class="mono">0: "normal", 1: "theft"</code></div>
+              <div class="spec-row"><span>Input Resolution</span><code class="mono">16 × 3 × 224 × 224</code></div>
+              <div class="spec-row"><span>Encoder Layers / Heads</span><code class="mono">12 layers / 12 heads (768d)</code></div>
+              <div class="spec-row"><span>Decoder Layers / Heads</span><code class="mono">4 layers / 6 heads (384d)</code></div>
+              <div class="spec-row"><span>Person Detector</span><code class="mono">YOLOv8n (COCO class 0)</code></div>
+              <div class="spec-row"><span>Alert Cooldown Logic</span><code class="mono">Single dispatch per incident</code></div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- VIEW 4: SYSTEM CONFIGURATION -->
+      <main class="view" id="view-settings">
+        <div class="settings-grid">
+          <div class="card">
+            <div class="card-head">
+              <h3>Detection &amp; Inference Settings</h3>
+            </div>
+            <div class="form-stack">
+              <label class="form-field">
+                <div class="field-top">
+                  <span>Theft Alert Confidence Threshold</span>
+                  <strong class="mono" id="setting-threshold-val">60%</strong>
+                </div>
+                <input type="range" id="setting-threshold" min="30" max="95" value="60" />
+                <small class="muted">Frames exceeding this probability trigger <code class="mono">THEFT</code> state and capture <code class="mono">evidence.jpg</code>.</small>
+              </label>
+
+              <label class="form-field">
+                <span>Hardware Acceleration Profile</span>
+                <select id="setting-device">
+                  <option value="cuda">CUDA GPU (YOLO skip: 3, VideoMAE skip: 8)</option>
+                  <option value="cpu">CPU Fallback (YOLO skip: 5, VideoMAE skip: 20)</option>
+                </select>
+              </label>
+
+              <div class="toggle-list">
+                <label class="toggle-row">
+                  <span>Show YOLOv8 Bounding Boxes</span>
+                  <input type="checkbox" id="setting-boxes" checked />
+                </label>
+                <label class="toggle-row">
+                  <span>Show HUD Scanlines &amp; Reticle</span>
+                  <input type="checkbox" id="setting-hud" checked />
+                </label>
+                <label class="toggle-row">
+                  <span>Audible Alert Chime (Web Audio)</span>
+                  <input type="checkbox" id="setting-audio" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Automated SMTP Email Alert Preview</h3>
+              <span class="badge-soft mono">SSL Port 465</span>
+            </div>
+            <div class="form-stack">
+              <label class="form-field">
+                <span>Sender Email (Placeholder)</span>
+                <input type="email" id="setting-sender" value="security-bot@example.com" />
+              </label>
+              <label class="form-field">
+                <span>Recipient Email (Placeholder)</span>
+                <input type="email" id="setting-receiver" value="homeowner@example.com" />
+              </label>
+              <div class="email-preview-box">
+                <div class="email-preview-head">
+                  <span class="mono">Subject: 🚨 ALERT: Theft Detected!</span>
+                </div>
+                <p class="muted" id="email-preview-body">
+                  From: security-bot@example.com → To: homeowner@example.com<br />
+                  Body: "Theft detected with 88.4% confidence."<br />
+                  Attachment: <code class="mono">evidence.jpg</code>
+                </p>
+              </div>
+              <button class="btn btn-primary" id="test-email-btn">Simulate Email Dispatch</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Evidence Inspection Modal -->
+  <div class="modal-backdrop hidden" id="evidence-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="modal-title">Evidence Snapshot Inspector</h3>
+          <p class="muted mono" id="modal-meta"></p>
+        </div>
+        <button class="icon-btn" id="close-modal-btn" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <img id="modal-image" alt="Captured evidence snapshot" />
+        <div class="modal-details" id="modal-details"></div>
+      </div>
+      <div class="modal-foot">
+        <a id="download-evidence-link" class="btn btn-secondary" download="evidence.jpg">Download evidence.jpg</a>
+        <button class="btn btn-primary" id="modal-close-action">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

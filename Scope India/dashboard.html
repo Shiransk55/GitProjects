@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="utf-8">
+        <title>SCOPE INDIA - Dashboard</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <meta content="SCOPE INDIA Student Dashboard" name="keywords">
+        <meta content="SCOPE INDIA Student Dashboard" name="description">
+
+        <!-- Google Web Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wdth,wght@0,75..100,300..800;1,75..100,300..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet"> 
+
+        <!-- Icon Font Stylesheet -->
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+        <!-- Libraries Stylesheet -->
+        <link href="lib/animate/animate.min.css" rel="stylesheet">
+        <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+        <!-- Customized Bootstrap Stylesheet -->
+        <link href="css/bootstrap.min.css" rel="stylesheet">
+
+        <!-- Template Stylesheet -->
+        <link href="css/style.css" rel="stylesheet">
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <style>
+            .left_move{
+                position: relative;
+                animation: Lmove 1s;
+            }
+            @keyframes Lmove {
+                0%{
+                    right:-150%
+                }
+                100%{
+                    right:0%;
+                }
+            }
+            .right_move{
+                position: relative;
+                animation: Rmove 1s;
+            }
+            @keyframes Rmove {
+                0%{
+                    left:-150%
+                }
+                100%{
+                    left:0%;
+                }
+            }
+            .aqua{
+                color: #00a2ff;
+                cursor: pointer;
+            }
+            .toggle-button {
+                padding: 10px 20px;
+                background-color: #007bff;
+                color: white;
+                border: none;
+                cursor: pointer;
+                font-size: 16px;
+                border-radius: 5px;
+            }
+            .collapsible-content {
+                display: none;
+                padding: 10px;
+                margin-top: 10px;
+                background-color: #f8f9fa;
+                border: 1px solid #ddd;
+                border-radius: 5px;
+            }
+            .inline{
+                display:inline-block;
+            }
+            .search-container {
+                position: relative;
+                width: 300px;
+            }
+            .search-container input {
+                width: 100%;
+                padding: 10px 35px 10px 12px;
+                border: 1px solid #ccc;
+                border-radius: 25px;
+            }
+            .search-container i {
+                position: absolute;
+                right: 10px;
+                top: 50%;
+                transform: translateY(-50%);
+                font-size: 18px;
+                color: #00a2ff;
+            }
+        </style>
+</head>
+
+<body>
+
+    <div class="container-fluid position-relative p-0">
+        <nav class="navbar navbar-expand-lg navbar-light px-4 px-lg-5 py-3 py-lg-0">
+            <a href="index.html" class="navbar-brand p-0">
+                <h1 class="text-primary"><img src="img/header_01.jpg" style="border-radius:5px;" alt="SCOPE INDIA"></h1>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                <span class="fa fa-bars"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <div class="navbar-nav ms-auto py-0">
+                    <a href="index.html" class="nav-item nav-link">Home</a>
+                    <a href="about.html" class="nav-item nav-link">About</a>
+                    <a href="contact.html" class="nav-item nav-link">Contact</a>
+                    <a href="dashboard.html" class="nav-item nav-link active">Dashboard</a>
+                    <a href="join.html" class="nav-item nav-link">Join Now</a>
+                </div>
+                <a href="log_in.html" class="btn btn-primary me-2 rounded-pill d-inline-flex flex-shrink-0 py-2 px-4">Log In</a>
+            </div>
+        </nav>    
+    </div>
+    <img src="img/home_01.webp" class="img-fluid w-100" style="height:100px;object-fit:cover;" alt="Banner">
+
+    <div class="container mt-3">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <div class="inline">
+                <div class="d-block d-md-none">
+                    <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#responsiveDropdown" aria-expanded="false" aria-controls="responsiveDropdown">
+                        &#9776;
+                    </button>
+                </div>
+                <div class="collapse d-md-block inline" id="responsiveDropdown">
+                    <div class="dropdown">
+                        <ul class="list-unstyled d-md-flex justify-content-start p-0 m-0">
+                            <li class="aqua me-4" onclick="showSection('profile_d')">Profile <i class="bi bi-pencil-square"></i></li>
+                            <li id="details" class="aqua me-4" onclick="showSection('details_d')">Course Details</li>
+                            <li id="course" class="aqua me-4" onclick="showSection('course_d')">Sign Up Course</li>
+                        </ul>
+                    </div>
+                </div> 
+            </div>
+            <div class="search-container inline">
+                <input type="text" id="search" placeholder="Search courses..."/>
+                <i class="btn bi bi-search" id="search_b" role="button" aria-label="Search"></i>
+            </div>  
+        </div>
+    </div>
+    
+    <div class="container-fluid px-2 pt-3" id="welcome" style="text-align: center; display: block;">
+        <h1 class="aqua display-3">Welcome <span id="welcomeName">Student</span></h1>
+        <p class="text-muted">Use the menu above to view your profile, browse course details, or enroll in new courses.</p>
+    </div>
+    <div class="container" id="dashboardAlert"></div>
+    <hr/>
+    
+    <!-- Course Details Section -->
+    <div class="container-fluid feature py-2" id="details_d" style="display:none;">
+        <div class="container py-2">
+            <div class="pb-2 wow fadeInUp" data-wow-delay="0.2s" style="max-width: 800px;">
+                <h2 class="text-primary">Software Programing Course</h2>
+            </div>
+            <div class="row g-4" id="courses_programming"></div>    
+        </div>
+        <div class="container py-4">
+            <div class="pb-2 wow fadeInUp" data-wow-delay="0.2s" style="max-width: 800px;">
+                <h2 class="text-primary">Software Testing Course</h2>
+            </div>
+            <div class="row g-4" id="courses_testing"></div>    
+        </div>
+        <div class="container py-4">
+            <div class="pb-2 wow fadeInUp" data-wow-delay="0.2s" style="max-width: 800px;">
+                <h2 class="text-primary">Networking, Server, &amp; Cloud</h2>
+            </div>
+            <div class="row g-4" id="courses_networking"></div>    
+        </div>
+    </div> 
+    
+    <!-- Edit Profile Section -->
+    <div style="display: none;" id="edit_d" class="my-3">
+        <div class="container d-flex justify-content-center p-2">
+            <div class="card shadow-lg rounded-3 p-4" style="max-width: 800px; width: 100%;">
+                <h4 class="modal-title mb-3 fadeInDown animated">Edit Details</h4>
+                <form id="edit_f">
+                    <div class="inline me-4 mb-3">
+                        <label class="left_move aqua me-2" for="edit_first_name">First Name</label>
+                        <input type="text" required style="outline:1px solid #00a2ff;border-radius:10px;" class="right_move btn" id="edit_first_name" placeholder="Enter your First Name"/>
+                    </div>
+                    <div class="inline me-4 mb-3">
+                        <label class="left_move aqua me-2" for="edit_last_name">Last Name</label>
+                        <input type="text" required style="outline:1px solid #00a2ff;border-radius:10px;" class="right_move btn" id="edit_last_name" placeholder="Enter your Last Name"/>
+                    </div>
+                    <div class="inline me-4 mb-3">
+                        <label class="left_move aqua me-2" for="edit_gender">Gender</label>
+                        <input type="text" id="edit_gender" required class="right_move btn" style="outline:1px solid #00a2ff;border-radius:10px;" placeholder="Enter your Gender"/>
+                    </div>
+                    <div class="inline me-4 mb-3">
+                        <label class="left_move aqua me-2" for="edit_DOB">Date Of Birth</label>
+                        <input type="date" required id="edit_DOB" class="right_move btn" style="outline:1px solid #00a2ff;border-radius:10px;"/>
+                    </div>
+                    <div class="inline me-4 mb-3">
+                        <label class="left_move aqua me-2" for="edit_email">Email</label>
+                        <input type="email" id="edit_email" required class="right_move btn" style="outline:1px solid #00a2ff;border-radius:10px;" placeholder="Enter your Email"/>
+                    </div>
+                    <div class="inline me-4 mb-3">
+                        <label class="left_move aqua me-2" for="edit_number">Number</label>
+                        <input type="number" id="edit_number" required class="right_move btn" style="outline:1px solid #00a2ff;border-radius:10px;" placeholder="Enter your Phone Number"/>
+                    </div>         
+                    <div class="inline me-4 mb-3">
+                        <label for="edit_country" class="left_move aqua me-2">Country : </label>
+                        <input type="text" id="edit_country" required class="right_move btn" style="outline:1px solid #00a2ff;border-radius:10px;" placeholder="Enter your Country"/>
+                    </div>         
+                    <div class="inline me-4 mb-3">
+                        <label for="edit_state" class="left_move aqua me-2">State : </label>
+                        <input type="text" id="edit_state" required class="right_move btn" style="outline:1px solid #00a2ff;border-radius:10px;" placeholder="Enter your State"/>
+                    </div>         
+                    <div class="inline me-4 mb-3">    
+                        <label for="edit_city" class="left_move aqua me-2">City : </label>
+                        <input type="text" id="edit_city" required class="right_move btn" style="outline:1px solid #00a2ff;border-radius:10px;" placeholder="Enter your City"/>
+                    </div>         
+                    <div style="text-align: end;" class="me-5">
+                        <button type="button" class="btn btn-outline-secondary me-2" onclick="showSection('profile_d')">Cancel</button>
+                        <button type="submit" id="edit_b" class="btn fadeInUp animated me-5" style="background-color: #00a2ff;color:white;border-radius:10px;">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Results Section -->
+    <div class="container feature py-2" id="search_display" style="display:none;text-align: center;"></div>
+
+    <!-- Profile Section -->
+    <div class="container-fluid feature py-2" id="profile_d" style="display:none;text-align: center;">
+        <form id="profile_f">
+            <b>Name : <span id="profileFullName"></span></b>
+            <br/><br/>
+            <div style="text-align: center;color:green">Select items to remove</div>
+            <div class="row mt-2">
+                <div class="col-6" style="text-align: end;">Selected Courses</div>
+                <div class="col-6" style="text-align: start;">
+                    <ul class="list-unstyled" id="selectedCoursesList"></ul>
+                </div>
+            </div>
+            <hr/>
+            <div class="container d-flex justify-content-center p-2">
+                <div class="card shadow-lg rounded-3 p-4" style="max-width: 800px; width: 100%;">
+                    <h4 class="modal-title mb-3 fadeInDown animated">
+                        Details &nbsp;&nbsp;
+                        <button type="button" class="btn aqua" id="edit" onclick="showSection('edit_d')">
+                            Edit <i class="bi bi-pencil-square"></i>
+                        </button>
+                    </h4>
+                    <div class="inline me-4 mb-3">
+                        <label class="left_move aqua me-2" for="view_first_name">First Name</label>
+                        <input type="text" style="outline:1px solid #00a2ff;border-radius:10px;" class="right_move btn" id="view_first_name" readonly/>
+                    </div>
+                    <div class="inline me-4 mb-3">
+                        <label class="left_move aqua me-2" for="view_last_name">Last Name</label>
+                        <input type="text" style="outline:1px solid #00a2ff;border-radius:10px;" class="right_move btn" id="view_last_name" readonly/>
+                    </div>
+                    <div class="inline me-4 mb-3">
+                        <label class="left_move aqua me-2" for="view_gender">Gender</label>
+                        <input type="text" id="view_gender" class="right_move btn" readonly style="outline:1px solid #00a2ff;border-radius:10px;"/>
+                    </div>
+                    <div class="inline me-4 mb-3">
+                        <label class="left_move aqua me-2" for="view_DOB">Date Of Birth</label>
+                        <input type="date" id="view_DOB" class="right_move btn" readonly style="outline:1px solid #00a2ff;border-radius:10px;"/>
+                    </div>
+                    <div class="inline me-4 mb-3">
+                        <label class="left_move aqua me-2" for="view_email">Email</label>
+                        <input type="email" id="view_email" class="right_move btn" readonly style="outline:1px solid #00a2ff;border-radius:10px;"/>
+                    </div>
+                    <div class="inline me-4 mb-3">
+                        <label class="left_move aqua me-2" for="view_number">Number</label>
+                        <input type="number" id="view_number" class="right_move btn" readonly style="outline:1px solid #00a2ff;border-radius:10px;"/>
+                    </div>         
+                    <div class="inline me-4 mb-3">
+                        <label for="view_country" class="left_move aqua me-2">Country : </label>
+                        <input type="text" id="view_country" class="right_move btn" readonly style="outline:1px solid #00a2ff;border-radius:10px;"/>
+                    </div>         
+                    <div class="inline me-4 mb-3">
+                        <label for="view_state" class="left_move aqua me-2">State : </label>
+                        <input type="text" id="view_state" class="right_move btn" readonly style="outline:1px solid #00a2ff;border-radius:10px;"/>
+                    </div>         
+                    <div class="inline me-4 mb-3">    
+                        <label for="view_city" class="left_move aqua me-2">City : </label>
+                        <input type="text" id="view_city" class="right_move btn" readonly style="outline:1px solid #00a2ff;border-radius:10px;"/>
+                    </div>
+                    <div class="inline me-4 mb-3">    
+                        <label class="left_move aqua me-2">Hobbies : </label>
+                        <ul class="list-unstyled" id="view_hobbies"></ul>
+                    </div>         
+                </div>
+            </div>
+            <hr/>
+            <div class="row">
+                <h3>Reset Password</h3>
+                <div class="col-6 mt-2" style="text-align: end;">
+                    <label for="old" class="left_move aqua mt-2">Old Password</label>
+                </div>
+                <div class="col-6 mt-2" style="text-align: start;">
+                    <input type="password" name="old" class="right_move btn" id="old" placeholder="Enter Old Password" style="outline:1px solid #00a2ff;"/>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-6" style="text-align: end;">
+                    <label for="new" class="left_move aqua mt-2">New Password</label>
+                </div>
+                <div class="col-6" style="text-align: start;">
+                    <input type="password" name="new" class="right_move btn" id="new" placeholder="Enter New Password" style="outline:1px solid #00a2ff;"/>
+                </div>
+            </div>
+            <hr/>
+            <div style="text-align: center;" class="mb-3">
+                <button class="btn me-2" style="outline:1px solid #00a2ff;" type="submit">Confirm</button>
+                <a href="index.html" class="btn" style="outline:1px solid #00a2ff;">Log Out</a>      
+            </div>
+        </form>
+    </div>
+
+    <!-- Sign Up Course Section -->
+    <div class="card mx-5 my-3" id="course_d" style="display:none;text-align: center;box-shadow:0 -3px 5px 0 black;">
+        <div class="card-body">
+            <form id="course_f">
+                <div class="container-fluid feature py-2">
+                    <b>Select your Courses</b>
+                    <br/><br/>
+                    <div class="row">
+                        <div class="col-md-3"></div>
+                        <div class="col-md-6" style="text-align: start;">
+                            <ul class="list-unstyled" id="allCoursesChecklist"></ul>
+                        </div>
+                        <div class="col-md-3"></div>
+                    </div>
+                    <div style="text-align: center;" class="mb-4">
+                        <button class="btn" style="outline:1px solid #00a2ff;" type="submit">Confirm</button>
+                    </div>
+                </div>
+            </form>
+        </div>    
+    </div>
+
+    <div class="container-fluid footer py-5 wow fadeIn" data-wow-delay="0.2s">
+        <div class="container px-5">
+            <div class="row g-5 mb-5 align-items-center">
+                <div class="col-lg-7"></div>
+                <div class="col-lg-5">
+                    <div class="d-flex align-items-center justify-content-center justify-content-lg-end">
+                        <a class="btn btn-secondary btn-md-square rounded-circle me-3" href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a class="btn btn-secondary btn-md-square rounded-circle me-3" href="#"><i class="fab fa-twitter"></i></a>
+                        <a class="btn btn-secondary btn-md-square rounded-circle me-3" href="#"><i class="fab fa-instagram"></i></a>
+                        <a class="btn btn-secondary btn-md-square rounded-circle me-0" href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-5">
+                <div class="col-md-6 col-lg-6 col-xl-4">
+                    <div class="footer-item d-flex flex-column">
+                        <div class="footer-item">
+                            <h3 class="text-white mb-4"><img src="img/header_01.jpg" height="30%" width="30%" style="border-radius:5px;" alt="SCOPE INDIA"></h3>
+                            <p class="mb-3">Kerala: Technopark TVM | Thampanoor TVM | Kaloor Kochi | Tamil Nadu: Distillery Road | Palace Road Nagercoil.</p>
+                        </div>
+                        <div class="position-relative">
+                            <input class="form-control rounded-pill w-100 py-3 ps-4 pe-5" type="text" placeholder="Enter your email">
+                            <a href="join.html">
+                                <button type="button" class="btn btn-secondary rounded-pill position-absolute top-0 end-0 py-2 mt-2 me-2">SignUp</button>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6 col-xl-4">
+                    <div class="footer-item d-flex flex-column">
+                        <h4 class="text-white mb-4">Business Hours</h4>
+                        <div class="mb-3">
+                            <h6 class="text-muted mb-0">Mon - Friday:</h6>
+                            <p class="text-white mb-0">09.00 am to 07.00 pm</p>
+                        </div>
+                        <div class="mb-3">
+                            <h6 class="text-muted mb-0">Saturday:</h6>
+                            <p class="text-white mb-0">10.00 am to 05.00 pm</p>
+                        </div>
+                        <div class="mb-3">
+                            <h6 class="text-muted mb-0">Vacation:</h6>
+                            <p class="text-white mb-0">All Sunday is our vacation</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6 col-xl-4">
+                    <div class="footer-item d-flex flex-column">
+                        <h4 class="text-white mb-4">Contact Info</h4>
+                        <a href="#"><i class="fa fa-map-marker-alt me-2"></i>Thampanoor, Trivandrum, Kerala, India</a>
+                        <a href="mailto:info@scopeindia.org"><i class="fas fa-envelope me-2"></i> info@scopeindia.org</a>
+                        <a href="tel:+01234567890"><i class="fas fa-phone me-2"></i> +012 345 67890</a>
+                        <a href="tel:+01234567890" class="mb-3"><i class="fas fa-print me-2"></i> +012 345 67890</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <a href="#" class="btn btn-secondary btn-lg-square rounded-circle back-to-top"><i class="fa fa-arrow-up"></i></a> 
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/counterup/counterup.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        const SECTIONS = ["welcome", "details_d", "profile_d", "course_d", "search_display", "edit_d"];
+
+        function showSection(sectionId) {
+            SECTIONS.forEach(function (id) {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.style.display = id === sectionId ? "block" : "none";
+                }
+            });
+        }
+
+        function createCourseCard(c) {
+            return `
+                <div class="col-md-6 col-lg-6 col-xl-3">
+                    <div class="feature-item p-4 h-100">
+                        <div class="feature-icon mb-3">
+                            <img src="${c.pic}" alt="${c.course}" height="100%" width="100%" style="border-radius:50%;object-fit:cover;">
+                        </div>
+                        <a href="#" class="h4 mb-3" onclick="event.preventDefault(); ScopeApp.openCourseModal(${c.id})">${c.course}</a>
+                        <p class="mb-3">${c.duration_course} course and ${c.duration_training} on Job Training</p>
+                        <a href="#" class="btn text-secondary" onclick="event.preventDefault(); ScopeApp.openCourseModal(${c.id})">Read More <i class="fa fa-angle-right"></i></a>
+                    </div>
+                </div>`;
+        }
+
+        function renderCourses() {
+            const prog = ScopeApp.COURSES.filter(c => c.types === "Software Programing Course");
+            const test = ScopeApp.COURSES.filter(c => c.types === "Software Testing Course");
+            const net = ScopeApp.COURSES.filter(c => c.types === "Networking, Server, & Cloud");
+
+            document.getElementById("courses_programming").innerHTML = prog.map(createCourseCard).join("");
+            document.getElementById("courses_testing").innerHTML = test.map(createCourseCard).join("");
+            document.getElementById("courses_networking").innerHTML = net.map(createCourseCard).join("");
+
+            document.getElementById("allCoursesChecklist").innerHTML = ScopeApp.COURSES
+                .map(c => `<li class="mb-2"><label class="d-flex align-items-center gap-2"><input type="checkbox" name="add" value="${c.course}"/> <span>${c.course}</span></label></li>`)
+                .join("");
+        }
+
+        function renderUser() {
+            const user = ScopeApp.getUser();
+            document.getElementById("welcomeName").textContent = user.first_name;
+            document.getElementById("profileFullName").textContent = `${user.first_name} ${user.last_name}`;
+
+            document.getElementById("view_first_name").value = user.first_name || "";
+            document.getElementById("view_last_name").value = user.last_name || "";
+            document.getElementById("view_gender").value = user.gender || "";
+            document.getElementById("view_DOB").value = user.DOB || "";
+            document.getElementById("view_email").value = user.E_mail || "";
+            document.getElementById("view_number").value = user.phone_number || "";
+            document.getElementById("view_country").value = user.country || "";
+            document.getElementById("view_state").value = user.state || "";
+            document.getElementById("view_city").value = user.city || "";
+
+            document.getElementById("edit_first_name").value = user.first_name || "";
+            document.getElementById("edit_last_name").value = user.last_name || "";
+            document.getElementById("edit_gender").value = user.gender || "";
+            document.getElementById("edit_DOB").value = user.DOB || "";
+            document.getElementById("edit_email").value = user.E_mail || "";
+            document.getElementById("edit_number").value = user.phone_number || "";
+            document.getElementById("edit_country").value = user.country || "";
+            document.getElementById("edit_state").value = user.state || "";
+            document.getElementById("edit_city").value = user.city || "";
+
+            const hobbiesEl = document.getElementById("view_hobbies");
+            hobbiesEl.innerHTML = (user.hobbies && user.hobbies.length)
+                ? user.hobbies.map(h => `<li>${h}</li>`).join("")
+                : `<li class="text-muted">None listed</li>`;
+
+            const coursesListEl = document.getElementById("selectedCoursesList");
+            coursesListEl.innerHTML = (user.courses && user.courses.length)
+                ? user.courses.map(c => `<li><label class="d-flex align-items-center gap-2"><input type="checkbox" name="course" value="${c}"/> <span>${c}</span></label></li>`).join("")
+                : `<li class="text-muted">No courses enrolled yet</li>`;
+        }
+
+        function runSearch() {
+            const query = document.getElementById("search").value.trim().toLowerCase();
+            showSection("search_display");
+            const matches = ScopeApp.COURSES.filter(c =>
+                c.course.toLowerCase().includes(query) ||
+                c.types.toLowerCase().includes(query)
+            );
+            const container = document.getElementById("search_display");
+            if (matches.length > 0) {
+                container.innerHTML = `<div class="row g-4 text-start">${matches.map(createCourseCard).join("")}</div>`;
+            } else {
+                container.innerHTML = `<h5 class="text-danger my-4">This Course is Unavailable</h5>`;
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            renderCourses();
+            renderUser();
+
+            document.getElementById("search_b").addEventListener("click", runSearch);
+            document.getElementById("search").addEventListener("keydown", function (e) {
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    runSearch();
+                }
+            });
+
+            document.getElementById("edit_f").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const user = ScopeApp.getUser();
+                user.first_name = document.getElementById("edit_first_name").value.trim();
+                user.last_name = document.getElementById("edit_last_name").value.trim();
+                user.gender = document.getElementById("edit_gender").value.trim();
+                user.DOB = document.getElementById("edit_DOB").value;
+                user.E_mail = document.getElementById("edit_email").value.trim();
+                user.phone_number = document.getElementById("edit_number").value.trim();
+                user.country = document.getElementById("edit_country").value.trim();
+                user.state = document.getElementById("edit_state").value.trim();
+                user.city = document.getElementById("edit_city").value.trim();
+                ScopeApp.saveUser(user);
+                renderUser();
+                showSection("profile_d");
+                ScopeApp.showAlert("dashboardAlert", "Profile details updated!", "success");
+            });
+
+            document.getElementById("course_f").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const selected = Array.from(document.querySelectorAll("#course_f input[name='add']:checked")).map(i => i.value);
+                if (!selected.length) {
+                    ScopeApp.showAlert("dashboardAlert", "Please select at least one course.", "warning");
+                    return;
+                }
+                const user = ScopeApp.getUser();
+                user.courses = Array.from(new Set([...(user.courses || []), ...selected]));
+                ScopeApp.saveUser(user);
+                renderUser();
+                document.querySelectorAll("#course_f input[name='add']:checked").forEach(i => i.checked = false);
+                showSection("profile_d");
+                ScopeApp.showAlert("dashboardAlert", "Courses added to your profile!", "success");
+            });
+
+            document.getElementById("profile_f").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const user = ScopeApp.getUser();
+                const toRemove = Array.from(document.querySelectorAll("#profile_f input[name='course']:checked")).map(i => i.value);
+                const oldPass = document.getElementById("old").value;
+                const newPass = document.getElementById("new").value;
+
+                if (toRemove.length) {
+                    user.courses = (user.courses || []).filter(c => !toRemove.includes(c));
+                    ScopeApp.saveUser(user);
+                    renderUser();
+                    ScopeApp.showAlert("dashboardAlert", "Selected courses removed.", "info");
+                    return;
+                }
+
+                if (oldPass || newPass) {
+                    if (!oldPass || !newPass) {
+                        ScopeApp.showAlert("dashboardAlert", "Please enter both Old and New Password.", "warning");
+                        return;
+                    }
+                    if (user.password !== oldPass) {
+                        ScopeApp.showAlert("dashboardAlert", "Old password does not match.", "danger");
+                        return;
+                    }
+                    user.password = newPass;
+                    ScopeApp.saveUser(user);
+                    document.getElementById("old").value = "";
+                    document.getElementById("new").value = "";
+                    ScopeApp.showAlert("dashboardAlert", "Password updated successfully!", "success");
+                }
+            });
+        });
+    </script>
+</body>
+</html>

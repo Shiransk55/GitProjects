@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e Justice System - Criminal Profile</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root{--red:#D10000;--red-dim:#9a0000;--red-soft:rgba(209,0,0,0.12);--red-border:rgba(209,0,0,0.3);--black:#0c0c0c;--dark:#131313;--panel:#1a1a1a;--surface:#222222;--grey:rgb(226,226,226);--grey-mid:#aaaaaa;--grey-dim:#555555;--border:rgba(226,226,226,0.08);--border-strong:rgba(226,226,226,0.15);--yellow:#ffc107;--green:#28a745;--orange:#fd7e14;}
+        *{box-sizing:border-box;margin:0;padding:0;cursor:default;}
+        body{font-family:'IBM Plex Sans',sans-serif;background:var(--black);color:var(--grey);min-height:100vh;}
+        body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(226,226,226,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(226,226,226,0.025) 1px,transparent 1px);background-size:50px 50px;pointer-events:none;z-index:0;}
+        a{text-decoration:none;color:inherit;}ul{list-style:none;}
+        #app-container{display:flex;min-height:100vh;}
+
+        #sidebar{width:260px;position:fixed;height:100vh;top:0;left:0;z-index:1030;background:var(--dark);border-right:1px solid var(--border);display:flex;flex-direction:column;transition:transform 0.3s cubic-bezier(0.4,0,0.2,1);overflow-y:auto;}
+        .sidebar-header{padding:24px 20px;border-bottom:1px solid var(--border);}
+        .sidebar-brand{font-family:'Rajdhani',sans-serif;font-size:1.2rem;font-weight:700;color:var(--grey);letter-spacing:1px;text-transform:uppercase;}
+        .sidebar-brand span{color:var(--red);}
+        .sidebar-sub{font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:var(--grey-dim);letter-spacing:1.5px;text-transform:uppercase;margin-top:3px;}
+        .sidebar-section-label{font-family:'IBM Plex Mono',monospace;font-size:0.58rem;color:var(--grey-dim);letter-spacing:2px;text-transform:uppercase;padding:16px 20px 6px;}
+        .sidebar-menu{padding:8px 0;}
+        .sidebar-menu li a{display:flex;align-items:center;gap:12px;padding:10px 20px;font-size:0.875rem;color:var(--grey-mid);transition:all 0.2s;border-left:2px solid transparent;}
+        .sidebar-menu li a .icon{font-size:1rem;flex-shrink:0;}
+        .sidebar-menu li.active a{color:var(--grey);background:var(--red-soft);border-left-color:var(--red);}
+        .sidebar-menu li:not(.active):hover a{color:var(--grey);background:var(--surface);border-left-color:var(--border-strong);}
+        .sidebar-menu li.separator{height:1px;background:var(--border);margin:10px 16px;}
+
+        #main-content{flex-grow:1;margin-left:260px;width:calc(100% - 260px);transition:margin-left 0.3s;position:relative;z-index:1;}
+        #sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:1020;opacity:0;transition:opacity 0.3s;}
+        #sidebar-overlay.active{display:block;opacity:1;}
+
+        #top-navbar{background:var(--dark);border-bottom:1px solid var(--border);padding:0 30px;height:64px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;}
+        .navbar-left{display:flex;align-items:center;gap:14px;}
+        #sidebar-toggle-btn{display:none;background:var(--red-soft);border:1px solid var(--red-border);color:var(--red);font-size:1.1rem;padding:7px 10px;border-radius:6px;cursor:pointer;}
+        .back-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;background:var(--surface);border:1px solid var(--border-strong);border-radius:6px;color:var(--grey-mid);font-size:0.845rem;transition:all 0.2s;cursor:pointer;}
+        .back-btn:hover{border-color:var(--red-border);color:var(--red);}
+        .navbar-right img{border-radius:6px;width:36px;height:36px;object-fit:cover;border:1px solid var(--border-strong);}
+
+        .profile-container{padding:28px;}
+
+        /* PROFILE CARD */
+        .card{background:var(--panel);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:24px;}
+        .card-top-bar{height:3px;background:linear-gradient(90deg,var(--red),transparent);}
+
+        .profile-hero{display:flex;align-items:center;gap:28px;padding:28px 24px;border-bottom:1px solid var(--border);}
+        .profile-photo-wrap{position:relative;flex-shrink:0;}
+        .profile-photo-lg{width:130px;height:130px;border-radius:50%;object-fit:cover;border:3px solid var(--red-border);box-shadow:0 0 0 4px var(--red-soft);}
+        .profile-details-col{flex-grow:1;}
+        .profile-name{font-family:'Rajdhani',sans-serif;font-size:1.8rem;font-weight:700;color:var(--grey);margin-bottom:6px;}
+        .profile-details-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:14px;}
+        .detail-tile{display:flex;flex-direction:column;gap:3px;}
+        .detail-tile strong{font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:var(--grey-dim);letter-spacing:1.5px;text-transform:uppercase;}
+        .detail-tile span{font-size:0.875rem;font-weight:500;color:var(--grey);}
+        .status-badge{display:inline-flex;align-items:center;gap:5px;font-family:'IBM Plex Mono',monospace;font-size:0.65rem;padding:4px 10px;border-radius:4px;font-weight:600;width:fit-content;}
+        .status-wanted{background:var(--red-soft);color:var(--red);border:1px solid var(--red-border);}
+        .status-arrested{background:rgba(253,126,20,0.15);color:var(--orange);border:1px solid rgba(253,126,20,0.3);}
+        .status-released{background:rgba(40,167,69,0.12);color:var(--green);border:1px solid rgba(40,167,69,0.3);}
+
+        .card-body{padding:24px;}
+        .section-label{font-family:'IBM Plex Mono',monospace;font-size:0.62rem;color:var(--red);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+        .section-label::before{content:'//';opacity:0.5;}
+        .section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+
+        /* HISTORY TABLE */
+        .history-table{width:100%;border-collapse:collapse;}
+        .history-table th{font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:var(--grey-dim);letter-spacing:1.5px;text-transform:uppercase;padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);}
+        .history-table td{padding:12px 14px;border-bottom:1px solid var(--border);font-size:0.875rem;color:var(--grey-mid);}
+        .history-table tbody tr:hover{background:var(--surface);}
+        .history-table tbody tr:last-child td{border-bottom:none;}
+        .crime-badge{font-family:'IBM Plex Mono',monospace;font-size:0.65rem;padding:4px 10px;border-radius:4px;background:var(--surface);color:var(--grey-mid);border:1px solid var(--border);}
+
+        /* MANAGEMENT FORM */
+        .divider{height:1px;background:var(--border);margin:24px 0;}
+        .form-row{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-bottom:16px;}
+        .form-group{display:flex;flex-direction:column;gap:6px;flex:1;min-width:150px;}
+        .form-label{font-family:'IBM Plex Mono',monospace;font-size:0.62rem;color:var(--grey-dim);letter-spacing:1.5px;text-transform:uppercase;}
+        .form-select,.form-textarea{padding:10px 12px;background:var(--surface);border:1px solid var(--border-strong);border-radius:7px;font-family:'IBM Plex Sans',sans-serif;font-size:0.875rem;color:var(--grey);outline:none;transition:all 0.2s;}
+        .form-select:focus,.form-textarea:focus{border-color:var(--red-border);}
+        .form-select option{background:var(--surface);}
+        .form-textarea{resize:vertical;min-height:90px;width:100%;}
+        .btn-save{display:inline-flex;align-items:center;gap:8px;padding:10px 24px;background:var(--red);color:#fff;border:none;border-radius:7px;font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all 0.2s;}
+        .btn-save:hover{background:var(--red-dim);}
+
+        @media(max-width:992px){#sidebar{transform:translateX(-100%);}#sidebar.sidebar-open{transform:translateX(0);}#main-content{margin-left:0;width:100%;}#sidebar-toggle-btn{display:block;}
+            .history-table th:nth-child(3),.history-table td:nth-child(3){display:none;}}
+        @media(max-width:768px){.profile-hero{flex-direction:column;text-align:center;}.profile-details-grid{grid-template-columns:1fr 1fr;}.form-row{flex-direction:column;}}
+        @media(max-width:576px){.profile-container{padding:16px;}.profile-details-grid{grid-template-columns:1fr;}}
+    </style>
+    <script src="assets/js/app.js"></script>
+</head>
+<body>
+<div id="app-container">
+    <div id="sidebar-overlay"></div>
+    <aside id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-brand"><span>e</span> Justice System</div>
+            <div class="sidebar-sub">// Police Portal</div>
+        </div>
+        <div class="sidebar-section-label">Main</div>
+        <nav class="sidebar-menu"><ul>
+            <li><a href="police-dashboard.html"><span class="icon"><i class="bi bi-house"></i></span>Dashboard</a></li>
+            <li><a href="police-report-crime.html"><span class="icon"><i class="bi bi-file-earmark-plus"></i></span>Register FIR</a></li>
+            <li><a href="police-crime-reports.html"><span class="icon"><i class="bi bi-folder2-open"></i></span>Crime Reports</a></li>
+            <li class="active"><a href="police-criminal-records.html"><span class="icon"><i class="bi bi-shield-exclamation"></i></span>Criminal Records</a></li>
+            <li class="separator"></li>
+        </ul></nav>
+        <div class="sidebar-section-label">Account</div>
+        <nav class="sidebar-menu"><ul>
+            <li><a href="police-profile.html"><span class="icon"><i class="bi bi-person"></i></span>My Profile</a></li>
+            <li><a href="index.html" onclick="event.preventDefault(); EJustice.logout(); window.location.href=\'index.html\';"><span class="icon"><i class="bi bi-box-arrow-right"></i></span>Logout</a>
+            </li>
+        </ul></nav>
+    </aside>
+
+    <main id="main-content">
+        <header id="top-navbar">
+            <div class="navbar-left">
+                <button id="sidebar-toggle-btn"><i class="bi bi-list"></i></button>
+                <a href="police-criminal-records.html" class="back-btn" onclick="history.back()"><i class="bi bi-arrow-left"></i>Back to Records</a>
+            </div>
+            <div class="navbar-right">
+                <img src="assets/img/profile.jpg" data-current-user-avatar alt="Profile">
+            </div>
+        </header>
+
+        <div class="profile-container">
+            <div class="card">
+                <div class="card-top-bar"></div>
+                <div class="profile-hero">
+                    <img src="assets/img/profile.jpg" id="crimPhoto" class="profile-photo" alt="Mugshot">
+                    <div class="profile-details-col">
+                        <div class="profile-name"><span id="crimName"></span></div>
+                        <div class="profile-details-grid">
+                            <div class="detail-tile"><strong>Criminal ID</strong><span id="crimId"></span></div>
+                            <div class="detail-tile"><strong>Status</strong>
+                                <span class="status-badge status-wanted" id="crimStatusBadge"></span>
+                            </div>
+                            <div class="detail-tile"><strong>Date of Birth</strong><span><span id="crimDob"></span></span></div>
+                            <div class="detail-tile"><strong>Location</strong><span><span id="crimAddr"></span></span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <div class="section-label">Crime History</div>
+                    <div style="overflow-x:auto;">
+                        <table class="history-table">
+                            <thead><tr>
+                                <th>Crime Reference</th>
+                                <th>Crime Type</th>
+                                <th>Category</th>
+                                <th>Date of Incident</th>
+                            </tr></thead>
+                            <tbody>
+                                <tr>
+                                    <td id="linkedCaseId"></td>
+                                    <td><span class="crime-badge" id="linkedCaseType"></span></td>
+                                    <td id="linkedCaseCat"></td>
+                                    <td id="linkedCaseDate"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="divider"></div>
+                    <div class="section-label">Profile Management</div>
+                    <form id="changeForm">
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Status</label>
+                                <select class="form-select" id="editStatus" name="status">
+                                    <option value="Released" >Released</option>
+                                    <option value="Arrested" >Arrested</option>
+                                    <option value="Wanted" >Wanted</option>
+                                </select>
+                            </div>
+                            <button type="submit" id="submitbtn" form="changeForm" class="btn-save"><i class="bi bi-save"></i>Save Changes</button>
+                        </div>
+                        <div class="form-group" style="margin-top:4px;">
+                            <label class="form-label">Remarks</label>
+                            <textarea class="form-textarea" id="remarks" name="remarks"></textarea>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    document.getElementById('submitbtn').addEventListener('click',function(event){
+        event.preventDefault();
+        Swal.fire({title:"Success!",text:"Profile updated successfully.",icon:"success",confirmButtonText:"OK",timer:1500,background:'#1a1a1a',color:'#e2e2e2',confirmButtonColor:'#D10000'}).then(()=>{const id = EJustice.getQueryParam('id') || 1;
+            const updated = EJustice.updateCriminal(id, {
+                status: document.getElementById('editStatus').value,
+                remarks: document.getElementById('remarks').value
+            });
+            const b = document.getElementById('crimStatusBadge');
+            b.className = 'status-badge ' + (updated.status === 'Wanted' ? 'status-wanted' : updated.status === 'Arrested' ? 'status-arrested' : 'status-released');
+            b.innerHTML = `<i class="bi bi-exclamation-triangle-fill"></i> ${updated.status}`;});
+    });
+    
+    const sidebar=document.getElementById('sidebar');
+    const toggleBtn=document.getElementById('sidebar-toggle-btn');
+    const overlay=document.getElementById('sidebar-overlay');
+    function toggleSidebar(){sidebar.classList.toggle('sidebar-open');overlay.classList.toggle('active');}
+    toggleBtn.addEventListener('click',toggleSidebar);
+    overlay.addEventListener('click',toggleSidebar);
+</script>
+<script>
+    document.querySelectorAll('[data-current-user-avatar]').forEach(img => {
+        const u = EJustice.getCurrentUser();
+        if (u && u.photo) img.src = u.photo;
+    });
+    
+        document.addEventListener('DOMContentLoaded', () => {
+            const id = EJustice.getQueryParam('id') || 1;
+            const c = EJustice.getCriminalById(id);
+            const r = EJustice.getReportById(c.criminal_case_id);
+            document.getElementById('crimPhoto').src = c.photo || 'assets/img/profile.jpg';
+            document.getElementById('crimName').textContent = `${c.first_name} ${c.last_name}`;
+            const b = document.getElementById('crimStatusBadge');
+            b.className = 'status-badge ' + (c.status === 'Wanted' ? 'status-wanted' : c.status === 'Arrested' ? 'status-arrested' : 'status-released');
+            b.innerHTML = `<i class="bi bi-exclamation-triangle-fill"></i> ${c.status}`;
+            document.getElementById('crimId').textContent = '#' + c.id;
+            document.getElementById('crimDob').textContent = c.DOB;
+            document.getElementById('crimAddr').textContent = c.address;
+            document.getElementById('linkedCaseId').textContent = r ? '#' + r.id : '—';
+            document.getElementById('linkedCaseType').textContent = r ? r.types : '—';
+            document.getElementById('linkedCaseCat').textContent = r ? r.category : '—';
+            document.getElementById('linkedCaseDate').textContent = r ? EJustice.formatDateTime(r.dateTime) : '—';
+            document.getElementById('editStatus').value = c.status;
+            document.getElementById('remarks').value = c.remarks || '';
+        });
+    </script>
+</body>
+</html>

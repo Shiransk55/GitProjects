@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile - NFC Healthcare System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+
+<body class="has-sidebar">
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <div class="sidebar-container" id="sidebarContainer">
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <i class="fas fa-heartbeat"></i>
+        <h4>Health Portal</h4>
+      </div>
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="fas fa-th-large"></i><span>Dashboard</span></a></li>
+        <li class="nav-item"><a href="profile.html" class="nav-link active"><i class="fas fa-user"></i><span>My Profile</span></a></li>
+        <li class="nav-item"><a href="medical-history.html" class="nav-link"><i class="fas fa-notes-medical"></i><span>Medical History</span></a></li>
+        <li class="nav-item"><a href="prescriptions.html" class="nav-link"><i class="fas fa-prescription"></i><span>Prescriptions</span></a></li>
+        <li class="nav-item"><a href="medications.html" class="nav-link"><i class="fas fa-pills"></i><span>Medications</span></a></li>
+        <li class="nav-item"><a href="vaccinations.html" class="nav-link"><i class="fas fa-syringe"></i><span>Vaccinations</span></a></li>
+        <li class="nav-item"><a href="test-results.html" class="nav-link"><i class="fas fa-flask"></i><span>Lab Results</span></a></li>
+      </ul>
+      <div class="nav-divider"></div>
+      <a href="../index.html" class="logout-link"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+    </div>
+  </div>
+
+  <div class="main-wrapper">
+    <div class="header">
+      <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <span></span><span></span><span></span>
+      </button>
+      <h2><i class="fas fa-user" style="margin-right: 10px"></i> My Profile</h2>
+      <div class="user-info">
+        <div class="user-details">
+          <strong id="headerUserName">John Doe</strong>
+          <p id="headerUserId">ID: P10001</p>
+        </div>
+        <div class="user-avatar"><i class="fas fa-user"></i></div>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <h1 class="page-title">
+        <i class="fas fa-id-card"></i>
+        My Profile
+      </h1>
+
+      <div class="profile-card">
+        <form id="profileForm">
+          <div class="form-section">
+            <h5>
+              <i class="fas fa-user-circle" style="margin-right: 8px"></i>
+              Personal Information
+            </h5>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="form-label">First Name</label>
+                  <input type="text" class="form-control" name="first_name" id="firstName" data-editable disabled />
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="form-label">Last Name</label>
+                  <input type="text" class="form-control" name="last_name" id="lastName" data-editable disabled />
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="form-label">Date of Birth</label>
+                  <input type="date" class="form-control" name="date_of_birth" id="dob" data-editable disabled />
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="form-label">Gender</label>
+                  <select class="form-control" name="gender" id="gender" data-editable disabled>
+                    <option value="">Select gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="form-label">Blood Group</label>
+                  <input type="text" class="form-control" name="blood_group" id="bloodGroup" data-editable disabled />
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="form-label">Email Address</label>
+                  <input type="email" class="form-control" name="email" id="email" data-editable disabled />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h5>
+              <i class="fas fa-phone" style="margin-right: 8px"></i>
+              Contact Information
+            </h5>
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <input type="tel" class="form-control" name="contact_number" id="phone" data-editable disabled />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Address</label>
+              <textarea class="form-control" name="address" id="address" rows="2" data-editable disabled></textarea>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h5>
+              <i class="fas fa-exclamation-circle" style="margin-right: 8px"></i>
+              Emergency Contact
+            </h5>
+            <div class="form-group">
+              <label class="form-label">Emergency Contact Name</label>
+              <input type="text" class="form-control" name="emergency_contact_name" id="emergencyName" data-editable disabled />
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="form-label">Emergency Contact Number</label>
+                  <input type="tel" class="form-control" name="emergency_contact_number" id="emergencyPhone" data-editable disabled />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="button-group">
+            <button type="button" class="btn-edit" id="editBtn" onclick="enableEdit()">
+              <i class="fas fa-edit" style="margin-right: 8px"></i>
+              Edit Profile
+            </button>
+            <button type="submit" class="btn-save" id="saveBtn">
+              <i class="fas fa-check" style="margin-right: 8px"></i>
+              Save Changes
+            </button>
+            <button type="button" class="btn-cancel" id="cancelBtn" onclick="cancelEdit()">
+              <i class="fas fa-times" style="margin-right: 8px"></i>
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    function loadProfile() {
+      const p = SmartHealthDemo.getPatient(10001);
+      document.getElementById('headerUserName').textContent = `${p.firstName} ${p.lastName}`;
+      document.getElementById('headerUserId').textContent = `ID: ${SmartHealthDemo.formatPatientId(p.id)}`;
+      document.getElementById('firstName').value = p.firstName || '';
+      document.getElementById('lastName').value = p.lastName || '';
+      document.getElementById('dob').value = p.dob || '';
+      document.getElementById('gender').value = p.gender || '';
+      document.getElementById('bloodGroup').value = p.bloodGroup || '';
+      document.getElementById('email').value = p.email || '';
+      document.getElementById('phone').value = p.phone || '';
+      document.getElementById('address').value = p.address || '';
+      document.getElementById('emergencyName').value = p.emergencyContactName || '';
+      document.getElementById('emergencyPhone').value = p.emergencyContactNumber || '';
+    }
+
+    function enableEdit() {
+      document.querySelectorAll('[data-editable]').forEach(input => { input.disabled = false; });
+      document.getElementById("editBtn").style.display = "none";
+      document.getElementById("saveBtn").classList.add("show");
+      document.getElementById("cancelBtn").classList.add("show");
+    }
+
+    function cancelEdit() {
+      document.querySelectorAll("[data-editable]").forEach(input => { input.disabled = true; });
+      document.getElementById("editBtn").style.display = "inline-block";
+      document.getElementById("saveBtn").classList.remove("show");
+      document.getElementById("cancelBtn").classList.remove("show");
+      loadProfile();
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      loadProfile();
+      document.getElementById("profileForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const data = SmartHealthDemo.loadData();
+        const idx = data.patients.findIndex(item => item.id === 10001);
+        if (idx !== -1) {
+          data.patients[idx].firstName = document.getElementById('firstName').value.trim();
+          data.patients[idx].lastName = document.getElementById('lastName').value.trim();
+          data.patients[idx].dob = document.getElementById('dob').value;
+          data.patients[idx].gender = document.getElementById('gender').value;
+          data.patients[idx].bloodGroup = document.getElementById('bloodGroup').value.trim();
+          data.patients[idx].email = document.getElementById('email').value.trim();
+          data.patients[idx].phone = document.getElementById('phone').value.trim();
+          data.patients[idx].address = document.getElementById('address').value.trim();
+          data.patients[idx].emergencyContactName = document.getElementById('emergencyName').value.trim();
+          data.patients[idx].emergencyContactNumber = document.getElementById('emergencyPhone').value.trim();
+          SmartHealthDemo.saveData(data);
+        }
+        cancelEdit();
+        showSuccess("Profile updated successfully!");
+      });
+    });
+  </script>
+</body>
+
+</html>

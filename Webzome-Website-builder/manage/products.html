@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Webzome – Manage Products</title>
+  <link rel="stylesheet" href="../static/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../static/css/all.min.css">
+  <link rel="stylesheet" href="../static/css/temp_search.css" />
+  <link rel="stylesheet" href="../static/css/products.css" />
+  <link rel="stylesheet" href="../static/css/banner.css" />
+  <link rel="stylesheet" href="../static/css/serene.css" />
+  <link rel="stylesheet" href="../static/css/responsive.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-lite.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="../index.html" style="text-decoration:none;"><h1 class="logo">Webzome</h1></a>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../dashboard.html">Dashboard</a></li>
+        <li><a href="../subscription.html">Subscription</a></li>
+        <li><a href="../index.html" class="logout-nav-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div id="toastMsg" style="
+    display:none;position:fixed;top:20px;right:20px;z-index:9999;
+    padding:12px 20px;border-radius:8px;font-size:14px;color:#fff;
+    background:#28a745;box-shadow:0 4px 15px rgba(0,0,0,0.2);
+    transition:opacity .3s ease;">
+  </div>
+
+  <section class="products-edit-wrapper">
+    <div class="section-header">
+      <h2>Manage Products Offered</h2>
+      <h3 id="domainHeader">mybrand.webzome.com</h3>
+    </div>
+    <div class="glass-card">
+      <div class="glass-card-header">
+        <button type="button" onclick="goBack()" class="back-btn">
+          <i class="fas fa-arrow-left"></i> Back
+        </button>
+      </div>
+
+      <form id="productsForm" class="products-form" onsubmit="return false;">
+        <div class="form-group">
+          <label for="productsTitle">Title</label>
+          <input type="text" id="productsTitle" name="productsTitle" placeholder="Enter section title" value="Products" />
+        </div>
+
+        <div class="form-group">
+          <label for="productsDescription">Description</label>
+          <textarea id="productsDescription" name="productsDescription" rows="3" placeholder="Enter section description"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Upload Product (Max 50)</label>
+          <button type="button" class="btn btn-primary" id="addProductBtn" onclick="openProductModal()">+ Add Product</button>
+          <div class="upload-count" id="productUploadCount">0 of 50 products</div>
+          <div class="image-previews d-flex flex-wrap gap-3 mt-2" id="productImagePreviews"></div>
+          <p id="productLimitNote" class="limit-note" style="display:none;">Maximum 50 products reached.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-bottom">
+        <span>Copyright © 2007-<span id="year"></span> SCOPE INDIA & SUFFIX E SOLUTIONS PRIVATE LIMITED All Rights Reserved.</span>
+        <span>|</span>
+        <a href="#" class="footer-link">Privacy Policy</a>
+        <span>|</span>
+        <a href="#" class="footer-link">Blog</a>
+        <div class="help-button" onclick="openHelpModal()">
+          <svg class="help-icon" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/>
+          </svg>
+          Help
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="helpModal" onclick="closeHelpModal(event)">
+    <div class="help-modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2 class="modal-title">How can we help you?</h2>
+        <div class="close-button" onclick="closeHelpModal()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+          </svg>
+        </div>
+      </div>
+      <form id="helpForm" onsubmit="submitHelpForm(event)">
+        <div class="form-group"><label class="form-label" for="name">Name</label><input type="text" id="name" name="name" class="form-input" placeholder="Enter your name" required></div>
+        <div class="form-group"><label class="form-label" for="email">Email</label><input type="email" id="email" name="email" class="form-input" placeholder="Enter your email" required></div>
+        <div class="form-group"><label class="form-label" for="message">Message</label><textarea id="message" name="message" class="form-textarea" placeholder="How can we help you?" required></textarea></div>
+        <button type="submit" class="submit-button">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Upload Product Modal -->
+  <div class="modal fade" id="uploadProductModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content bg-dark text-white">
+        <div class="modal-header">
+          <h5 class="modal-title">Upload Product</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p><strong>Follow these steps:</strong></p>
+          <ol>
+            <li>Enter the <b>Product Name</b> in the field below.</li>
+            <li>Click <b>Choose File</b> to select an image from your computer (.jpeg | .png | .webp)</li>
+            <li>Suggested Dimension: (w) 252 x (h) 200 px | Maximum Size: 1 Mb</li>
+          </ol>
+
+          <div class="mb-3">
+            <label for="productNameInput" class="form-label">Product Name</label>
+            <input type="text" id="productNameInput" class="form-control" placeholder="Enter product name">
+          </div>
+
+          <input type="file" id="productImageInput" accept="image/png, image/jpeg, image/jpg, image/webp" class="form-control mb-3">
+
+          <div class="img-container mt-3">
+            <img id="cropProductImage" class="img-fluid" style="display:none; max-width:100%;">
+          </div>
+
+          <hr style="border-color: rgba(255,255,255,0.06); margin:18px 0;">
+
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="acceptPaymentCheckbox" />
+            <label class="form-check-label" for="acceptPaymentCheckbox" style="color: #fff;">
+              Do you want to accept payment?
+            </label>
+          </div>
+
+          <div id="paymentOptions" style="display:none; margin-top:10px;">
+            <div class="row">
+              <div class="col-md-4 mb-3">
+                <label for="currencySelect" class="form-label">Currency</label>
+                <select id="currencySelect" class="form-select">
+                  <option value="USD">USD - $</option>
+                  <option value="EUR">EUR - €</option>
+                  <option value="INR" selected>INR - ₹</option>
+                  <option value="GBP">GBP - £</option>
+                  <option value="AUD">AUD - A$</option>
+                  <option value="CAD">CAD - C$</option>
+                </select>
+              </div>
+              <div class="col-md-4 mb-3">
+                <label for="productPriceInput" class="form-label">Product Price</label>
+                <input type="number" id="productPriceInput" class="form-control" min="0" step="0.01" placeholder="0.00">
+              </div>
+              <div class="col-md-4 mb-3 position-relative">
+                <label for="paymentScriptInput" class="form-label">Payment button script</label>
+                <div class="d-flex align-items-center gap-2">
+                  <input type="text" id="paymentScriptInput" class="form-control" placeholder='<button ...>Pay</button>'>
+                  <button type="button" id="paymentHelpBtn" class="btn btn-outline-light" title="How to generate script">?</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button id="finalProductUploadBtn" class="btn btn-primary" disabled>Add Product</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Help Modal -->
+  <div id="paymentHelpModal" onclick="closePaymentHelp(event)"
+       style="display:none; position:fixed; inset:0; z-index:12050; background:rgba(0,0,0,0.55);">
+    <div role="dialog" aria-modal="true" onclick="event.stopPropagation();"
+         style="max-width:820px; margin:6vh auto; background:#370254; color:#fff; padding:20px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); box-shadow:0 20px 60px rgba(0,0,0,0.6);">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="margin:0 0 8px;">How to generate a payment button script</h3>
+        <button class="close-button" onclick="closePaymentHelp()" style="background:none;border:0;color:#fff;font-size:26px; line-height:1;">&times;</button>
+      </div>
+      <div style="margin-top:12px; line-height:1.45; color:#ddd;">
+        <ol>
+          <li>Go to your payment provider dashboard (e.g., PayPal, Stripe, Razorpay).</li>
+          <li>Create a new <strong>payment button</strong> or <strong>checkout link</strong> for the product.</li>
+          <li>Copy the generated HTML snippet and paste it into the <em>Payment button script</em> field.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="../static/assets/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-lite.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+  <script src="../static/assets/js/demo-store.js"></script>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const domain = WebzomeDemo.getCurrentDomain();
+    document.getElementById('domainHeader').textContent = domain.domain_name + '.webzome.com';
+
+    function goBack() {
+      window.location.href = `../menu-order.html?domain=${domain.id}`;
+    }
+
+    function openHelpModal() { document.getElementById('helpModal').classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeHelpModal(event) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById('helpModal').classList.remove('active');
+      document.body.style.overflow = 'auto';
+      document.getElementById('helpForm').reset();
+    }
+    function submitHelpForm(event) { event.preventDefault(); alert("Thank you for your message! We'll get back to you soon."); closeHelpModal(); }
+    document.getElementById("hamburger").addEventListener("click", () => {
+      document.getElementById("navLinks").classList.toggle("show");
+      document.getElementById("hamburger").classList.toggle("active");
+    });
+
+    let productCropper;
+    const productNameInput = document.getElementById("productNameInput");
+    const productImageInput = document.getElementById("productImageInput");
+    const cropProductImage = document.getElementById("cropProductImage");
+    const finalProductUploadBtn = document.getElementById("finalProductUploadBtn");
+    const productImagePreviews = document.getElementById("productImagePreviews");
+    const productUploadCount = document.getElementById("productUploadCount");
+    const uploadProductModal = new bootstrap.Modal(document.getElementById('uploadProductModal'));
+
+    const MAX_PRODUCTS = 50;
+    let uploadedProducts = JSON.parse(JSON.stringify(domain.sections.products.items || []));
+    let editProductIndex = null;
+
+    $(document).ready(function() {
+      document.getElementById('productsTitle').value = domain.sections.products.title || 'Our Featured Products';
+      $('#productsDescription').summernote({
+        placeholder: 'Your products',
+        tabsize: 2,
+        height: 200,
+        toolbar: [
+          ['style', ['bold', 'italic', 'underline', 'clear']],
+          ['font', ['strikethrough', 'superscript', 'subscript']],
+          ['color', ['forecolor', 'backcolor']],
+          ['para', ['ul', 'ol', 'paragraph']],
+          ['insert', ['link']],
+          ['view', ['codeview']]
+        ]
+      });
+      $('#productsDescription').summernote('code', domain.sections.products.description || '');
+      $('#productsDescription').on('summernote.change', saveProducts);
+    });
+
+    function updateProductUploadCount() {
+      productUploadCount.textContent = `${uploadedProducts.length} of ${MAX_PRODUCTS} products`;
+      document.getElementById("addProductBtn").disabled = uploadedProducts.length >= MAX_PRODUCTS;
+      document.getElementById("productLimitNote").style.display = uploadedProducts.length >= MAX_PRODUCTS ? "block" : "none";
+    }
+
+    function openProductModal() {
+      if (uploadedProducts.length >= MAX_PRODUCTS) return;
+      editProductIndex = null;
+      document.querySelector('#uploadProductModal .modal-title').textContent = 'Upload Product';
+      finalProductUploadBtn.textContent = 'Add Product';
+      finalProductUploadBtn.disabled = true;
+      productNameInput.value = "";
+      productImageInput.value = "";
+      cropProductImage.style.display = "none";
+      document.getElementById('acceptPaymentCheckbox').checked = false;
+      togglePaymentOptions();
+      uploadProductModal.show();
+    }
+
+    function editProduct(index) {
+      const prod = uploadedProducts[index];
+      if (!prod) return;
+      editProductIndex = index;
+      document.querySelector('#uploadProductModal .modal-title').textContent = 'Update Product';
+      finalProductUploadBtn.textContent = 'Update Product';
+      finalProductUploadBtn.disabled = false;
+      productNameInput.value = prod.name;
+      productImageInput.value = '';
+      if (prod.image) {
+        cropProductImage.src = prod.image;
+        cropProductImage.style.display = 'block';
+        cropProductImage.style.maxHeight = '200px';
+      } else {
+        cropProductImage.style.display = 'none';
+      }
+      if (productCropper) { productCropper.destroy(); productCropper = null; }
+      document.getElementById('acceptPaymentCheckbox').checked = !!prod.accept_payment;
+      togglePaymentOptions();
+      if (prod.accept_payment) {
+        document.getElementById('currencySelect').value = prod.currency || 'INR';
+        document.getElementById('productPriceInput').value = prod.product_price || '';
+        document.getElementById('paymentScriptInput').value = prod.payment_script || '';
+      }
+      uploadProductModal.show();
+    }
+
+    productImageInput.addEventListener("change", function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 1024 * 1024) { alert("File must be less than 1MB"); return; }
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        cropProductImage.src = event.target.result;
+        cropProductImage.style.display = "block";
+        cropProductImage.style.maxHeight = "none";
+        if (productCropper) productCropper.destroy();
+        productCropper = new Cropper(cropProductImage, { aspectRatio: 1, viewMode: 1, autoCropArea: 1 });
+        finalProductUploadBtn.disabled = false;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    finalProductUploadBtn.addEventListener("click", function() {
+      const productName = productNameInput.value.trim();
+      if (!productName) { alert("Please enter a product name."); return; }
+
+      const wantsPayment = document.getElementById('acceptPaymentCheckbox').checked;
+      let currency = 'INR', productPrice = '', paymentScript = '';
+      if (wantsPayment) {
+        currency = document.getElementById('currencySelect').value.trim();
+        productPrice = document.getElementById('productPriceInput').value.trim();
+        paymentScript = document.getElementById('paymentScriptInput').value.trim();
+        if (!currency || !productPrice || !paymentScript) {
+          alert('To accept payment, please fill in Currency, Product Price, and Payment Script.');
+          return;
+        }
+      }
+
+      let imageUrl = editProductIndex !== null ? uploadedProducts[editProductIndex].image : '';
+      if (productCropper) {
+        const canvas = productCropper.getCroppedCanvas({ width: 300, height: 300, imageSmoothingEnabled: true, imageSmoothingQuality: 'high' });
+        if (canvas) imageUrl = canvas.toDataURL('image/jpeg', 0.85);
+      } else if (editProductIndex === null) {
+        alert("Please select an image.");
+        return;
+      }
+
+      if (editProductIndex !== null) {
+        const item = uploadedProducts[editProductIndex];
+        item.name = productName;
+        item.image = imageUrl;
+        item.accept_payment = wantsPayment;
+        item.currency = currency;
+        item.product_price = productPrice;
+        item.payment_script = paymentScript;
+      } else {
+        uploadedProducts.push({
+          id: Date.now(),
+          name: productName,
+          image: imageUrl,
+          accept_payment: wantsPayment,
+          currency: currency,
+          product_price: productPrice,
+          payment_script: paymentScript
+        });
+      }
+
+      updateProductPreviews();
+      updateProductUploadCount();
+      saveProducts();
+      uploadProductModal.hide();
+    });
+
+    function updateProductPreviews() {
+      productImagePreviews.innerHTML = '';
+      uploadedProducts.forEach((prod, index) => {
+        const card = document.createElement('div');
+        card.className = 'product-preview-card';
+        const img = document.createElement('img');
+        img.src = prod.image;
+        img.alt = prod.name;
+        const title = document.createElement('div');
+        title.className = 'product-title';
+        title.textContent = prod.name;
+        const editBtn = document.createElement('button');
+        editBtn.className = 'product-edit';
+        editBtn.type = 'button';
+        editBtn.innerHTML = '<i class="fas fa-edit"></i> Edit';
+        editBtn.onclick = () => editProduct(index);
+        const removeBtn = document.createElement('button');
+        removeBtn.className = 'product-remove';
+        removeBtn.type = 'button';
+        removeBtn.innerHTML = '×';
+        removeBtn.onclick = () => {
+          uploadedProducts.splice(index, 1);
+          updateProductPreviews();
+          updateProductUploadCount();
+          saveProducts();
+        };
+        card.appendChild(img);
+        card.appendChild(title);
+        card.appendChild(editBtn);
+        card.appendChild(removeBtn);
+        productImagePreviews.appendChild(card);
+      });
+    }
+
+    let saveProductsTimeout;
+    function saveProducts() {
+      clearTimeout(saveProductsTimeout);
+      saveProductsTimeout = setTimeout(() => {
+        WebzomeDemo.updateDomain(domain.id, d => {
+          d.sections.products.title = document.getElementById('productsTitle').value;
+          d.sections.products.description = $('#productsDescription').summernote('code') || '';
+          d.sections.products.items = uploadedProducts;
+        });
+        showToast('Saved successfully!');
+      }, 600);
+    }
+
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toastMsg');
+      toast.textContent = msg;
+      toast.style.background = isError ? '#e74c3c' : '#28a745';
+      toast.style.display = 'block';
+      toast.style.opacity = '1';
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => { toast.style.display = 'none'; }, 300);
+      }, 2500);
+    }
+
+    document.getElementById('productsTitle').addEventListener('input', saveProducts);
+
+    const acceptPaymentCheckbox = document.getElementById('acceptPaymentCheckbox');
+    const paymentOptions = document.getElementById('paymentOptions');
+    function togglePaymentOptions() {
+      paymentOptions.style.display = acceptPaymentCheckbox.checked ? 'block' : 'none';
+    }
+    acceptPaymentCheckbox.addEventListener('change', togglePaymentOptions);
+    document.getElementById('paymentHelpBtn').addEventListener('click', () => {
+      document.getElementById('paymentHelpModal').style.display = 'block';
+    });
+    function closePaymentHelp(event) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById('paymentHelpModal').style.display = 'none';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeHelpModal(); closePaymentHelp(); } });
+
+    updateProductUploadCount();
+    updateProductPreviews();
+  </script>
+</body>
+</html>

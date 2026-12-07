@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e Justice System - Criminal Records</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --red: #D10000;
+            --red-dim: #9a0000;
+            --red-soft: rgba(209, 0, 0, 0.12);
+            --red-border: rgba(209, 0, 0, 0.3);
+            --black: #0c0c0c;
+            --dark: #131313;
+            --panel: #1a1a1a;
+            --surface: #222222;
+            --grey: rgb(226, 226, 226);
+            --grey-mid: #aaaaaa;
+            --grey-dim: #555555;
+            --border: rgba(226, 226, 226, 0.08);
+            --border-strong: rgba(226, 226, 226, 0.15);
+            --yellow: #ffc107;
+            --green: #28a745;
+            --orange: #fd7e14;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            cursor: default;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            background: var(--black);
+            color: var(--grey);
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: linear-gradient(rgba(226, 226, 226, 0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(226, 226, 226, 0.025) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        #app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        #sidebar {
+            width: 260px;
+            position: fixed;
+            height: 100vh;
+            top: 0;
+            left: 0;
+            z-index: 1030;
+            background: var(--dark);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-brand {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--grey);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .sidebar-brand span {
+            color: var(--red);
+        }
+
+        .sidebar-sub {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.6rem;
+            color: var(--grey-dim);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-top: 3px;
+        }
+
+        .sidebar-section-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.58rem;
+            color: var(--grey-dim);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 16px 20px 6px;
+        }
+
+        .sidebar-menu {
+            padding: 8px 0;
+        }
+
+        .sidebar-menu li a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 20px;
+            font-size: 0.875rem;
+            color: var(--grey-mid);
+            transition: all 0.2s;
+            border-left: 2px solid transparent;
+        }
+
+        .sidebar-menu li a .icon {
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .sidebar-menu li.active a {
+            color: var(--grey);
+            background: var(--red-soft);
+            border-left-color: var(--red);
+        }
+
+        .sidebar-menu li:not(.active):hover a {
+            color: var(--grey);
+            background: var(--surface);
+            border-left-color: var(--border-strong);
+        }
+
+        .sidebar-menu li.separator {
+            height: 1px;
+            background: var(--border);
+            margin: 10px 16px;
+        }
+
+        #main-content {
+            flex-grow: 1;
+            margin-left: 260px;
+            width: calc(100% - 260px);
+            transition: margin-left 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+
+        #sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1020;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        #sidebar-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        #top-navbar {
+            background: var(--dark);
+            border-bottom: 1px solid var(--border);
+            padding: 0 30px;
+            height: 64px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        #sidebar-toggle-btn {
+            display: none;
+            background: var(--red-soft);
+            border: 1px solid var(--red-border);
+            color: var(--red);
+            font-size: 1.1rem;
+            padding: 7px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .page-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--grey);
+            letter-spacing: 1px;
+        }
+
+        .navbar-right img {
+            border-radius: 6px;
+            width: 36px;
+            height: 36px;
+            object-fit: cover;
+            border: 1px solid var(--border-strong);
+        }
+
+        .records-container {
+            padding: 28px;
+        }
+
+        /* STATS */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .stat-top-bar {
+            height: 3px;
+        }
+
+        .stat-top-bar.wanted {
+            background: var(--red);
+        }
+
+        .stat-top-bar.arrested {
+            background: var(--orange);
+        }
+
+        .stat-top-bar.released {
+            background: var(--green);
+        }
+
+        .stat-inner {
+            padding: 16px 18px;
+        }
+
+        .stat-header-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .stat-icon {
+            font-size: 1rem;
+        }
+
+        .stat-icon.wanted {
+            color: var(--red);
+        }
+
+        .stat-icon.arrested {
+            color: var(--orange);
+        }
+
+        .stat-icon.released {
+            color: var(--green);
+        }
+
+        .stat-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.6rem;
+            color: var(--grey-dim);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .stat-count {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--grey);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .stat-sub {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.6rem;
+            color: var(--grey-dim);
+        }
+
+        /* CARD */
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .card-top-bar {
+            height: 3px;
+            background: linear-gradient(90deg, var(--red), transparent);
+        }
+
+        .card-header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .card-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--grey);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-title i {
+            color: var(--red);
+        }
+
+        .btn-add {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 18px;
+            background: var(--red);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-add:hover {
+            background: var(--red-dim);
+        }
+
+        /* SEARCH */
+        .filter-bar {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface);
+        }
+
+        .search-box {
+            position: relative;
+            max-width: 340px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 8px 14px 8px 36px;
+            background: var(--panel);
+            border: 1px solid var(--border-strong);
+            border-radius: 7px;
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 0.845rem;
+            color: var(--grey);
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .search-box input::placeholder {
+            color: var(--grey-dim);
+        }
+
+        .search-box input:focus {
+            border-color: var(--red-border);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--grey-dim);
+            font-size: 0.85rem;
+        }
+
+        /* TABLE */
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        .criminal-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .criminal-table th {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.62rem;
+            color: var(--grey-dim);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 12px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        .criminal-table td {
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.875rem;
+            color: var(--grey-mid);
+        }
+
+        .criminal-table tbody tr:hover {
+            background: var(--surface);
+        }
+
+        .criminal-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .criminal-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .criminal-photo {
+            width: 42px;
+            height: 42px;
+            border-radius: 6px;
+            object-fit: cover;
+            border: 1px solid var(--border-strong);
+        }
+
+        .criminal-name {
+            font-weight: 600;
+            color: var(--grey);
+            font-size: 0.875rem;
+        }
+
+        .criminal-id {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--grey-dim);
+        }
+
+        .crime-badge {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.65rem;
+            padding: 4px 10px;
+            border-radius: 4px;
+            background: var(--surface);
+            color: var(--grey-mid);
+            border: 1px solid var(--border);
+        }
+
+        .status-badge {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.65rem;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .status-wanted {
+            background: var(--red-soft);
+            color: var(--red);
+            border: 1px solid var(--red-border);
+        }
+
+        .status-arrested {
+            background: rgba(253, 126, 20, 0.15);
+            color: var(--orange);
+            border: 1px solid rgba(253, 126, 20, 0.3);
+        }
+
+        .status-released {
+            background: rgba(40, 167, 69, 0.12);
+            color: var(--green);
+            border: 1px solid rgba(40, 167, 69, 0.3);
+        }
+
+        @media(max-width:992px) {
+            #sidebar {
+                transform: translateX(-100%);
+            }
+
+            #sidebar.sidebar-open {
+                transform: translateX(0);
+            }
+
+            #main-content {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            #sidebar-toggle-btn {
+                display: block;
+            }
+
+            .stats-row {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .criminal-table th:nth-child(4),
+            .criminal-table td:nth-child(4) {
+                display: none;
+            }
+        }
+
+        @media(max-width:768px) {
+
+            .criminal-table th:nth-child(3),
+            .criminal-table td:nth-child(3) {
+                display: none;
+            }
+        }
+
+        @media(max-width:576px) {
+            .records-container {
+                padding: 16px;
+            }
+
+            .stats-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <script src="assets/js/app.js"></script>
+</head>
+
+<body>
+    <div id="app-container">
+        <div id="sidebar-overlay"></div>
+        <aside id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand"><span>e</span> Justice System</div>
+                <div class="sidebar-sub">// Police Portal</div>
+            </div>
+            <div class="sidebar-section-label">Main</div>
+            <nav class="sidebar-menu">
+                <ul>
+                    <li><a href="police-dashboard.html"><span class="icon"><i
+                                    class="bi bi-house"></i></span>Dashboard</a></li>
+                    <li><a href="police-report-crime.html"><span class="icon"><i
+                                    class="bi bi-file-earmark-plus"></i></span>Register FIR</a></li>
+                    <li><a href="police-crime-reports.html"><span class="icon"><i
+                                    class="bi bi-folder2-open"></i></span>Crime Reports</a></li>
+                    <li class="active"><a href="police-criminal-records.html"><span class="icon"><i
+                                    class="bi bi-shield-exclamation"></i></span>Criminal Records</a></li>
+                    <li class="separator"></li>
+                </ul>
+            </nav>
+            <div class="sidebar-section-label">Account</div>
+            <nav class="sidebar-menu">
+                <ul>
+                    <li><a href="police-profile.html"><span class="icon"><i class="bi bi-person"></i></span>My Profile</a></li>
+                    <li><a href="index.html" onclick="event.preventDefault(); EJustice.logout(); window.location.href=\'index.html\';">
+                        <span class="icon"><i class="bi bi-box-arrow-right"></i></span>Logout</a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main id="main-content">
+            <header id="top-navbar">
+                <div class="navbar-left">
+                    <button id="sidebar-toggle-btn"><i class="bi bi-list"></i></button>
+                    <div class="page-title">Criminal Records</div>
+                </div>
+                <div class="navbar-right">
+                    <img src="assets/img/profile.jpg" data-current-user-avatar alt="Profile">
+                </div>
+            </header>
+
+            <div class="records-container">
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-top-bar wanted"></div>
+                        <div class="stat-inner">
+                            <div class="stat-header-row"><i
+                                    class="bi bi-exclamation-octagon-fill stat-icon wanted"></i><span
+                                    class="stat-label">Wanted</span></div>
+                            <div class="stat-count" id="statWanted">0</div>
+                            <div class="stat-sub">At large</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top-bar arrested"></div>
+                        <div class="stat-inner">
+                            <div class="stat-header-row"><i class="bi bi-person-fill-lock stat-icon arrested"></i><span
+                                    class="stat-label">Arrested</span></div>
+                            <div class="stat-count" id="statArrested">0</div>
+                            <div class="stat-sub">In custody</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top-bar released"></div>
+                        <div class="stat-inner">
+                            <div class="stat-header-row"><i class="bi bi-person-check-fill stat-icon released"></i><span
+                                    class="stat-label">Released</span></div>
+                            <div class="stat-count" id="statReleased">0</div>
+                            <div class="stat-sub">Sentence served</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-top-bar"></div>
+                    <div class="card-header">
+                        <div class="card-title"><i class="bi bi-list-ul"></i>All Criminal Records</div>
+                        <a href="police-report-criminal.html"><button class="btn-add"><i
+                                    class="bi bi-plus-circle"></i>Add Criminal</button></a>
+                    </div>
+                    <div class="filter-bar">
+                        <div class="search-box">
+                            <i class="bi bi-search"></i>
+                            <input type="text" placeholder="Search by name, ID, or status..." id="searchCriminals">
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="criminal-table">
+                            <thead>
+                                <tr>
+                                    <th>Criminal</th>
+                                    <th>Crime Type</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="criminalTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggleBtn = document.getElementById('sidebar-toggle-btn');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        function toggleSidebar() { sidebar.classList.toggle('sidebar-open'); sidebarOverlay.classList.toggle('active'); document.body.style.overflow = sidebar.classList.contains('sidebar-open') ? 'hidden' : ''; }
+        if (sidebarToggleBtn) sidebarToggleBtn.addEventListener('click', toggleSidebar);
+        if (sidebarOverlay) sidebarOverlay.addEventListener('click', toggleSidebar);
+        window.addEventListener('resize', () => { if (window.innerWidth > 992) { sidebar.classList.remove('sidebar-open'); sidebarOverlay.classList.remove('active'); document.body.style.overflow = ''; } });
+
+        const searchInput = document.getElementById('searchCriminals');
+        const tableBody = document.getElementById('criminalTableBody');
+        if (searchInput) {
+            searchInput.addEventListener('input', function () {
+                const filter = this.value.toLowerCase();
+                Array.from(tableBody.querySelectorAll('tr')).forEach(row => {
+                    const data = row.getAttribute('data-search') || '';
+                    row.style.display = data.toLowerCase().includes(filter) ? '' : 'none';
+                });
+            });
+        }
+    </script>
+<script>
+    document.querySelectorAll('[data-current-user-avatar]').forEach(img => {
+        const u = EJustice.getCurrentUser();
+        if (u && u.photo) img.src = u.photo;
+    });
+    
+        document.addEventListener('DOMContentLoaded', () => {
+            const criminals = EJustice.getCriminals();
+            document.getElementById('statWanted').textContent = criminals.filter(c => c.status === 'Wanted').length;
+            document.getElementById('statArrested').textContent = criminals.filter(c => c.status === 'Arrested').length;
+            document.getElementById('statReleased').textContent = criminals.filter(c => c.status === 'Released').length;
+            document.getElementById('criminalTableBody').innerHTML = criminals.map(c => {
+                const linked = EJustice.getReportById(c.criminal_case_id);
+                const badge = c.status === 'Wanted' ? 'status-wanted' : c.status === 'Arrested' ? 'status-arrested' : 'status-released';
+                const icon = c.status === 'Wanted' ? '<i class="bi bi-exclamation-triangle-fill"></i>'
+                    : c.status === 'Released' ? '<i class="bi bi-check-circle-fill"></i>'
+                    : '<i class="bi bi-lock-fill"></i>';
+                return `
+                    <tr data-search="${c.status} ${c.first_name} ${c.last_name} ${c.id}">
+                        <td>
+                            <div class="criminal-info">
+                                <a href="police-criminal-profile.html?id=${c.id}">
+                                    <img src="${c.photo || 'assets/img/profile.jpg'}" class="criminal-photo" alt="Criminal">
+                                </a>
+                                <div>
+                                    <a href="police-criminal-profile.html?id=${c.id}">
+                                        <div class="criminal-name">${c.first_name} ${c.last_name}</div>
+                                        <div class="criminal-id">#${c.id}</div>
+                                    </a>
+                                </div>
+                            </div>
+                        </td>
+                        <td><a href="police-criminal-profile.html?id=${c.id}"><span class="crime-badge">${linked ? linked.types : 'General'}</span></a></td>
+                        <td><a href="police-criminal-profile.html?id=${c.id}"><span class="status-badge ${badge}">${icon} ${c.status}</span></a></td>
+                        <td><a href="police-criminal-profile.html?id=${c.id}">${linked ? EJustice.formatDateTime(linked.dateTime) : '—'}</a></td>
+                    </tr>
+                `;
+            }).join('');
+        });
+    </script>
+</body>
+
+</html>

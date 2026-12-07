@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - NFC Healthcare System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script src="assets/js/notifications.js"></script>
+  <style>
+    .demo-quick-access {
+      margin-top: 18px;
+      padding: 14px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .demo-quick-access small {
+      display: block;
+      color: #64748b;
+      margin-bottom: 10px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    .demo-role-btns {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-demo-role {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #2c3e50;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-demo-role:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="login-container">
+    <div class="login-left">
+      <i class="fas fa-heartbeat"></i>
+      <h2>NFC Healthcare System</h2>
+      <p>
+        Secure, Smart, and Accessible Healthcare Management at Your Fingertips
+      </p>
+      <div style="margin-top: 30px">
+        <i class="fas fa-shield-alt" style="font-size: 30px; margin: 0 10px"></i>
+        <i class="fas fa-user-md" style="font-size: 30px; margin: 0 10px"></i>
+        <i class="fas fa-hospital" style="font-size: 30px; margin: 0 10px"></i>
+      </div>
+    </div>
+
+    <div class="login-right">
+      <div class="login-header">
+        <h3>Welcome Back</h3>
+        <p>Login to access your healthcare dashboard</p>
+      </div>
+
+      <!-- NFC Scan Area -->
+      <div class="nfc-scan-area" id="nfcScanArea">
+        <i class="fas fa-wifi"></i>
+        <h5>Quick NFC Login</h5>
+        <p class="mb-0">Tap your NFC card to login instantly</p>
+      </div>
+
+      <div class="divider">
+        <span>OR LOGIN WITH CREDENTIALS</span>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-user-circle"></i> Username or Email</label>
+          <input type="text" class="form-control" id="username" name="username"
+            placeholder="Enter username (e.g. patient, doctor, admin)" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-lock"></i> Password</label>
+          <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password"
+            required />
+        </div>
+
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" id="rememberMe" />
+          <label class="form-check-label" for="rememberMe">
+            Remember me
+          </label>
+        </div>
+
+        <button type="submit" class="btn-login">
+          <i class="fas fa-sign-in-alt"></i> Login
+        </button>
+
+        <button type="button" class="btn-emergency" onclick="goToEmergency()">
+          <i class="fas fa-ambulance"></i> Emergency Access
+        </button>
+
+        <div class="demo-quick-access">
+          <small><i class="fas fa-sparkles"></i> Interactive UI/UX Preview Portals</small>
+          <div class="demo-role-btns">
+            <a href="patient/dashboard.html" class="btn-demo-role"><i class="fas fa-user"></i> Patient</a>
+            <a href="doctor/dashboard.html" class="btn-demo-role"><i class="fas fa-user-md"></i> Doctor</a>
+            <a href="admin/dashboard.html" class="btn-demo-role"><i class="fas fa-shield-alt"></i> Admin</a>
+          </div>
+        </div>
+
+        <div class="links">
+          <a href="forgot-password.html">Forgot Password?</a> |
+          <a href="register.html">Register as Patient</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // NFC Scan Simulation
+    document.getElementById("nfcScanArea").addEventListener("click", function () {
+      const box = this;
+      box.querySelector("h5").textContent = "Reading NFC Card...";
+      box.querySelector("p").textContent = "Authenticating NFC-8842-1904...";
+      showInfo("NFC card detected! Signing in as John Doe...");
+      setTimeout(() => {
+        window.location.href = "patient/dashboard.html";
+      }, 900);
+    });
+
+    // Form Validation and Demo Routing
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const username = document.getElementById("username").value.trim().toLowerCase();
+      const password = document.getElementById("password").value;
+
+      if (!username || !password) {
+        showError("Please fill in all fields");
+        return;
+      }
+
+      const submitBtn = this.querySelector('button[type="submit"]');
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging in...';
+      submitBtn.disabled = true;
+
+      let target = "patient/dashboard.html";
+      if (username.includes("admin")) {
+        target = "admin/dashboard.html";
+      } else if (username.includes("doc") || username.includes("dr") || username.includes("sarah")) {
+        target = "doctor/dashboard.html";
+      }
+
+      setTimeout(() => {
+        window.location.href = target;
+      }, 600);
+    });
+
+    function goToEmergency() {
+      window.location.href = "emergency.html";
+    }
+  </script>
+</body>
+
+</html>

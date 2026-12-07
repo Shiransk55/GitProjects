@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Webzome – Manage Locations</title>
+  <link rel="stylesheet" href="../static/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../static/css/all.min.css">
+  <link rel="stylesheet" href="../static/css/temp_search.css" />
+  <link rel="stylesheet" href="../static/css/contact.css" />
+  <link rel="stylesheet" href="../static/css/banner.css" />
+  <link rel="stylesheet" href="../static/css/serene.css" />
+  <link rel="stylesheet" href="../static/css/responsive.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-lite.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="../index.html" style="text-decoration:none;"><h1 class="logo">Webzome</h1></a>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../dashboard.html">Dashboard</a></li>
+        <li><a href="../subscription.html">Subscription</a></li>
+        <li><a href="../index.html" class="logout-nav-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div id="toastMsg" style="
+    display:none;position:fixed;top:20px;right:20px;z-index:9999;
+    padding:12px 20px;border-radius:8px;font-size:14px;color:#fff;
+    background:#28a745;box-shadow:0 4px 15px rgba(0,0,0,0.2);
+    transition:opacity .3s ease;">
+  </div>
+
+  <section class="contact-edit-wrapper">
+    <div class="section-header">
+      <h2>Manage Locations</h2>
+      <h3 id="domainHeader">mybrand.webzome.com</h3>
+    </div>
+    <div class="glass-card">
+      <div class="glass-card-header">
+        <button type="button" onclick="goBack()" class="back-btn">
+          <i class="fas fa-arrow-left"></i> Back
+        </button>
+      </div>
+
+      <form id="contactForm" class="contact-form" onsubmit="return false;">
+        <div class="form-group">
+          <label for="contactTitle">Title</label>
+          <input type="text" id="contactTitle" name="contactTitle" placeholder="Enter section title" />
+        </div>
+
+        <div class="form-group">
+          <label for="contactDescription">Description</label>
+          <textarea id="contactDescription" name="contactDescription" rows="3" placeholder="Enter section description"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Map Button Names and Embed Codes</label>
+          <p class="contact-instruction">Add up to 3 locations with custom button names and embed codes.</p>
+          <div id="mapLocationContainer"></div>
+          <button type="button" class="add-map-btn" onclick="addMapLocation()">+ Add Location</button>
+          <p id="mapLimitNote" class="limit-note" style="display:none;">Maximum 3 locations reached.</p>
+          <p id="mapCountText" class="map-count-text">0 of 3 locations added</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-bottom">
+        <span>Copyright © 2007-<span id="year"></span> SCOPE INDIA & SUFFIX E SOLUTIONS PRIVATE LIMITED All Rights Reserved.</span>
+        <span>|</span>
+        <a href="#" class="footer-link">Privacy Policy</a>
+        <span>|</span>
+        <a href="#" class="footer-link">Blog</a>
+        <div class="help-button" onclick="openHelpModal()">
+          <svg class="help-icon" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/>
+          </svg>
+          Help
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="helpModal" onclick="closeHelpModal(event)">
+    <div class="help-modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2 class="modal-title">How can we help you?</h2>
+        <div class="close-button" onclick="closeHelpModal()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+          </svg>
+        </div>
+      </div>
+      <form id="helpForm" onsubmit="submitHelpForm(event)">
+        <div class="form-group"><label class="form-label" for="name">Name</label><input type="text" id="name" name="name" class="form-input" placeholder="Enter your name" required></div>
+        <div class="form-group"><label class="form-label" for="email">Email</label><input type="email" id="email" name="email" class="form-input" placeholder="Enter your email" required></div>
+        <div class="form-group"><label class="form-label" for="message">Message</label><textarea id="message" name="message" class="form-textarea" placeholder="How can we help you?" required></textarea></div>
+        <button type="submit" class="submit-button">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Map Embed Help Modal -->
+  <div class="modal-overlay" id="mapHelpModal" onclick="closeMapHelp(event)" aria-hidden="true">
+    <div class="map-help-modal" role="dialog" aria-modal="true" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2 class="modal-title">How to get map embed code</h2>
+        <button class="close-button" aria-label="Close" onclick="closeMapHelp()">&times;</button>
+      </div>
+      <div class="help-content">
+        <h4>Google Maps</h4>
+        <ol>
+          <li>Open <strong>Google Maps</strong> and search for the location.</li>
+          <li>Click the <strong>Share</strong> button and choose <strong>Embed a map</strong>.</li>
+          <li>Copy the <code>&lt;iframe&gt;</code> snippet or URL and paste it into the form.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="../static/assets/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-lite.min.js"></script>
+  <script src="../static/assets/js/demo-store.js"></script>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const domain = WebzomeDemo.getCurrentDomain();
+    document.getElementById('domainHeader').textContent = domain.domain_name + '.webzome.com';
+
+    function goBack() {
+      window.location.href = `../menu-order.html?domain=${domain.id}`;
+    }
+
+    function openHelpModal() { document.getElementById('helpModal').classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeHelpModal(event) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById('helpModal').classList.remove('active');
+      document.body.style.overflow = 'auto';
+      document.getElementById('helpForm').reset();
+    }
+    function submitHelpForm(event) { event.preventDefault(); alert("Thank you for your message! We'll get back to you soon."); closeHelpModal(); }
+    function openMapHelp(ev) { if (ev) ev.stopPropagation(); document.getElementById('mapHelpModal').classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeMapHelp(event) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById('mapHelpModal').classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeHelpModal(); closeMapHelp(); } });
+    document.getElementById("hamburger").addEventListener("click", () => {
+      document.getElementById("navLinks").classList.toggle("show");
+      document.getElementById("hamburger").classList.toggle("active");
+    });
+
+    let mapLocationCount = 0;
+    const maxMapLocations = 3;
+
+    $(document).ready(function() {
+      document.getElementById('contactTitle').value = domain.sections.contact.title || 'Get in Touch';
+      $('#contactDescription').summernote({
+        placeholder: 'Contact section description...',
+        tabsize: 2,
+        height: 200,
+        toolbar: [
+          ['style', ['bold', 'italic', 'underline', 'clear']],
+          ['font', ['strikethrough', 'superscript', 'subscript']],
+          ['color', ['forecolor', 'backcolor']],
+          ['para', ['ul', 'ol', 'paragraph']],
+          ['insert', ['link']],
+          ['view', ['codeview']]
+        ]
+      });
+      $('#contactDescription').summernote('code', domain.sections.contact.description || '');
+      $('#contactDescription').on('summernote.change', () => saveContact());
+      document.getElementById('contactTitle').addEventListener('input', () => saveContact());
+      (domain.sections.contact.locations || []).forEach(loc => addMapLocation(loc));
+    });
+
+    function addMapLocation(data = null) {
+      if (mapLocationCount >= maxMapLocations && !data) {
+        showToast('Maximum 3 locations reached.', true);
+        return;
+      }
+      const container = document.getElementById("mapLocationContainer");
+      const tempIdx = mapLocationCount + 1;
+      const wrapper = document.createElement("div");
+      wrapper.className = "location-set";
+      wrapper.innerHTML = `
+        <hr>
+        <h4>Location ${tempIdx}</h4>
+        <div class="form-group">
+          <label>Location Name</label>
+          <input type="text" class="loc-name" placeholder="Enter company name" value="${data?.company_name || ''}" oninput="saveContact()">
+        </div>
+        <div class="form-group">
+          <label>Address</label>
+          <input type="text" class="loc-address" placeholder="Enter main address" value="${data?.company_address || ''}" oninput="handleAddressInput(this, ${tempIdx}); saveContact()">
+        </div>
+        <div class="form-group">
+          <label>Contact Numbers</label>
+          <input type="text" class="loc-phone" placeholder="Enter contact number(s)" value="${data?.company_phone || ''}" oninput="saveContact()">
+        </div>
+        <div class="form-group">
+          <label>Email ids</label>
+          <input type="email" class="loc-email" placeholder="Enter email ID" value="${data?.company_email || ''}" oninput="saveContact()">
+        </div>
+        <div class="form-group embed-field">
+          <div class="label-with-help">
+            <label>Location Map Embed Code (Allowed maps google, bing)</label>
+            <button type="button" class="inline-help-btn" onclick="openMapHelp(event)">?</button>
+          </div>
+          <textarea class="loc-embed" placeholder="Paste embed code here..."
+                    data-user-edited="${data?.map_embed_link ? 'true' : 'false'}"
+                    oninput="this.dataset.userEdited = 'true'; updateMapPreview(this, ${tempIdx}); saveContact()">${data?.map_embed_link || ''}</textarea>
+          <div class="map-preview" id="mapPreview_${tempIdx}"></div>
+        </div>
+        <button type="button" class="delete-map-btn" onclick="removeLocation(this)">❌</button>
+      `;
+      container.appendChild(wrapper);
+      const textarea = wrapper.querySelector('.loc-embed');
+      if (textarea.value) updateMapPreview(textarea, tempIdx);
+      reindexLocations();
+    }
+
+    function removeLocation(btn) {
+      btn.closest(".location-set").remove();
+      reindexLocations();
+      saveContact(true);
+    }
+
+    function reindexLocations() {
+      const locationSets = document.querySelectorAll('.location-set');
+      mapLocationCount = locationSets.length;
+      locationSets.forEach((el, i) => {
+        const idx = i + 1;
+        el.querySelector('h4').textContent = `Location ${idx}`;
+        el.querySelector('.loc-address').setAttribute('oninput', `handleAddressInput(this, ${idx}); saveContact()`);
+        el.querySelector('.loc-embed').setAttribute('oninput', `this.dataset.userEdited = 'true'; updateMapPreview(this, ${idx}); saveContact()`);
+        el.querySelector('.map-preview').id = `mapPreview_${idx}`;
+      });
+      document.getElementById("mapCountText").textContent = `${mapLocationCount} of ${maxMapLocations} locations added`;
+      document.getElementById("mapLimitNote").style.display = mapLocationCount >= maxMapLocations ? "block" : "none";
+    }
+
+    function updateMapPreview(textarea, index) {
+      const preview = document.getElementById(`mapPreview_${index}`);
+      if (!preview) return;
+      const code = textarea.value.trim();
+      if (code.includes("<iframe")) {
+        preview.innerHTML = code;
+        const iframe = preview.querySelector("iframe");
+        if (iframe) { iframe.style.width = "100%"; iframe.style.height = "250px"; iframe.style.borderRadius = "8px"; iframe.style.border = "0"; }
+      } else if (code.startsWith("http://") || code.startsWith("https://")) {
+        preview.innerHTML = `<iframe src="${code}" style="width:100%; height:250px; border-radius:8px; border:0;" allowfullscreen="" loading="lazy"></iframe>`;
+      } else {
+        preview.innerHTML = "";
+      }
+    }
+
+    function handleAddressInput(addressInput, index) {
+      const address = addressInput.value.trim();
+      const embedTextarea = addressInput.closest('.location-set').querySelector('.loc-embed');
+      if (address && (!embedTextarea.value.trim() || embedTextarea.dataset.userEdited !== 'true')) {
+        embedTextarea.value = `https://maps.google.com/maps?q=${encodeURIComponent(address)}&t=&z=13&ie=UTF8&iwloc=&output=embed`;
+        updateMapPreview(embedTextarea, index);
+      }
+    }
+
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toastMsg');
+      toast.textContent = msg;
+      toast.style.background = isError ? '#e74c3c' : '#28a745';
+      toast.style.display = 'block';
+      toast.style.opacity = '1';
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => { toast.style.display = 'none'; }, 300);
+      }, 2500);
+    }
+
+    let saveContactTimeout;
+    function saveContact(immediate = false) {
+      clearTimeout(saveContactTimeout);
+      const doSave = () => {
+        const locations = [];
+        document.querySelectorAll('.location-set').forEach((el, idx) => {
+          locations.push({
+            id: idx + 1,
+            company_name: el.querySelector('.loc-name').value || '',
+            company_address: el.querySelector('.loc-address').value || '',
+            company_phone: el.querySelector('.loc-phone').value || '',
+            company_email: el.querySelector('.loc-email').value || '',
+            map_embed_link: el.querySelector('.loc-embed').value || ''
+          });
+        });
+        WebzomeDemo.updateDomain(domain.id, d => {
+          d.sections.contact.title = document.getElementById('contactTitle').value;
+          d.sections.contact.description = $('#contactDescription').summernote('code') || '';
+          d.sections.contact.locations = locations;
+        });
+        showToast('Saved successfully!');
+      };
+      if (immediate) doSave();
+      else saveContactTimeout = setTimeout(doSave, 600);
+    }
+  </script>
+</body>
+</html>

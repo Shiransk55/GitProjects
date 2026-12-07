@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emergency Access - NFC Healthcare System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script src="assets/js/notifications.js"></script>
+</head>
+
+<body>
+  <div class="container-main">
+    <!-- Emergency Banner -->
+    <div class="emergency-banner">
+      <h1>
+        <i class="fas fa-ambulance icon-pulse"></i>
+        EMERGENCY ACCESS MODE
+        <i class="fas fa-heartbeat icon-pulse"></i>
+      </h1>
+      <p>For Authorized Medical Personnel Only - Read-Only Access</p>
+    </div>
+
+    <div class="access-container">
+      <!-- NFC Scan Section -->
+      <div class="nfc-scan-section" id="scanSection">
+        <div class="nfc-scan-box" id="nfcScanBox">
+          <i class="fas fa-wifi nfc-icon"></i>
+          <h3>Scan Patient NFC Card</h3>
+          <p>
+            Hold the patient's NFC card near the reader to access emergency
+            medical information
+          </p>
+          <p style="margin-top: 20px; font-weight: 600; color: var(--emergency-red);">
+            <i class="fas fa-shield-alt"></i> Secure &amp; Encrypted Access
+          </p>
+        </div>
+
+        <div class="warning-box" style="max-width: 600px; margin: 30px auto 0">
+          <i class="fas fa-exclamation-triangle"></i>
+          <div class="content">
+            <h4>Important Notice</h4>
+            <p>
+              This emergency access mode is designed for life-threatening
+              situations. All access attempts are logged and monitored.
+              Unauthorized access may result in legal action.
+            </p>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 25px;">
+          <a href="index.html" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left"></i> Back to Login
+          </a>
+        </div>
+      </div>
+
+      <!-- Emergency Information Section (Hidden by default) -->
+      <div class="emergency-info-section" id="emergencyInfo">
+        <!-- Patient Header -->
+        <div class="patient-header">
+          <div class="patient-avatar">
+            <i class="fas fa-user-injured"></i>
+          </div>
+          <div class="patient-details">
+            <h2>John Michael Doe</h2>
+            <div class="detail-row">
+              <span><i class="fas fa-id-card"></i> Patient ID: P10001</span>
+              <span><i class="fas fa-calendar"></i> Age: 32 Years</span>
+              <span><i class="fas fa-venus-mars"></i> Gender: Male</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Critical Information Grid -->
+        <div class="critical-info-grid">
+          <!-- Blood Group -->
+          <div class="critical-card blood">
+            <div class="critical-card-header">
+              <i class="fas fa-tint"></i>
+              <h3>Blood Group</h3>
+            </div>
+            <div class="critical-value">O+</div>
+            <p style="text-align: center; color: #666; font-weight: 500">
+              Rh Positive
+            </p>
+          </div>
+
+          <!-- Allergies -->
+          <div class="critical-card allergies">
+            <div class="critical-card-header">
+              <i class="fas fa-allergies"></i>
+              <h3>Known Allergies</h3>
+            </div>
+            <ul class="list-items">
+              <li><i class="fas fa-exclamation-circle"></i> Penicillin (Severe)</li>
+              <li><i class="fas fa-exclamation-circle"></i> Peanuts (Moderate)</li>
+              <li><i class="fas fa-exclamation-circle"></i> Latex</li>
+            </ul>
+          </div>
+
+          <!-- Medical Conditions -->
+          <div class="critical-card conditions">
+            <div class="critical-card-header">
+              <i class="fas fa-notes-medical"></i>
+              <h3>Medical Conditions</h3>
+            </div>
+            <ul class="list-items">
+              <li><i class="fas fa-heartbeat"></i> Hypertension</li>
+              <li><i class="fas fa-lungs"></i> Asthma (Mild)</li>
+              <li><i class="fas fa-pills"></i> Type 2 Diabetes</li>
+            </ul>
+          </div>
+
+          <!-- Emergency Contact -->
+          <div class="critical-card emergency-contact">
+            <div class="critical-card-header">
+              <i class="fas fa-phone-alt"></i>
+              <h3>Emergency Contact</h3>
+            </div>
+            <div style="text-align: center">
+              <p style="font-size: 1.2em; font-weight: 600; margin: 10px 0; color: var(--dark);">
+                Jane Doe (Sister)
+              </p>
+              <p style="font-size: 1.8em; font-weight: 700; color: var(--info-blue); margin: 10px 0;">
+                <i class="fas fa-mobile-alt"></i> +91 98765 43211
+              </p>
+              <p style="color: #666">Available 24/7</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Critical Warnings -->
+        <div class="warning-box">
+          <i class="fas fa-exclamation-triangle"></i>
+          <div class="content">
+            <h4>Critical Warnings</h4>
+            <p>
+              <strong>Do NOT administer:</strong> Penicillin or any
+              beta-lactam antibiotics due to severe allergic reaction history.
+            </p>
+            <p>
+              <strong>Monitor:</strong> Blood pressure and glucose levels
+              closely. Patient has history of fluctuating readings.
+            </p>
+            <p>
+              <strong>Note:</strong> Patient uses rescue inhaler for asthma
+              - check availability.
+            </p>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <button class="btn-emergency call" onclick="callEmergencyContact()">
+            <i class="fas fa-phone"></i> Call Emergency Contact
+          </button>
+          <button class="btn-emergency print" onclick="window.print()">
+            <i class="fas fa-print"></i> Print Summary
+          </button>
+          <button class="btn-emergency close" onclick="closeAccess()">
+            <i class="fas fa-times-circle"></i> Close Access
+          </button>
+        </div>
+
+        <!-- Read-Only Notice -->
+        <div class="readonly-notice">
+          <i class="fas fa-lock"></i>
+          <p>
+            READ-ONLY MODE - This information cannot be modified through
+            emergency access
+          </p>
+        </div>
+
+        <!-- Access Log -->
+        <div class="access-log">
+          <p>
+            <i class="fas fa-shield-alt"></i>
+            <strong>Access Logged:</strong> This emergency access session has
+            been recorded
+          </p>
+          <p>
+            Access Time: <strong id="accessTime"></strong> | Location:
+            <strong>City Emergency Services</strong>
+          </p>
+          <p>Session ID: <strong>EMG-2025-10-19-001</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById("nfcScanBox").addEventListener("click", function () {
+      const scanBox = this;
+      const scanSection = document.getElementById("scanSection");
+      const emergencyInfo = document.getElementById("emergencyInfo");
+
+      scanBox.classList.add("scanning");
+      scanBox.querySelector("h3").textContent = "Scanning...";
+      scanBox.querySelector("p").textContent = "Reading NFC card data...";
+
+      setTimeout(() => {
+        scanBox.querySelector("h3").textContent = "Access Granted!";
+        scanBox.querySelector("p").textContent = "Loading emergency medical information...";
+        scanBox.style.borderColor = "var(--safe-green)";
+        scanBox.querySelector(".nfc-icon").style.color = "var(--safe-green)";
+      }, 1000);
+
+      setTimeout(() => {
+        scanSection.style.display = "none";
+        emergencyInfo.classList.add("show");
+        document.getElementById("accessTime").textContent = new Date().toLocaleString();
+      }, 1900);
+    });
+
+    function callEmergencyContact() {
+      const phoneNumber = "+919876543211";
+      if (confirm("Call emergency contact Jane Doe at " + phoneNumber + "?")) {
+        window.location.href = "tel:" + phoneNumber;
+      }
+    }
+
+    function closeAccess() {
+      if (confirm("Are you sure you want to close emergency access?")) {
+        window.location.href = "index.html";
+      }
+    }
+  </script>
+</body>
+
+</html>

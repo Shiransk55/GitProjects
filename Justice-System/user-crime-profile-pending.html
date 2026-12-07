@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Detail - e Justice System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --red: #D10000;
+            --red-dim: #9a0000;
+            --red-soft: rgba(209, 0, 0, 0.12);
+            --red-border: rgba(209, 0, 0, 0.3);
+            --black: #0c0c0c;
+            --dark: #131313;
+            --panel: #1a1a1a;
+            --surface: #222222;
+            --grey: rgb(226, 226, 226);
+            --grey-mid: #aaaaaa;
+            --grey-dim: #555555;
+            --border: rgba(226, 226, 226, 0.08);
+            --border-strong: rgba(226, 226, 226, 0.15);
+            --amber: #ffc107;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            cursor: default;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            background: var(--black);
+            color: var(--grey);
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        #top-navbar {
+            background: var(--dark);
+            border-bottom: 1px solid var(--border);
+            padding: 0 30px;
+            height: 64px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .back-btn {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--grey-mid);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            border-color: var(--red-border);
+            color: var(--red);
+        }
+
+        .navbar-right img {
+            border-radius: 6px;
+            width: 36px;
+            height: 36px;
+            object-fit: cover;
+            border: 1px solid var(--border-strong);
+        }
+
+        .details-container {
+            padding: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        /* PENDING BANNER */
+        .pending-banner {
+            background: rgba(255, 193, 7, 0.08);
+            border: 1px solid rgba(255, 193, 7, 0.2);
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .pending-banner i {
+            color: var(--amber);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .pending-banner-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            color: var(--amber);
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .pending-banner-text {
+            font-size: 0.85rem;
+            color: var(--grey-dim);
+        }
+
+        /* CASE HEADER */
+        .case-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .case-id-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.62rem;
+            color: var(--grey-dim);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .case-id-val {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--grey);
+        }
+
+        .case-meta {
+            font-size: 0.82rem;
+            color: var(--grey-dim);
+            margin-top: 4px;
+        }
+
+        .section-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--grey-dim);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .section-label i {
+            color: var(--red);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+        }
+
+        .info-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--red);
+            border-radius: 8px;
+            padding: 14px;
+        }
+
+        .info-item.full {
+            grid-column: 1/-1;
+        }
+
+        .info-item strong {
+            display: block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.6rem;
+            color: var(--grey-dim);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .info-item span {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--grey);
+        }
+
+        .text-block {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            line-height: 1.7;
+            font-size: 0.9rem;
+            color: var(--grey-mid);
+            white-space: pre-wrap;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 24px 0;
+        }
+
+        @media(max-width:576px) {
+            .details-container {
+                padding: 15px;
+            }
+        }
+    </style>
+    <script src="assets/js/app.js"></script>
+</head>
+
+<body>
+    <header id="top-navbar">
+        <div class="navbar-left">
+            <div class="back-btn" onclick="history.back()"><i class="bi bi-arrow-left"></i></div>
+            <span style="font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:600;color:var(--grey-mid);">Back
+                to Reports</span>
+        </div>
+        <div class="navbar-right">
+            <img src="assets/img/profile.jpg" data-current-user-avatar alt="Profile">
+        </div>
+    </header>
+
+    <div class="details-container">
+        <!-- Banner -->
+        <div id="verificationBanner"></div>
+
+        <div class="card" style="margin-bottom: 24px;">
+            <div class="card-body" style="padding: 20px 24px;">
+                <form id="enquiryForm">
+                    <div style="margin-bottom: 14px;">
+                        <label class="section-label" for="citizenMessage" style="margin-bottom: 10px;"><i class="bi bi-chat-dots"></i> // Enquire about your case</label>
+                        <textarea id="citizenMessage" name="citizen_message" placeholder="Type your message here..."
+                            style="width: 100%; resize: vertical; min-height: 80px; background:var(--surface); border:1px solid var(--border-strong); border-radius:8px; padding:12px 16px; color:var(--grey); font-family:'IBM Plex Sans',sans-serif; font-size:0.9rem; outline:none; transition:border-color 0.2s;"
+                            onfocus="this.style.borderColor='var(--red-border)'"
+                            onblur="this.style.borderColor='var(--border-strong)'"
+                            required></textarea>
+                    </div>
+                    <button type="submit" class="btn-download" style="display:inline-flex;align-items:center;gap:5px;padding:6px 14px;background:var(--red);color:#fff;border-radius:6px;font-size:0.8rem;font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:0.5px;cursor:pointer;border:none;">Send Enquiry</button>
+                </form>
+                <div id="adminResponseWrap" style="display:none; margin-top: 20px; padding-top: 20px; border-top: 1px dashed var(--border-strong);">
+                    <div class="section-label" style="margin-bottom: 10px;"><i class="bi bi-reply-all"></i> // Response from Admin</div>
+                    <div id="adminResponseText" class="text-block" style="background: var(--dark); border-left: 3px solid var(--red); margin-bottom: 0;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <div class="case-top">
+                    <div>
+                        <div class="case-id-label">// Case Reference</div>
+                        <div class="case-id-val">Case ID: <span id="caseIdVal"></span></div>
+                        <div class="case-meta"><span id="caseMetaVal"></span></div>
+                    </div>
+                </div>
+
+                <div class="section-label"><i class="bi bi-info-circle"></i> // Incident Overview</div>
+                <div class="info-grid">
+                    <div class="info-item"><strong>Date &amp; Time</strong><span id="dateVal"></span></div>
+                    <div class="info-item"><strong>Category</strong><span
+                            id="category-display"></span></div>
+                    <div class="info-item"><strong>Crime Type</strong><span id="type-display"></span>
+                    </div>
+                    <div class="info-item full"><strong>Location</strong><span
+                            id="location-display"></span></div>
+                </div>
+
+                <hr>
+                <div class="section-label"><i class="bi bi-journal-text"></i> // Description of Incident</div>
+                <div class="text-block" id="descVal"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        
+        function updateStatusBadge(newStatus) { }
+        function updateOICDisplay(newOIC) { }
+    </script>
+    
+<script>
+    document.querySelectorAll('[data-current-user-avatar]').forEach(img => {
+        const u = EJustice.getCurrentUser();
+        if (u && u.photo) img.src = u.photo;
+    });
+    
+        document.addEventListener('DOMContentLoaded', () => {
+            const id = EJustice.getQueryParam('id') || 103;
+            const r = EJustice.getReportById(id);
+            const banner = document.getElementById('verificationBanner');
+            if (r.verification === 'reject') {
+                banner.innerHTML = `<div class="rejected-banner">
+                    <i class="bi bi-x-octagon-fill"></i>
+                    <div>
+                        <div class="rejected-banner-title">Complaint Rejected</div>
+                        <div class="rejected-banner-text">${r.admin_message || 'This report was rejected by administration.'}</div>
+                    </div>
+                </div>`;
+            } else {
+                banner.innerHTML = `<div class="pending-banner">
+                    <i class="bi bi-hourglass-split"></i>
+                    <div>
+                        <div class="pending-banner-title">Awaiting Verification</div>
+                        <div class="pending-banner-text">This report has been received and is pending review by our team. You will be notified once it has been verified and assigned to an officer.</div>
+                    </div>
+                </div>`;
+            }
+            document.getElementById('caseIdVal').textContent = '#' + r.id;
+            document.getElementById('caseMetaVal').textContent = `Reported on ${r.created_at} by ${r.case_user_name}`;
+            document.getElementById('dateVal').textContent = EJustice.formatDateTime(r.dateTime);
+            document.getElementById('category-display').textContent = r.category;
+            document.getElementById('type-display').textContent = r.types;
+            document.getElementById('location-display').textContent = r.location;
+            document.getElementById('descVal').textContent = r.description;
+            document.getElementById('citizenMessage').value = r.citizen_message || '';
+            if (r.admin_message && r.verification !== 'reject') {
+                document.getElementById('adminResponseWrap').style.display = 'block';
+                document.getElementById('adminResponseText').textContent = r.admin_message;
+            }
+            document.getElementById('enquiryForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                EJustice.updateReport(r.id, { citizen_message: document.getElementById('citizenMessage').value });
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Success',
+                    text: 'Your enquiry has been sent successfully!',
+                    background: '#1a1a1a',
+                    color: '#e2e2e2',
+                    confirmButtonColor: '#D10000'
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

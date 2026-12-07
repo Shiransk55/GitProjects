@@ -1,0 +1,194 @@
+.services-edit-wrapper {
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.glass-card-header,
+.services-edit-wrapper .glass-card-header {
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  margin-top: 0 !important;
+  margin-bottom: 20px !important;
+  width: 100% !important;
+  position: relative !important;
+}
+
+.back-btn,
+.services-edit-wrapper .back-btn {
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  transform: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  cursor: pointer !important;
+  background: transparent !important;
+  border: 2px solid #FF3399 !important;
+  color: #FF3399 !important;
+  border-radius: 10px !important;
+  padding: 8px 18px !important;
+  font-weight: 600 !important;
+  font-size: 0.95rem !important;
+  text-decoration: none !important;
+  transition: all 0.3s ease !important;
+  margin: 0 !important;
+}
+
+.back-btn:hover,
+.services-edit-wrapper .back-btn:hover {
+  background: #FF3399 !important;
+  color: #fff !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(255, 51, 153, 0.35) !important;
+}
+
+@media (max-width: 768px) {
+  .glass-card-header,
+  .services-edit-wrapper .glass-card-header {
+    margin-top: 0 !important;
+    margin-bottom: 16px !important;
+  }
+  .back-btn,
+  .services-edit-wrapper .back-btn {
+    padding: 6px 14px !important;
+    font-size: 0.9rem !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .glass-card-header,
+  .services-edit-wrapper .glass-card-header {
+    margin-top: 0 !important;
+    margin-bottom: 14px !important;
+  }
+  .back-btn,
+  .services-edit-wrapper .back-btn {
+    padding: 6px 14px !important;
+    font-size: 0.85rem !important;
+  }
+}
+
+
+.section-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.section-header h2 {
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 0;
+  color: #fff;
+}
+
+.section-header h3 {
+  font-size: 1.2rem;
+  margin: 8px 0 0;
+  color: #ccc;
+  font-weight: normal;
+}
+.services-form .form-group {
+  margin-bottom: 20px;
+}
+
+.services-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.services-form input[type="text"],
+.services-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.services-form textarea {
+  resize: vertical;
+}
+
+.services-form input:focus,
+.services-form textarea:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.add-service-btn {
+  background: #DF07D3;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  margin-top: 10px;
+}
+
+.add-service-btn:hover {
+  background: #fb37f1;
+}
+
+.limit-note {
+  color: #ff4d4f;
+  font-size: 0.9rem;
+  margin-top: 6px;
+}
+
+.submit-button {
+  padding: 10px 20px;
+  background: #7c3aed;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.submit-button:hover {
+  background: #a78bfa;
+}
+
+.services-list .service-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.service-input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 1rem;
+}
+
+.delete-service-btn {
+  margin-left: 10px;
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #420255;
+  transition: color 0.2s ease;
+}
+
+.delete-service-btn:hover {
+  color: #ff2d2d;
+}

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cases - e Justice System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root{--red:#D10000;--red-dim:#9a0000;--red-soft:rgba(209,0,0,0.12);--red-border:rgba(209,0,0,0.3);--black:#0c0c0c;--dark:#131313;--panel:#1a1a1a;--surface:#222222;--grey:rgb(226,226,226);--grey-mid:#aaaaaa;--grey-dim:#555555;--border:rgba(226,226,226,0.08);--border-strong:rgba(226,226,226,0.15);}
+        *{box-sizing:border-box;margin:0;padding:0;cursor:default;}
+        body{font-family:'IBM Plex Sans',sans-serif;background:var(--black);color:var(--grey);min-height:100vh;position:relative;overflow-x:hidden;}
+        body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(226,226,226,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(226,226,226,0.03) 1px,transparent 1px);background-size:50px 50px;pointer-events:none;z-index:0;}
+        a{text-decoration:none;color:inherit;}
+
+        /* NAVBAR */
+        .navbar{background:var(--dark);border-bottom:1px solid var(--border);height:64px;display:flex;align-items:center;position:sticky;top:0;z-index:100;}
+        .nav-container{max-width:1300px;margin:0 auto;padding:0 30px;display:flex;justify-content:space-between;align-items:center;width:100%;}
+        .nav-left{display:flex;align-items:center;gap:16px;}
+        .back-btn{background:var(--panel);border:1px solid var(--border);border-radius:6px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:var(--grey-mid);font-size:1rem;cursor:pointer;transition:all 0.2s;text-decoration:none;}
+        .back-btn:hover{border-color:var(--red-border);color:var(--red);}
+        .logo-icon{width:34px;height:34px;background:var(--red);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem;}
+        .logo-text{font-family:'Rajdhani',sans-serif;font-size:1.1rem;font-weight:700;color:var(--grey);letter-spacing:1.5px;text-transform:uppercase;}
+        .logo-text span{color:var(--red);}
+        .nav-right{display:flex;align-items:center;gap:14px;}
+        .nav-username{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--grey-dim);letter-spacing:1px;}
+        .nav-right img{border-radius:6px;width:36px;height:36px;object-fit:cover;border:1px solid var(--border-strong);}
+
+        /* MAIN */
+        .main-container{max-width:1200px;margin:0 auto;padding:30px 20px;position:relative;z-index:1;}
+
+        .page-header{margin-bottom:28px;}
+        .page-title{font-family:'Rajdhani',sans-serif;font-size:2rem;font-weight:700;color:var(--grey);letter-spacing:0.5px;margin-bottom:6px;}
+        .page-title span{color:var(--red);}
+        .page-sub{font-size:0.88rem;color:var(--grey-dim);}
+
+        /* STATS */
+        .stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:28px;}
+        .stat-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+        .stat-top{height:3px;}
+        .stat-top.pending{background:#ffc107;}
+        .stat-top.investigating{background:#0dcaf0;}
+        .stat-top.solved{background:#28a745;}
+        .stat-top.closed{background:var(--red);}
+        .stat-inner{padding:18px 20px;display:flex;align-items:center;gap:14px;}
+        .stat-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+        .stat-icon.pending{background:rgba(255,193,7,0.12);color:#ffc107;}
+        .stat-icon.investigating{background:rgba(13,202,240,0.12);color:#0dcaf0;}
+        .stat-icon.solved{background:rgba(40,167,69,0.12);color:#28a745;}
+        .stat-icon.closed{background:var(--red-soft);color:var(--red);}
+        .stat-num{font-family:'Rajdhani',sans-serif;font-size:2rem;font-weight:700;color:var(--grey);line-height:1;}
+        .stat-lbl{font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:var(--grey-dim);letter-spacing:1px;text-transform:uppercase;margin-top:2px;}
+
+        /* TABLE CARD */
+        .table-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+        .table-card-header{padding:18px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;position:relative;}
+        .table-card-header::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red),transparent);}
+        .table-title{font-family:'Rajdhani',sans-serif;font-size:1.1rem;font-weight:700;color:var(--grey);letter-spacing:0.8px;display:flex;align-items:center;gap:8px;}
+        .table-title i{color:var(--red);}
+
+        .search-wrap{position:relative;}
+        .search-wrap input{background:var(--surface);border:1px solid var(--border-strong);border-radius:7px;color:var(--grey);font-family:'IBM Plex Sans',sans-serif;font-size:0.85rem;padding:9px 14px 9px 36px;width:220px;transition:border-color 0.2s;}
+        .search-wrap input:focus{outline:none;border-color:var(--red-border);}
+        .search-wrap input::placeholder{color:var(--grey-dim);}
+        .search-wrap i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--grey-dim);font-size:0.85rem;}
+
+        .report-table{width:100%;border-collapse:collapse;}
+        .report-table th{padding:13px 20px;font-family:'IBM Plex Mono',monospace;font-size:0.62rem;color:var(--grey-dim);text-transform:uppercase;letter-spacing:1.5px;border-bottom:1px solid var(--border);text-align:left;}
+        .report-table td{padding:14px 20px;border-bottom:1px solid var(--border);font-size:0.875rem;color:var(--grey-mid);}
+        .report-table tbody tr:hover{background:var(--surface);}
+        .report-table tbody tr:last-child td{border-bottom:none;}
+        .report-table td a{color:var(--grey);transition:color 0.15s;}
+        .report-table td a:hover{color:var(--red);}
+
+        .status-badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:4px;font-family:'IBM Plex Mono',monospace;font-size:0.65rem;letter-spacing:0.5px;font-weight:500;}
+        .status-pending{background:rgba(255,193,7,0.12);color:#ffc107;border:1px solid rgba(255,193,7,0.25);}
+        .status-investigation{background:rgba(13,202,240,0.12);color:#0dcaf0;border:1px solid rgba(13,202,240,0.25);}
+        .status-solved{background:rgba(40,167,69,0.12);color:#28a745;border:1px solid rgba(40,167,69,0.25);}
+
+        @media(max-width:992px){
+            .report-table th:nth-child(2),.report-table td:nth-child(2){display:none;}
+        }
+        @media(max-width:768px){
+            .page-title{font-size:1.6rem;}
+            .stats-row{grid-template-columns:repeat(2,1fr);}
+        }
+        @media(max-width:576px){
+            .stats-row{grid-template-columns:1fr;}
+            .report-table th:nth-child(4),.report-table td:nth-child(4){display:none;}
+            .search-wrap input{width:100%;}
+        }
+    </style>
+    <script src="assets/js/app.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="index.html" class="back-btn"><i class="bi bi-arrow-left"></i></a>
+                <div class="logo-icon"><i class="bi bi-shield-check"></i></div>
+                <div class="logo-text"><span>e</span> Justice System</div>
+            </div>
+            <div class="nav-right">
+                <span class="nav-username" id="navUsername">Welcome, Citizen</span>
+                <img src="assets/img/profile.jpg" data-current-user-avatar alt="Profile">
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="page-header">
+            <div class="page-title">// <span>My</span> Cases</div>
+            <div class="page-sub">Track and manage your submitted crime reports</div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-top pending"></div>
+                <div class="stat-inner">
+                    <div class="stat-icon pending"><i class="bi bi-clock-history"></i></div>
+                    <div><div class="stat-num" id="statReview">0</div><div class="stat-lbl">Awaiting Review</div></div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-top investigating"></div>
+                <div class="stat-inner">
+                    <div class="stat-icon investigating"><i class="bi bi-search"></i></div>
+                    <div><div class="stat-num" id="statInvestigating">0</div><div class="stat-lbl">Under Investigation</div></div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-top solved"></div>
+                <div class="stat-inner">
+                    <div class="stat-icon solved"><i class="bi bi-check-circle"></i></div>
+                    <div><div class="stat-num" id="statClosed">0</div><div class="stat-lbl">Solved</div></div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-top closed"></div>
+                <div class="stat-inner">
+                    <div class="stat-icon closed"><i class="bi bi-x-circle"></i></div>
+                    <div><div class="stat-num" id="statPending">0</div><div class="stat-lbl">Pending</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-card">
+            <div class="table-card-header">
+                <div class="table-title"><i class="bi bi-list-columns"></i> FIR Reports</div>
+                <div class="search-wrap">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="reportSearchInput" placeholder="Search reports...">
+                </div>
+            </div>
+            <div style="overflow-x:auto;">
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>Report ID</th>
+                            <th>Crime Category</th>
+                            <th>Crime Type</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="crimeReportsBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        
+        const searchInput = document.getElementById('reportSearchInput');
+        const crimeReportsBody = document.getElementById('crimeReportsBody');
+        searchInput.addEventListener('keyup', function(){
+            const filter = this.value.toLowerCase();
+            Array.from(crimeReportsBody.getElementsByTagName('tr')).forEach(row => {
+                const data = row.getAttribute('data-search') || '';
+                row.style.display = data.toLowerCase().includes(filter) ? '' : 'none';
+            });
+        });
+    </script>
+<script>
+    document.querySelectorAll('[data-current-user-avatar]').forEach(img => {
+        const u = EJustice.getCurrentUser();
+        if (u && u.photo) img.src = u.photo;
+    });
+    
+        document.addEventListener('DOMContentLoaded', () => {
+            const u = EJustice.getCurrentUser();
+            if (u) document.getElementById('navUsername').textContent = 'Welcome, ' + u.username;
+            const allReports = EJustice.getReports();
+            // Show reports filed by current citizen, or all reports when exploring as Admin/Police/Guest
+            const userReports = (u && u.user_type === 'citizen')
+                ? allReports.filter(r => r.case_user_id === u.id)
+                : allReports;
+
+            document.getElementById('statReview').textContent = userReports.filter(r => r.verification === 'unverified').length;
+            document.getElementById('statInvestigating').textContent = userReports.filter(r => r.status === 'Investigating').length;
+            document.getElementById('statClosed').textContent = userReports.filter(r => r.status === 'Closed').length;
+            document.getElementById('statPending').textContent = userReports.filter(r => r.status === 'Pending').length;
+
+            const tbody = document.getElementById('crimeReportsBody');
+            tbody.innerHTML = userReports.map(r => {
+                const isVerified = r.verification === 'verified';
+                const href = (isVerified ? 'user-crime-profile.html?id=' : 'user-crime-profile-pending.html?id=') + r.id;
+                let badgeClass = 'status-pending';
+                let badgeText = 'Pending Verification';
+                if (isVerified) {
+                    if (r.status === 'Pending') badgeClass = 'status-pending';
+                    else if (r.status === 'Investigating') badgeClass = 'status-investigation';
+                    else if (r.status === 'Closed') badgeClass = 'status-solved';
+                    badgeText = r.status;
+                } else if (r.verification === 'reject') {
+                    badgeClass = 'status-pending';
+                    badgeText = 'Rejected';
+                }
+                const searchKey = `${r.dateTime} ${r.category} ${r.types} ${r.id} ${badgeText}`;
+                return `
+                    <tr data-search="${searchKey}">
+                        <td><a href="${href}">#${r.id}</a></td>
+                        <td><a href="${href}">${r.category}</a></td>
+                        <td><a href="${href}">${r.types}</a></td>
+                        <td>${EJustice.formatDateTime(r.dateTime)}</td>
+                        <td><span class="status-badge ${badgeClass}">${badgeText}</span></td>
+                    </tr>
+                `;
+            }).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--grey-dim);padding:24px;">No crime reports found.</td></tr>';
+        });
+    </script>
+</body>
+</html>

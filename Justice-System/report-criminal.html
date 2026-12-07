@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Criminal Profile - e Justice System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --red: #D10000;
+            --red-dim: #9a0000;
+            --red-soft: rgba(209, 0, 0, 0.12);
+            --red-border: rgba(209, 0, 0, 0.3);
+            --black: #0c0c0c;
+            --dark: #131313;
+            --panel: #1a1a1a;
+            --surface: #222222;
+            --grey: rgb(226, 226, 226);
+            --grey-mid: #aaaaaa;
+            --grey-dim: #555555;
+            --border: rgba(226, 226, 226, 0.08);
+            --border-strong: rgba(226, 226, 226, 0.15);
+            --cyan: #0dcaf0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            cursor: default;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            background: var(--black);
+            color: var(--grey);
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        #app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        #sidebar {
+            width: 260px;
+            position: fixed;
+            height: 100vh;
+            top: 0;
+            left: 0;
+            z-index: 1030;
+            background: var(--dark);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-brand {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--grey);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .sidebar-brand span {
+            color: var(--red);
+        }
+
+        .sidebar-sub {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.6rem;
+            color: var(--grey-dim);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-top: 3px;
+        }
+
+        .sidebar-section-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.58rem;
+            color: var(--grey-dim);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 16px 20px 6px;
+        }
+
+        .sidebar-menu {
+            padding: 8px 0;
+        }
+
+        .sidebar-menu li a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 20px;
+            font-size: 0.875rem;
+            color: var(--grey-mid);
+            transition: all 0.2s;
+            border-left: 2px solid transparent;
+        }
+
+        .sidebar-menu li a .icon {
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .sidebar-menu li.active a {
+            color: var(--grey);
+            background: var(--red-soft);
+            border-left-color: var(--red);
+        }
+
+        .sidebar-menu li:not(.active):hover a {
+            color: var(--grey);
+            background: var(--surface);
+            border-left-color: var(--border-strong);
+        }
+
+        .sidebar-menu li.separator {
+            height: 1px;
+            background: var(--border);
+            margin: 10px 16px;
+        }
+
+        #main-content {
+            flex-grow: 1;
+            margin-left: 260px;
+            width: calc(100% - 260px);
+            transition: margin-left 0.3s;
+        }
+
+        #sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1020;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        #sidebar-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        #top-navbar {
+            background: var(--dark);
+            border-bottom: 1px solid var(--border);
+            padding: 0 30px;
+            height: 64px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        #sidebar-toggle-btn {
+            display: none;
+            background: var(--red-soft);
+            border: 1px solid var(--red-border);
+            color: var(--red);
+            font-size: 1.1rem;
+            padding: 7px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .page-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--grey);
+            letter-spacing: 1px;
+        }
+
+        .navbar-right img {
+            border-radius: 6px;
+            width: 36px;
+            height: 36px;
+            object-fit: cover;
+            border: 1px solid var(--border-strong);
+        }
+
+        .page-container {
+            padding: 28px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 24px;
+        }
+
+        /* CARDS */
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 0;
+        }
+
+        .card-header {
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+        }
+
+        .card-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--red), transparent);
+        }
+
+        .card-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--grey);
+            letter-spacing: 0.8px;
+        }
+
+        .card-title span {
+            color: var(--red);
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        /* FORM */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group.span-2 {
+            grid-column: 1/-1;
+        }
+
+        .form-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.62rem;
+            color: var(--grey-dim);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .required {
+            color: var(--red);
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            border-radius: 7px;
+            color: var(--grey);
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 0.9rem;
+            padding: 10px 14px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            width: 100%;
+        }
+
+        .form-input[type="file"] {
+            padding: 8px 14px;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--red-border);
+            box-shadow: 0 0 0 3px var(--red-soft);
+        }
+
+        .form-input::placeholder,
+        .form-textarea::placeholder {
+            color: var(--grey-dim);
+        }
+
+        .form-select option {
+            background: var(--surface);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn-submit {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 11px 20px;
+            background: var(--red);
+            color: #fff;
+            border: none;
+            border-radius: 7px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 20px;
+        }
+
+        .btn-submit:hover {
+            background: var(--red-dim);
+            transform: translateY(-1px);
+        }
+
+        /* SEARCH SECTION */
+        #search-container {
+            position: sticky;
+            top: 80px;
+        }
+
+        .search-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .search-group input {
+            flex-grow: 1;
+        }
+
+        .search-btn {
+            background: var(--cyan);
+            color: #0a0a0a;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 7px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            white-space: nowrap;
+        }
+
+        .search-btn:hover {
+            opacity: 0.85;
+        }
+
+        #search-results-list {
+            max-height: 420px;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px;
+            background: var(--surface);
+        }
+
+        #search-results-list p {
+            text-align: center;
+            color: var(--grey-dim);
+            font-size: 0.85rem;
+            padding: 20px 0;
+        }
+
+        .list-group {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .list-group-item {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            border-radius: 6px;
+            transition: background 0.15s;
+            font-size: 0.85rem;
+            color: var(--grey-mid);
+        }
+
+        .list-group-item:hover {
+            background: var(--panel);
+            color: var(--grey);
+        }
+
+        .list-group-item.active {
+            background: var(--red-soft);
+            color: var(--grey);
+            border-left: 2px solid var(--red);
+        }
+
+        .list-group-item strong {
+            display: block;
+            color: var(--red);
+            margin-bottom: 3px;
+            font-size: 0.9rem;
+        }
+
+        .list-group-item small {
+            color: var(--grey-dim);
+        }
+
+        #selected-case-display {
+            padding: 16px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-top: 16px;
+            text-align: center;
+        }
+
+        #selected-case-display i {
+            font-size: 1.8rem;
+            color: var(--red);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        #case-status-text {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            color: var(--grey);
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        #case-id-text {
+            font-size: 0.8rem;
+            color: var(--grey-dim);
+        }
+
+        .results-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.62rem;
+            color: var(--grey-dim);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin: 16px 0 8px;
+        }
+
+        @media(max-width:992px) {
+            #sidebar {
+                transform: translateX(-100%);
+            }
+
+            #sidebar.sidebar-open {
+                transform: translateX(0);
+            }
+
+            #main-content {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            #sidebar-toggle-btn {
+                display: block;
+            }
+
+            .page-container {
+                grid-template-columns: 1fr;
+                padding: 16px;
+            }
+
+            #search-container {
+                position: static;
+                order: -1;
+            }
+        }
+
+        @media(max-width:576px) {
+            .search-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+    <script src="assets/js/app.js"></script>
+</head>
+
+<body>
+    <div id="app-container">
+        <div id="sidebar-overlay"></div>
+
+        <aside id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand"><span>e</span> Justice System</div>
+                <div class="sidebar-sub">// Admin Portal</div>
+            </div>
+            <div class="sidebar-section-label">Main</div>
+            <nav class="sidebar-menu">
+                <ul>
+                    <li><a href="admin-dashboard.html"><span class="icon"><i
+                                    class="bi bi-house"></i></span>Dashboard</a></li>
+                    <li><a href="users.html"><span class="icon"><i class="bi bi-people"></i></span>Users</a></li>
+                    <li><a href="crime-reports.html"><span class="icon"><i
+                                    class="bi bi-file-earmark-text"></i></span>Crime Reports</a></li>
+                    <li class="active"><a href="criminal-records.html"><span class="icon"><i
+                                    class="bi bi-shield-exclamation"></i></span>Criminal Records</a></li>
+                    <li class="separator"></li>
+                </ul>
+            </nav>
+            <div class="sidebar-section-label">Account</div>
+            <nav class="sidebar-menu">
+                <ul>
+                    <li><a href="profile.html"><span class="icon"><i class="bi bi-person"></i></span>My
+                            Profile</a></li>
+                    <li><a href="index.html" onclick="event.preventDefault(); EJustice.logout(); window.location.href=\'index.html\';"><span
+                                class="icon"><i class="bi bi-box-arrow-right"></i></span>Logout</a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main id="main-content">
+            <header id="top-navbar">
+                <div class="navbar-left">
+                    <button id="sidebar-toggle-btn"><i class="bi bi-list"></i></button>
+                    <div class="page-title">Add Criminal</div>
+                </div>
+                <div class="navbar-right">
+                    <img src="assets/img/profile.jpg" data-current-user-avatar alt="Profile">
+                </div>
+            </header>
+
+            <div class="page-container">
+                <!-- Criminal Details -->
+                <div id="criminal-details-card">
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="bi bi-person-fill" style="color:var(--red);"></i>
+                            <div class="card-title">// <span>Criminal</span> Personal Details</div>
+                        </div>
+                        <div class="card-body">
+                            <form id="criminalProfileForm">
+                                
+                                <input type="hidden" id="case_id_fetch" name="case_id_fetch" required>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">First Name <span class="required">*</span></label>
+                                        <input type="text" class="form-input" id="firstName" name="first_name" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Last Name <span class="required">*</span></label>
+                                        <input type="text" class="form-input" id="lastName" name="last_name" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Date of Birth</label>
+                                        <input type="date" class="form-input" id="dob" name="DOB">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Status <span class="required">*</span></label>
+                                        <select class="form-select" id="status" name="status" required>
+                                            <option value="arrested">In Custody</option>
+                                            <option value="wanted">Wanted (Fugitive)</option>
+                                            <option value="released" selected>Released</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group span-2">
+                                        <label class="form-label">Address</label>
+                                        <textarea class="form-textarea" id="address" name="address"
+                                            placeholder="Last known address..."></textarea>
+                                    </div>
+                                    <div class="form-group span-2">
+                                        <label class="form-label">Photo (Mugshot/ID)</label>
+                                        <input type="file" class="form-input" id="photo" name="photo" accept="image/*">
+                                    </div>
+                                    <div class="form-group span-2">
+                                        <label class="form-label">Remarks / History</label>
+                                        <textarea class="form-textarea" id="remarks" name="remarks"
+                                            placeholder="Detailed criminal history, physical description, known associates..."></textarea>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn-submit">
+                                    <i class="bi bi-plus-circle"></i> Create Criminal Profile
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search -->
+                <div id="search-container">
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="bi bi-search" style="color:var(--red);"></i>
+                            <div class="card-title">// <span>Associate</span> Crime Case</div>
+                        </div>
+                        <div class="card-body">
+                            <div class="search-group">
+                                <input type="text" class="form-input" id="caseSearchInput"
+                                    placeholder="Search by Case ID or Crime Type...">
+                                <button id="searchButton" class="search-btn"><i class="bi bi-search"></i>
+                                    Search</button>
+                            </div>
+
+                            <div id="selected-case-display">
+                                <i class="bi bi-link-45deg"></i>
+                                <p id="case-status-text">No Case Selected</p>
+                                <small id="case-id-text">Please search and select the related report.</small>
+                            </div>
+
+                            <div class="results-label">Search Results</div>
+                            <div id="search-results-list">
+                                <p>Type a query and click 'Search' to find cases.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebar = document.getElementById('sidebar');
+            const sidebarToggleBtn = document.getElementById('sidebar-toggle-btn');
+            const sidebarOverlay = document.getElementById('sidebar-overlay');
+
+            function toggleSidebar() {
+                sidebar.classList.toggle('sidebar-open');
+                sidebarOverlay.classList.toggle('active');
+                document.body.style.overflow = sidebar.classList.contains('sidebar-open') && window.innerWidth <= 992 ? 'hidden' : '';
+            }
+            sidebarToggleBtn.addEventListener('click', toggleSidebar);
+            sidebarOverlay.addEventListener('click', toggleSidebar);
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 992) {
+                    sidebar.classList.remove('sidebar-open');
+                    sidebarOverlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+
+            document.getElementById('searchButton').addEventListener('click', function () {
+                const query = document.getElementById('caseSearchInput').value.trim();
+                const resultsContainer = document.getElementById('search-results-list');
+                resultsContainer.innerHTML = '<p>Searching...</p>';
+                if (!query) { resultsContainer.innerHTML = '<p>Please enter a search term.</p>'; return; }
+
+                const results = EJustice.searchReports(query);
+                    if (results.length === 0) { resultsContainer.innerHTML = '<p>No cases found. Try "101", "Burglary", or "Phishing".</p>'; return; }
+                    let html = '<ul class="list-group">';
+                    results.forEach(item => {
+                        html += `<li class="list-group-item search-result-item" data-id="${item.id}">
+                            <strong>Case #${item.id}</strong> — ${item.types}
+                            <small>Category: ${item.category} | Status: ${item.status} | Location: ${item.location}</small><br>
+                            <small><i class="bi bi-clock"></i> ${EJustice.formatDateTime(item.dateTime)}</small>
+                        </li>`;
+                    });
+                    html += '</ul>';
+                    resultsContainer.innerHTML = html;
+
+                    document.querySelectorAll('.search-result-item').forEach(item => {
+                        item.addEventListener('click', function () {
+                            const caseId = this.getAttribute('data-id');
+                            document.getElementById('case-status-text').textContent = `Case #${caseId} Selected`;
+                            document.getElementById('case-id-text').textContent = `Associated Case ID: ${caseId}`;
+                            const caseIdInput = document.getElementById('case_id_fetch');
+                            if (caseIdInput) caseIdInput.value = caseId;
+                            document.querySelectorAll('.search-result-item').forEach(el => el.classList.remove('active'));
+                            this.classList.add('active');
+                        });
+                    });
+            });
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+<script>
+    document.querySelectorAll('[data-current-user-avatar]').forEach(img => {
+        const u = EJustice.getCurrentUser();
+        if (u && u.photo) img.src = u.photo;
+    });
+    
+        let crimPhotoData = 'assets/img/profile.jpg';
+        document.getElementById('photo').addEventListener('change', function() {
+            const f = this.files[0];
+            if (f) { const r = new FileReader(); r.onload = ev => { crimPhotoData = ev.target.result; }; r.readAsDataURL(f); }
+        });
+        document.getElementById('criminalProfileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const created = EJustice.addCriminal({
+                first_name: document.getElementById('firstName').value,
+                last_name: document.getElementById('lastName').value,
+                DOB: document.getElementById('dob').value,
+                status: document.getElementById('status').value,
+                address: document.getElementById('address').value,
+                remarks: document.getElementById('remarks').value,
+                criminal_case_id: document.getElementById('case_id_fetch').value || 101,
+                photo: crimPhotoData
+            });
+            Swal.fire({
+                icon: 'success',
+                title: 'Success',
+                text: 'Criminal Profile #' + created.id + ' Created Successfully!',
+                background: '#1a1a1a',
+                color: '#e2e2e2',
+                confirmButtonColor: '#D10000'
+            }).then(() => { window.location.href = 'criminal-records.html'; });
+        });
+    </script>
+</body>
+
+</html>

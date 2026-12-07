@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crime Details - e Justice System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #D10000;
+            --red-dim: #9a0000;
+            --red-soft: rgba(209, 0, 0, 0.12);
+            --red-border: rgba(209, 0, 0, 0.3);
+            --black: #0c0c0c;
+            --dark: #131313;
+            --panel: #1a1a1a;
+            --surface: #222222;
+            --grey: rgb(226, 226, 226);
+            --grey-mid: #aaaaaa;
+            --grey-dim: #555555;
+            --border: rgba(226, 226, 226, 0.08);
+            --border-strong: rgba(226, 226, 226, 0.15);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; cursor: default; }
+        body { font-family: 'IBM Plex Sans', sans-serif; background: var(--black); color: var(--grey); min-height: 100vh; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        #app-container { display: flex; min-height: 100vh; }
+
+        /* ── SIDEBAR ── */
+        #sidebar {
+            width: 260px;
+            position: fixed;
+            height: 100vh;
+            top: 0; left: 0;
+            z-index: 1030;
+            background: var(--dark);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+        }
+
+        .sidebar-header { padding: 24px 20px; border-bottom: 1px solid var(--border); }
+
+        .sidebar-brand {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--grey);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+        .sidebar-brand span { color: var(--red); }
+
+        .sidebar-sub {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.6rem;
+            color: var(--grey-dim);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .sidebar-menu { flex-grow: 1; padding: 16px 0; }
+
+        .sidebar-section-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.58rem;
+            color: var(--grey-dim);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 8px 20px 6px;
+        }
+
+        .sidebar-menu li { margin: 2px 12px; border-radius: 7px; }
+
+        .sidebar-menu li a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--grey-mid);
+            border-radius: 7px;
+            transition: all 0.2s;
+        }
+
+        .sidebar-menu li a .icon {
+            width: 30px; height: 30px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 6px; font-size: 0.95rem;
+            background: transparent; transition: all 0.2s; flex-shrink: 0;
+        }
+
+        .sidebar-menu li:not(.active):not(.separator) a:hover { color: var(--grey); background: rgba(226,226,226,0.04); }
+        .sidebar-menu li:not(.active):not(.separator) a:hover .icon { background: var(--red-soft); color: var(--red); }
+        .sidebar-menu li.active a { color: var(--grey); background: var(--red-soft); font-weight: 600; }
+        .sidebar-menu li.active a .icon { background: var(--red); color: #fff; }
+        .sidebar-menu li.separator { height: 1px; background: var(--border); margin: 10px 20px; }
+
+        /* ── MAIN ── */
+        #main-content {
+            flex-grow: 1;
+            margin-left: 260px;
+            width: calc(100% - 260px);
+            transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ── TOP NAVBAR ── */
+        #top-navbar {
+            background: var(--dark);
+            border-bottom: 1px solid var(--border);
+            padding: 0 30px;
+            height: 64px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-left { display: flex; align-items: center; gap: 14px; }
+
+        #sidebar-toggle-btn {
+            display: none;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--grey);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 6px 10px;
+            transition: all 0.2s;
+        }
+        #sidebar-toggle-btn:hover { border-color: var(--red-border); color: var(--red); }
+
+        #back-to-records {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--grey-mid);
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 7px 14px;
+            transition: all 0.2s;
+            font-family: 'IBM Plex Sans', sans-serif;
+        }
+        #back-to-records:hover { border-color: var(--red-border); color: var(--red); }
+
+        .navbar-right img {
+            border-radius: 6px;
+            width: 36px; height: 36px;
+            object-fit: cover;
+            border: 1px solid var(--border-strong);
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+        .navbar-right img:hover { border-color: var(--red-border); }
+
+        /* ── PAGE CONTENT ── */
+        .details-container { padding: 30px; }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--grey-dim);
+            letter-spacing: 0.5px;
+            margin-bottom: 24px;
+        }
+        .breadcrumb a { color: var(--grey-dim); transition: color 0.2s; }
+        .breadcrumb a:hover { color: var(--red); }
+        .breadcrumb .sep { opacity: 0.4; }
+        .breadcrumb .current { color: var(--grey-mid); }
+
+        /* Cards */
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border-strong);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .card-top-bar { height: 3px; background: linear-gradient(90deg, var(--red), transparent); }
+
+        .card-header-bar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-header-left { display: flex; align-items: center; gap: 10px; }
+
+        .card-icon {
+            width: 34px; height: 34px;
+            background: var(--red-soft);
+            border: 1px solid var(--red-border);
+            border-radius: 7px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--red); font-size: 0.95rem;
+        }
+
+        .card-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--grey);
+            letter-spacing: 0.8px;
+        }
+
+        .card-tag {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.62rem;
+            color: var(--grey-dim);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .card-body { padding: 24px; }
+
+        /* Case header */
+        .case-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .case-id {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--grey);
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .case-meta {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--grey-dim);
+            letter-spacing: 0.5px;
+        }
+
+        .badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-start; }
+
+        .case-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 12px;
+            border-radius: 5px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .status-pending { background: rgba(255,193,7,0.15); color: #ffc107; border: 1px solid rgba(255,193,7,0.3); }
+        .status-investigating { background: rgba(13,202,240,0.12); color: #0dcaf0; border: 1px solid rgba(13,202,240,0.3); }
+        .status-closed { background: rgba(40,167,69,0.12); color: #28a745; border: 1px solid rgba(40,167,69,0.3); }
+        .verified-yes { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-border); }
+        .verified-no { background: rgba(108,117,125,0.15); color: #aaa; border: 1px solid rgba(108,117,125,0.3); }
+
+        /* Info grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .info-item {
+            background: var(--surface);
+            padding: 16px 18px;
+            position: relative;
+            transition: background 0.2s;
+        }
+        .info-item:hover { background: #272727; }
+        .info-item::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 3px;
+            background: var(--red);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .info-item:hover::before { opacity: 1; }
+        .info-item.span-full { grid-column: 1 / -1; }
+
+        .info-item.oic-item { border-left: 3px solid #0dcaf0; }
+        .info-item.oic-item strong { color: #0dcaf0; }
+        .info-item.oic-item::before { display: none; }
+
+        .info-item strong {
+            display: block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.62rem;
+            color: var(--grey-dim);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 6px;
+        }
+
+        .info-item span {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--grey);
+        }
+
+        /* Section divider */
+        .section-divider { height: 1px; background: var(--border); margin: 24px 0; }
+
+        .inner-section-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--red);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .inner-section-label::before { content: '//'; opacity: 0.5; }
+        .inner-section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+        /* Text block */
+        .text-block {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px 18px;
+            font-size: 0.875rem;
+            color: var(--grey-mid);
+            line-height: 1.75;
+            font-weight: 300;
+            white-space: pre-wrap;
+        }
+
+        /* Evidence */
+        .evidence-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .evidence-item > i { color: var(--grey-mid); font-size: 1.1rem; flex-shrink: 0; }
+        .evidence-item a { color: var(--grey-mid); font-size: 0.875rem; transition: color 0.2s; flex: 1; }
+        .evidence-item a:hover { color: var(--grey); }
+        .evidence-item .no-file { color: var(--grey-dim); font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; letter-spacing: 0.5px; }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px; height: 32px;
+            background: var(--red-soft);
+            border: 1px solid var(--red-border);
+            border-radius: 6px;
+            color: var(--red);
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+        .download-btn:hover { background: var(--red); color: #fff; }
+
+        /* File input */
+        .file-upload-wrapper { position: relative; }
+        .file-upload-box {
+            width: 100%;
+            padding: 13px 16px;
+            background: var(--surface);
+            border: 1px dashed var(--border-strong);
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+        .file-upload-box:hover { border-color: var(--red-border); }
+        .file-upload-box i { color: var(--red); font-size: 1.1rem; flex-shrink: 0; }
+        .file-upload-text span { display: block; font-size: 0.82rem; color: var(--grey-mid); }
+        .file-upload-text small { font-family: 'IBM Plex Mono', monospace; font-size: 0.6rem; color: var(--grey-dim); }
+        .file-upload-box input[type="file"] { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+
+        /* Management form */
+        .management-row {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .form-select, .form-input, .form-textarea {
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            border-radius: 7px;
+            padding: 10px 14px;
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 0.875rem;
+            color: var(--grey);
+            outline: none;
+            transition: all 0.2s;
+        }
+        .form-select { cursor: pointer; min-width: 150px; flex: 1; }
+        .form-textarea { width: 100%; resize: vertical; min-height: 100px; }
+        .form-select:focus, .form-input:focus, .form-textarea:focus {
+            border-color: var(--red-border);
+            background: #272727;
+            box-shadow: 0 0 0 3px rgba(209,0,0,0.08);
+        }
+        .form-select option { background: var(--surface); color: var(--grey); }
+
+        .form-label {
+            display: block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--grey-dim);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .form-group { margin-bottom: 18px; }
+
+        .btn-update {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 22px;
+            background: var(--red);
+            color: #fff;
+            border: none;
+            border-radius: 7px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .btn-update:hover { background: var(--red-dim); transform: translateY(-1px); }
+        .btn-update:active { transform: translateY(0); }
+
+        /* Overlay */
+        #sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.65);
+            z-index: 1020;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        #sidebar-overlay.active { display: block; opacity: 1; }
+
+        @media (max-width: 992px) {
+            #sidebar { transform: translateX(-100%); }
+            #sidebar.sidebar-open { transform: translateX(0); }
+            #main-content { margin-left: 0; width: 100%; }
+            #sidebar-toggle-btn { display: block; }
+        }
+        @media (max-width: 768px) {
+            .case-header { flex-direction: column; }
+            .management-row { flex-direction: column; align-items: stretch; }
+            .form-select { min-width: 100%; }
+        }
+        @media (max-width: 576px) {
+            .details-container { padding: 16px; }
+        }
+    </style>
+    <script src="assets/js/app.js"></script>
+</head>
+<body>
+<div id="app-container">
+    <div id="sidebar-overlay"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-brand"><span>e</span> Justice System</div>
+            <div class="sidebar-sub">Admin Panel</div>
+        </div>
+        <nav class="sidebar-menu">
+            <ul>
+                <div class="sidebar-section-label">Main</div>
+                <li>
+                    <a href="admin-dashboard.html"><span class="icon"><i class="bi bi-house"></i></span> Dashboard</a>
+                </li>
+                <li>
+                    <a href="users.html"><span class="icon"><i class="bi bi-people"></i></span> Users</a>
+                </li>
+                <li class="active">
+                    <a href="crime-reports.html"><span class="icon"><i class="bi bi-file-earmark-text"></i></span> Crime Reports</a>
+                </li>
+                <li>
+                    <a href="criminal-records.html"><span class="icon"><i class="bi bi-shield-exclamation"></i></span> Criminal Records</a>
+                </li>
+                <li class="separator"></li>
+                <div class="sidebar-section-label">Account</div>
+                <li>
+                    <a href="profile.html"><span class="icon"><i class="bi bi-person"></i></span> My Profile</a>
+                </li>
+                <li>
+                    <a href="index.html" onclick="event.preventDefault(); EJustice.logout(); window.location.href=\'index.html\';">
+                        <span class="icon"><i class="bi bi-box-arrow-right"></i></span> Logout
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main -->
+    <main id="main-content">
+        <header id="top-navbar">
+            <div class="navbar-left">
+                <button id="sidebar-toggle-btn" aria-label="Toggle Sidebar"><i class="bi bi-list"></i></button>
+                <button id="back-to-records" onclick="history.back()">
+                    <i class="bi bi-arrow-left"></i> Back to Reports
+                </button>
+            </div>
+            <div class="navbar-right">
+                <img src="assets/img/profile.jpg" data-current-user-avatar alt="Profile">
+            </div>
+        </header>
+
+        <div class="details-container">
+
+            <!-- Breadcrumb -->
+            <div class="breadcrumb">
+                <a href="admin-dashboard.html">Dashboard</a>
+                <span class="sep">/</span>
+                <a href="crime-reports.html">Crime Reports</a>
+                <span class="sep">/</span>
+                <span class="current" id="crumbCase">Case #101</span>
+            </div>
+
+            <!-- Case Overview -->
+            <div class="card">
+                <div class="card-top-bar"></div>
+                <div class="card-header-bar">
+                    <div class="card-header-left">
+                        <div class="card-icon"><i class="bi bi-shield-fill-exclamation"></i></div>
+                        <div class="card-title">Crime Report Details</div>
+                    </div>
+                    <div class="card-tag">// CASE RECORD</div>
+                </div>
+
+                <div class="card-body">
+                    <!-- Case header -->
+                    <div class="case-header">
+                        <div>
+                            <div class="case-id" id="caseIdVal">Case ID: #101</div>
+                            <div class="case-meta"><span id="caseMetaVal"></span></div>
+                        </div>
+                        <div class="badges">
+                            <span id="status-display" class="case-badge status-investigating"><span id="statusVal"></span></span>
+                            <span id="verified-display" class="case-badge verified-yes"><span id="verifiedVal"></span></span>
+                        </div>
+                    </div>
+
+                    <!-- Incident Overview -->
+                    <div class="inner-section-label">Incident Overview</div>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <strong>Date &amp; Time</strong>
+                            <span id="dateVal"></span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Category</strong>
+                            <span id="category-display"></span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Crime Type</strong>
+                            <span id="type-display"></span>
+                        </div>
+                        <div class="info-item oic-item">
+                            <strong>Officer In Charge (OIC)</strong>
+                            <span id="oic-display"></span>
+                        </div>
+                        <div class="info-item span-full">
+                            <strong>Location</strong>
+                            <span id="location-display"></span>
+                        </div>
+                    </div>
+
+                    <div class="section-divider"></div>
+
+                    <!-- Description -->
+                    <div class="inner-section-label">Description of Incident</div>
+                    <div class="text-block" id="descVal"></div>
+
+                    <div class="section-divider"></div>
+
+                    <!-- Official Report -->
+                    <div class="inner-section-label">Official Report / Latest Investigation Update</div>
+                    <div class="text-block" id="officialReportVal"></div>
+
+                    <div class="section-divider"></div>
+
+                    <!-- Evidence -->
+                    <div class="inner-section-label">Evidence Files</div>
+                    <div class="evidence-item" id="evidenceWrap"></div>
+
+                    <div class="section-divider"></div>
+
+                    <!-- Management -->
+                    <div class="inner-section-label">Case Management</div>
+                    <form id="changeForm">
+                        
+                        <div class="management-row">
+                            <select id="editStatus" name="status" class="form-select">
+                                <option value="Pending" >Pending</option>
+                                <option value="Investigating" >Investigating</option>
+                                <option value="Closed" >Closed</option>
+                            </select>
+                            <div class="file-upload-wrapper" style="flex:2; min-width:200px;">
+                                <div class="file-upload-box">
+                                    <i class="bi bi-paperclip"></i>
+                                    <div class="file-upload-text">
+                                        <span>Upload evidence file</span>
+                                        <small>Image or PDF accepted</small>
+                                    </div>
+                                    <input id="editFle" type="file" name="evidence" accept="image/*,application/pdf">
+                                </div>
+                            </div>
+                            <button type="submit" id="submitbtn" class="btn-update">
+                                <i class="bi bi-save"></i> Save Changes
+                            </button>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="policeReport">Police Report / Notes</label>
+                            <textarea class="form-textarea" id="policeReport" name="report"></textarea>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    document.getElementById('submitbtn').addEventListener('click', function(event) {
+        event.preventDefault();
+        Swal.fire({
+            title: "Success!",
+            text: "Report updated successfully.",
+            icon: "success",
+            confirmButtonText: "OK",
+            timer: 1500,
+            background: '#1a1a1a',
+            color: '#e2e2e2',
+            confirmButtonColor: '#D10000'
+        }).then(() => {
+            const id = EJustice.getQueryParam('id') || 101;
+            const fInput = document.getElementById('editFle');
+            const patch = {
+                status: document.getElementById('editStatus').value,
+                report: document.getElementById('policeReport').value
+            };
+            if (fInput && fInput.files[0]) {
+                patch.police_evidence_name = fInput.files[0].name;
+                patch.police_evidence_url = 'assets/img/evidence-sample.jpg';
+            }
+            const updated = EJustice.updateReport(id, patch);
+            document.getElementById('officialReportVal').textContent = updated.report;
+            updateStatusBadge(updated.status.toLowerCase());
+        });
+    });
+
+    
+
+    function updateStatusBadge(newStatus) {
+        const statusDisplay = document.getElementById('status-display');
+        if (!statusDisplay) return;
+        statusDisplay.classList.remove('status-pending', 'status-investigating', 'status-closed');
+        if (newStatus === 'pending') { statusDisplay.classList.add('status-pending'); statusDisplay.textContent = 'Pending'; }
+        else if (newStatus === 'investigating') { statusDisplay.classList.add('status-investigating'); statusDisplay.textContent = 'Investigating'; }
+        else if (newStatus === 'closed') { statusDisplay.classList.add('status-closed'); statusDisplay.textContent = 'Closed'; }
+    }
+
+    function updateOICDisplay(newOIC) {
+        const el = document.getElementById('oic-display');
+        if (el) el.textContent = newOIC;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const sidebar = document.getElementById('sidebar');
+        const toggleBtn = document.getElementById('sidebar-toggle-btn');
+        const overlay = document.getElementById('sidebar-overlay');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('sidebar-open');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = sidebar.classList.contains('sidebar-open') ? 'hidden' : '';
+        }
+
+        toggleBtn.addEventListener('click', toggleSidebar);
+        overlay.addEventListener('click', toggleSidebar);
+
+        if (window.innerWidth <= 992) {
+            document.querySelectorAll('.sidebar-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (sidebar.classList.contains('sidebar-open')) toggleSidebar();
+                });
+            });
+        }
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 992) {
+                sidebar.classList.remove('sidebar-open');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+    });
+</script>
+<script>
+    document.querySelectorAll('[data-current-user-avatar]').forEach(img => {
+        const u = EJustice.getCurrentUser();
+        if (u && u.photo) img.src = u.photo;
+    });
+    
+        document.addEventListener('DOMContentLoaded', () => {
+            const id = EJustice.getQueryParam('id') || 101;
+            const r = EJustice.getReportById(id);
+            document.getElementById('crumbCase').textContent = 'Case #' + r.id;
+            document.getElementById('caseIdVal').textContent = 'Case ID: #' + r.id;
+            document.getElementById('caseMetaVal').textContent = `Reported on ${r.created_at} · by ${r.case_user_name}`;
+            document.getElementById('dateVal').textContent = EJustice.formatDateTime(r.dateTime);
+            document.getElementById('category-display').textContent = r.category;
+            document.getElementById('type-display').textContent = r.types;
+            document.getElementById('oic-display').textContent = r.assigned_officer_name || 'Unassigned';
+            document.getElementById('location-display').textContent = r.location;
+            document.getElementById('descVal').textContent = r.description;
+            document.getElementById('officialReportVal').textContent = r.report || 'No official notes recorded yet.';
+            document.getElementById('policeReport').value = r.report || '';
+            document.getElementById('editStatus').value = r.status;
+            updateStatusBadge(r.status.toLowerCase());
+            document.getElementById('verified-display').textContent = r.verification;
+            const evWrap = document.getElementById('evidenceWrap');
+            if (r.police_evidence_url) {
+                evWrap.innerHTML = `<i class="bi bi-file-earmark-image"></i><a href="${r.police_evidence_url}" target="_blank">${r.police_evidence_name || 'evidence.jpg'}</a><a href="${r.police_evidence_url}" download class="download-btn"><i class="bi bi-download"></i></a>`;
+            } else {
+                evWrap.innerHTML = '<i class="bi bi-file-earmark-x"></i><span class="no-file">NO FILE UPLOADED</span>';
+            }
+        });
+    </script>
+</body>
+</html>

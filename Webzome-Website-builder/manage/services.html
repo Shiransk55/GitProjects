@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Webzome – Manage Services</title>
+  <link rel="stylesheet" href="../static/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../static/css/all.min.css">
+  <link rel="stylesheet" href="../static/css/temp_search.css" />
+  <link rel="stylesheet" href="../static/css/services.css" />
+  <link rel="stylesheet" href="../static/css/banner.css" />
+  <link rel="stylesheet" href="../static/css/serene.css" />
+  <link rel="stylesheet" href="../static/css/responsive.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-lite.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="../index.html" style="text-decoration:none;"><h1 class="logo">Webzome</h1></a>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../dashboard.html">Dashboard</a></li>
+        <li><a href="../subscription.html">Subscription</a></li>
+        <li><a href="../index.html" class="logout-nav-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div id="toastMsg" style="
+    display:none;position:fixed;top:20px;right:20px;z-index:9999;
+    padding:12px 20px;border-radius:8px;font-size:14px;color:#fff;
+    background:#28a745;box-shadow:0 4px 15px rgba(0,0,0,0.2);
+    transition:opacity .3s ease;">
+  </div>
+
+  <section class="services-edit-wrapper">
+    <div class="section-header">
+      <h2>Manage Services Offered</h2>
+      <h3 id="domainHeader">mybrand.webzome.com</h3>
+    </div>
+    <div class="glass-card">
+      <div class="glass-card-header">
+        <button type="button" onclick="goBack()" class="back-btn">
+          <i class="fas fa-arrow-left"></i> Back
+        </button>
+      </div>
+
+      <form id="servicesForm" class="services-form" onsubmit="return false;">
+        <div class="form-group">
+          <label for="servicesTitle">Title</label>
+          <input type="text" id="servicesTitle" name="servicesTitle" placeholder="Enter section title" />
+        </div>
+
+        <div class="form-group">
+          <label for="servicesDescription">Description</label>
+          <textarea id="servicesDescription" name="servicesDescription" rows="3" placeholder="Enter section description"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Service List</label>
+          <div id="servicesContainer" class="services-list"></div>
+          <p id="serviceCount" class="count-note">0 of 50</p>
+          <button type="button" class="add-service-btn" onclick="addService()">+ Add Service</button>
+          <p id="serviceLimitNote" class="limit-note" style="display:none;">Maximum 50 services reached.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-bottom">
+        <span>Copyright © 2007-<span id="year"></span> SCOPE INDIA & SUFFIX E SOLUTIONS PRIVATE LIMITED All Rights Reserved.</span>
+        <a href="#" class="footer-link">Privacy Policy</a>
+        <span>|</span>
+        <a href="#" class="footer-link">Blog</a>
+        <div class="help-button" onclick="openHelpModal()">
+          <svg class="help-icon" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/>
+          </svg>
+          Help
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="helpModal" onclick="closeHelpModal(event)">
+    <div class="help-modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2 class="modal-title">How can we help you?</h2>
+        <div class="close-button" onclick="closeHelpModal()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+          </svg>
+        </div>
+      </div>
+      <form id="helpForm" onsubmit="submitHelpForm(event)">
+        <div class="form-group"><label class="form-label" for="name">Name</label><input type="text" id="name" name="name" class="form-input" placeholder="Enter your name" required></div>
+        <div class="form-group"><label class="form-label" for="email">Email</label><input type="email" id="email" name="email" class="form-input" placeholder="Enter your email" required></div>
+        <div class="form-group"><label class="form-label" for="message">Message</label><textarea id="message" name="message" class="form-textarea" placeholder="How can we help you?" required></textarea></div>
+        <button type="submit" class="submit-button">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="../static/assets/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-lite.min.js"></script>
+  <script src="../static/assets/js/demo-store.js"></script>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const domain = WebzomeDemo.getCurrentDomain();
+    document.getElementById('domainHeader').textContent = domain.domain_name + '.webzome.com';
+
+    function goBack() {
+      window.location.href = `../menu-order.html?domain=${domain.id}`;
+    }
+
+    function openHelpModal() { document.getElementById('helpModal').classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeHelpModal(event) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById('helpModal').classList.remove('active');
+      document.body.style.overflow = 'auto';
+      document.getElementById('helpForm').reset();
+    }
+    function submitHelpForm(event) { event.preventDefault(); alert("Thank you for your message! We'll get back to you soon."); closeHelpModal(); }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeHelpModal(); });
+    document.getElementById("hamburger").addEventListener("click", () => {
+      document.getElementById("navLinks").classList.toggle("show");
+      document.getElementById("hamburger").classList.toggle("active");
+    });
+
+    let serviceCount = 0;
+    const maxServices = 50;
+
+    function addService(name = "", dbId = null, shouldSave = true) {
+      if (serviceCount >= maxServices) {
+        document.getElementById('serviceLimitNote').style.display = 'block';
+        return;
+      }
+      const container = document.getElementById('servicesContainer');
+      const wrapper = document.createElement('div');
+      wrapper.className = "service-item";
+      wrapper.dataset.id = dbId || Date.now();
+
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.placeholder = `Service ${serviceCount + 1}`;
+      input.classList.add('service-input');
+      input.maxLength = 60;
+      input.value = name;
+      input.addEventListener('input', saveServices);
+
+      const deleteBtn = document.createElement('button');
+      deleteBtn.type = "button";
+      deleteBtn.innerHTML = "❌";
+      deleteBtn.className = "delete-service-btn";
+      deleteBtn.onclick = () => {
+        container.removeChild(wrapper);
+        serviceCount--;
+        document.getElementById('serviceLimitNote').style.display = 'none';
+        refreshPlaceholders();
+        updateServiceCount();
+        saveServices();
+      };
+
+      wrapper.appendChild(input);
+      wrapper.appendChild(deleteBtn);
+      container.appendChild(wrapper);
+
+      serviceCount++;
+      if (serviceCount === maxServices) document.getElementById('serviceLimitNote').style.display = 'block';
+      updateServiceCount();
+      if (shouldSave) saveServices();
+    }
+
+    function refreshPlaceholders() {
+      document.querySelectorAll("#servicesContainer input").forEach((el, index) => {
+        el.placeholder = `Service ${index + 1}`;
+      });
+    }
+
+    function updateServiceCount() {
+      document.getElementById('serviceCount').textContent = `${serviceCount} of ${maxServices}`;
+    }
+
+    $(document).ready(function () {
+      document.getElementById('servicesTitle').value = domain.sections.services.title || 'Our Services';
+      $('#servicesDescription').summernote({
+        placeholder: 'Enter section description...',
+        tabsize: 2,
+        height: 200,
+        toolbar: [
+          ['style', ['bold', 'italic', 'underline', 'clear']],
+          ['font', ['strikethrough', 'superscript', 'subscript']],
+          ['color', ['forecolor', 'backcolor']],
+          ['para', ['ul', 'ol', 'paragraph']],
+          ['insert', ['link']],
+          ['view', ['codeview']]
+        ]
+      });
+      $('#servicesDescription').summernote('code', domain.sections.services.description || '');
+      (domain.sections.services.items || []).forEach(item => addService(item.text, item.id, false));
+      $('#servicesDescription').on('summernote.change', saveServices);
+    });
+
+    let saveServicesTimeout;
+    function saveServices() {
+      clearTimeout(saveServicesTimeout);
+      saveServicesTimeout = setTimeout(() => {
+        const items = [];
+        document.querySelectorAll('#servicesContainer .service-item').forEach((item, idx) => {
+          const val = item.querySelector('input.service-input').value.trim();
+          if (val) items.push({ id: item.dataset.id || idx + 1, text: val });
+        });
+        WebzomeDemo.updateDomain(domain.id, d => {
+          d.sections.services.title = document.getElementById('servicesTitle').value;
+          d.sections.services.description = $('#servicesDescription').summernote('code') || '';
+          d.sections.services.items = items;
+        });
+        showToast('Saved successfully!');
+      }, 600);
+    }
+
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toastMsg');
+      toast.textContent = msg;
+      toast.style.background = isError ? '#e74c3c' : '#28a745';
+      toast.style.display = 'block';
+      toast.style.opacity = '1';
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => { toast.style.display = 'none'; }, 300);
+      }, 2500);
+    }
+
+    document.getElementById('servicesTitle').addEventListener('input', saveServices);
+  </script>
+</body>
+</html>

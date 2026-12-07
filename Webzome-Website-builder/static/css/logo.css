@@ -1,0 +1,181 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: auto !important;
+  min-height: 100%;
+  overflow-y: auto !important;
+  overflow-x: hidden;
+}
+
+.logo-edit-wrapper {
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column; 
+  align-items: center;   
+}
+
+@media (max-width: 768px) {
+  .logo-edit-wrapper {
+    padding-bottom: 107px !important;
+  }
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.section-header h2 {
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 0;
+  color: #fff;
+}
+
+.section-header h3 {
+  font-size: 1.2rem;
+  margin: 8px 0 0;
+  color: #ccc;
+  font-weight: normal;
+}
+
+/* Glass card styling */
+.logo-edit-wrapper .glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  padding: 30px;
+  max-width: 650px;
+  width: 100%;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  position: relative;
+  margin-top: 10px;
+  box-sizing: border-box;
+}
+
+/* Card top action header */
+.glass-card-header,
+.logo-edit-wrapper .glass-card-header {
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  margin-top: 0 !important;
+  margin-bottom: 20px !important;
+  width: 100% !important;
+  position: relative !important;
+}
+
+.back-btn,
+.logo-edit-wrapper .glass-card-header .back-btn,
+.logo-edit-wrapper .back-btn {
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  transform: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  cursor: pointer !important;
+  background: transparent !important;
+  border: 2px solid #FF3399 !important;
+  color: #FF3399 !important;
+  border-radius: 10px !important;
+  padding: 8px 18px !important;
+  font-weight: 600 !important;
+  font-size: 0.95rem !important;
+  text-decoration: none !important;
+  transition: all 0.3s ease !important;
+  margin: 0 !important;
+}
+
+.back-btn:hover,
+.logo-edit-wrapper .glass-card-header .back-btn:hover,
+.logo-edit-wrapper .back-btn:hover {
+  background: #FF3399 !important;
+  color: #fff !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(255, 51, 153, 0.35) !important;
+}
+
+.logo-form .form-group {
+  margin-bottom: 22px;
+}
+
+.logo-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #fff;
+}
+
+.logo-form input[type="text"],
+.logo-form input[type="file"],
+.logo-form select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 1rem;
+  box-sizing: border-box;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.logo-form select option {
+  background: #1f1f2e;
+  color: #fff;
+}
+
+.logo-form input[type="text"]:focus,
+.logo-form select:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 51, 153, 0.6);
+  box-shadow: 0 0 10px rgba(255, 51, 153, 0.2);
+}
+
+.site-footer {
+  margin-top: auto;
+}
+
+#previewImage {
+  margin-top: 10px;
+  border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+  .glass-card-header,
+  .logo-edit-wrapper .glass-card-header {
+    margin-top: 0 !important;
+    margin-bottom: 16px !important;
+  }
+  .back-btn,
+  .logo-edit-wrapper .back-btn {
+    padding: 6px 14px !important;
+    font-size: 0.9rem !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .logo-edit-wrapper .glass-card {
+    padding: 20px;
+  }
+  
+  .glass-card-header,
+  .logo-edit-wrapper .glass-card-header {
+    margin-top: 0 !important;
+    margin-bottom: 14px !important;
+  }
+  
+  .back-btn,
+  .logo-edit-wrapper .back-btn {
+    padding: 6px 14px !important;
+    font-size: 0.85rem !important;
+  }
+}

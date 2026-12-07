@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor Dashboard - NFC Healthcare</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+
+<body class="has-sidebar">
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <div class="sidebar-container" id="sidebarContainer">
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <i class="fas fa-user-md"></i>
+        <h4>Doctor Portal</h4>
+      </div>
+
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <a href="dashboard.html" class="nav-link active">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="patients.html" class="nav-link">
+            <i class="fas fa-users"></i>
+            <span>Patients</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="nav-divider"></div>
+
+      <a href="../index.html" class="logout-link">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="main-wrapper">
+    <div class="header">
+      <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <h2>
+        <i class="fas fa-user-md" style="margin-right: 10px"></i>
+        Doctor Dashboard
+      </h2>
+      <div class="user-info">
+        <div class="user-details">
+          <strong>Dr. Sarah Jenkins</strong>
+          <p>ID: D20001</p>
+        </div>
+        <div class="user-avatar">
+          <i class="fas fa-user-md"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="dashboard-cards">
+        <div class="stat-card">
+          <div class="stat-icon blue-bg">
+            <i class="fas fa-users"></i>
+          </div>
+          <h6>Total Patients</h6>
+          <h3 id="statTotalPatients">0</h3>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green-bg">
+            <i class="fas fa-calendar-check"></i>
+          </div>
+          <h6>Today's Appointments</h6>
+          <h3>6</h3>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange-bg">
+            <i class="fas fa-prescription"></i>
+          </div>
+          <h6>Prescriptions Written</h6>
+          <h3 id="statPrescriptions">0</h3>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon red-bg">
+            <i class="fas fa-clock"></i>
+          </div>
+          <h6>Pending Reviews</h6>
+          <h3 id="statPendingReviews">0</h3>
+        </div>
+      </div>
+
+      <section class="nfc-access-section">
+        <div class="nfc-scan-section">
+          <div class="section-header">
+            <h2><i class="fas fa-user-md"></i> Patient Access Portal</h2>
+            <p>Scan patient NFC card to access medical records and add prescriptions</p>
+          </div>
+
+          <!-- NFC Scan Box -->
+          <div class="nfc-scan-box" id="nfcScanBox">
+            <div class="scan-waves">
+              <div class="wave"></div>
+              <div class="wave"></div>
+              <div class="wave"></div>
+            </div>
+            <i class="fas fa-wifi nfc-icon"></i>
+            <h3 id="scanTitle">Scan Patient NFC Card</h3>
+            <p id="scanText">Hold the patient's NFC card near the reader to access their medical profile</p>
+            <div class="secure-badge">
+              <i class="fas fa-shield-alt"></i>
+              Secure &amp; Encrypted Access
+            </div>
+          </div>
+
+          <!-- Status Message -->
+          <div class="status-message" id="statusMessage">
+            <i class="fas fa-check-circle"></i> Card detected successfully!
+          </div>
+
+          <!-- Patient Information Section (Hidden by default) -->
+          <div class="patient-info-section" id="patientInfoSection">
+            <div class="patient-header">
+              <div class="patient-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <div class="patient-details">
+                <h3 id="patientName">-</h3>
+                <div class="patient-meta">
+                  <span><i class="fas fa-id-card"></i> ID: <strong id="patientId">-</strong></span>
+                  <span><i class="fas fa-calendar"></i> Age: <strong id="patientAge">-</strong></span>
+                  <span><i class="fas fa-venus-mars"></i> <strong id="patientGender">-</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-cards-grid">
+              <div class="info-card">
+                <div class="info-card-label">
+                  <i class="fas fa-tint"></i> Blood Group
+                </div>
+                <div class="info-card-value" id="bloodGroup">-</div>
+              </div>
+              <div class="info-card">
+                <div class="info-card-label">
+                  <i class="fas fa-phone"></i> Contact
+                </div>
+                <div class="info-card-value" style="font-size: 18px;" id="phoneNumber">-</div>
+              </div>
+              <div class="info-card">
+                <div class="info-card-label">
+                  <i class="fas fa-heartbeat"></i> Last Visit
+                </div>
+                <div class="info-card-value" style="font-size: 18px;" id="lastVisit">-</div>
+              </div>
+            </div>
+
+            <div class="action-buttons">
+              <a href="patient-profile.html" class="btn-action btn-primary" id="viewProfileBtn" role="button">
+                <i class="fas fa-user-circle"></i> View Full Profile
+              </a>
+              <a href="add-prescription.html" class="btn-action btn-primary" id="addRxBtn" role="button" style="background: var(--secondary); border-color: var(--secondary);">
+                <i class="fas fa-prescription"></i> Add Prescription
+              </a>
+              <button class="btn-action btn-outline" id="scanAnotherBtn">
+                <i class="fas fa-redo"></i> Scan Another Card
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="quick-actions">
+        <a href="patients.html" class="action-card" style="text-decoration: none; color: inherit;">
+          <i class="fas fa-user-circle"></i>
+          <h5>Patient Profiles</h5>
+          <p>View and manage patient information</p>
+        </a>
+
+        <a href="add-prescription.html" class="action-card" style="text-decoration: none; color: inherit;">
+          <i class="fas fa-prescription"></i>
+          <h5>Add Prescription</h5>
+          <p>Create new prescriptions for patients</p>
+        </a>
+
+        <a href="patient-profile.html" class="action-card" style="text-decoration: none; color: inherit;">
+          <i class="fas fa-notes-medical"></i>
+          <h5>Clinical Records</h5>
+          <p>Inspect vitals, labs &amp; medical history</p>
+        </a>
+
+        <a href="../emergency.html" class="action-card" style="text-decoration: none; color: inherit;">
+          <i class="fas fa-ambulance"></i>
+          <h5>Emergency Mode</h5>
+          <p>Open read-only emergency NFC view</p>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    let currentPatient = null;
+    let scanIndex = 0;
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const data = SmartHealthDemo.loadData();
+      document.getElementById('statTotalPatients').textContent = data.patients.length;
+      const rxCount = data.patients.reduce((sum, p) => sum + (p.prescriptions ? p.prescriptions.length : 0), 0);
+      const pendingCount = data.patients.reduce((sum, p) => sum + (p.testResults ? p.testResults.filter(t => ['pending', 'processing'].includes(t.status.toLowerCase())).length : 0), 0);
+      document.getElementById('statPrescriptions').textContent = rxCount;
+      document.getElementById('statPendingReviews').textContent = pendingCount;
+
+      const nfcBox = document.getElementById('nfcScanBox');
+      const statusMessage = document.getElementById('statusMessage');
+
+      nfcBox.addEventListener('click', function () {
+        if (nfcBox.classList.contains('success') || nfcBox.classList.contains('scanning')) return;
+
+        const scanTitle = document.getElementById('scanTitle');
+        const scanText = document.getElementById('scanText');
+        const patientInfo = document.getElementById('patientInfoSection');
+
+        nfcBox.classList.add('scanning');
+        scanTitle.textContent = 'Scanning...';
+        scanText.textContent = 'Reading NFC card data, please wait...';
+
+        setTimeout(() => {
+          const patients = SmartHealthDemo.loadData().patients;
+          if (!patients.length) return;
+          currentPatient = patients[scanIndex % patients.length];
+          scanIndex++;
+
+          nfcBox.classList.remove('scanning');
+          nfcBox.classList.add('success');
+          scanTitle.textContent = 'Access Granted!';
+          scanText.textContent = 'Loading patient medical information...';
+
+          statusMessage.className = 'status-message success show';
+          statusMessage.innerHTML = `<i class="fas fa-check-circle"></i> Card (${currentPatient.nfcCardId || 'NFC'}) detected successfully!`;
+
+          setTimeout(() => {
+            document.getElementById('patientName').textContent = `${currentPatient.firstName} ${currentPatient.lastName}`;
+            document.getElementById('patientId').textContent = SmartHealthDemo.formatPatientId(currentPatient.id);
+            document.getElementById('patientAge').textContent = currentPatient.age || 'N/A';
+            document.getElementById('patientGender').textContent = currentPatient.gender || 'N/A';
+            document.getElementById('bloodGroup').textContent = currentPatient.bloodGroup || 'N/A';
+            document.getElementById('phoneNumber').textContent = currentPatient.phone || 'N/A';
+            document.getElementById('lastVisit').textContent = currentPatient.lastVisit || 'N/A';
+
+            document.getElementById('viewProfileBtn').href = `patient-profile.html?id=${currentPatient.id}`;
+            document.getElementById('addRxBtn').href = `add-prescription.html?id=${currentPatient.id}`;
+            patientInfo.classList.add('show');
+          }, 500);
+        }, 1200);
+      });
+
+      document.getElementById('scanAnotherBtn').addEventListener('click', () => {
+        nfcBox.classList.remove('scanning', 'success');
+        document.getElementById('scanTitle').textContent = 'Scan Patient NFC Card';
+        document.getElementById('scanText').textContent = "Hold the patient's NFC card near the reader to access their medical profile";
+        statusMessage.classList.remove('show');
+        document.getElementById('patientInfoSection').classList.remove('show');
+        currentPatient = null;
+      });
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaccination History - NFC Healthcare System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+
+<body class="has-sidebar">
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <div class="sidebar-container" id="sidebarContainer">
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <i class="fas fa-heartbeat"></i>
+        <h4>Health Portal</h4>
+      </div>
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="fas fa-th-large"></i><span>Dashboard</span></a></li>
+        <li class="nav-item"><a href="profile.html" class="nav-link"><i class="fas fa-user"></i><span>My Profile</span></a></li>
+        <li class="nav-item"><a href="medical-history.html" class="nav-link"><i class="fas fa-notes-medical"></i><span>Medical History</span></a></li>
+        <li class="nav-item"><a href="prescriptions.html" class="nav-link"><i class="fas fa-prescription"></i><span>Prescriptions</span></a></li>
+        <li class="nav-item"><a href="medications.html" class="nav-link"><i class="fas fa-pills"></i><span>Medications</span></a></li>
+        <li class="nav-item"><a href="vaccinations.html" class="nav-link active"><i class="fas fa-syringe"></i><span>Vaccinations</span></a></li>
+        <li class="nav-item"><a href="test-results.html" class="nav-link"><i class="fas fa-flask"></i><span>Lab Results</span></a></li>
+      </ul>
+      <div class="nav-divider"></div>
+      <a href="../index.html" class="logout-link"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+    </div>
+  </div>
+
+  <div class="main-wrapper">
+    <div class="header">
+      <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <span></span><span></span><span></span>
+      </button>
+      <h2><i class="fas fa-syringe" style="margin-right: 10px"></i> Vaccination History</h2>
+      <div class="user-info">
+        <div class="user-details">
+          <strong id="headerUserName">John Doe</strong>
+          <p id="headerUserId">ID: P10001</p>
+        </div>
+        <div class="user-avatar"><i class="fas fa-user"></i></div>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <h1 class="page-title">
+        <i class="fas fa-shield-alt"></i>
+        Vaccination History
+      </h1>
+
+      <div class="table-container">
+        <table class="table table-striped table-hover">
+          <thead>
+            <tr>
+              <th>Vaccine Name</th>
+              <th>Date Administered</th>
+              <th>Next Due Date</th>
+            </tr>
+          </thead>
+          <tbody id="vaccinationsTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const p = SmartHealthDemo.getPatient(10001);
+      document.getElementById('headerUserName').textContent = `${p.firstName} ${p.lastName}`;
+      document.getElementById('headerUserId').textContent = `ID: ${SmartHealthDemo.formatPatientId(p.id)}`;
+
+      const tbody = document.getElementById('vaccinationsTbody');
+      if (!p.vaccinations || p.vaccinations.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="3" style="color:#7f8c8d;">No vaccinations recorded.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = p.vaccinations.map(im => `
+        <tr>
+          <td>
+            <div class="vaccine-name">
+              <div class="vaccine-icon"><i class="fas fa-syringe"></i></div>
+              <span>${im.name}</span>
+            </div>
+          </td>
+          <td>
+            <span class="date-badge">
+              <i class="fas fa-calendar" style="margin-right: 5px"></i>${SmartHealthDemo.formatDateDisplay(im.dateAdministered)}
+            </span>
+          </td>
+          <td>
+            ${im.nextDueDate
+              ? `<span class="due-badge due-pending"><i class="fas fa-clock" style="margin-right: 5px"></i>${SmartHealthDemo.formatDateDisplay(im.nextDueDate)}</span>`
+              : `<span class="due-badge due-completed"><i class="fas fa-check-circle" style="margin-right: 5px"></i>Completed</span>`
+            }
+          </td>
+        </tr>
+      `).join('');
+    });
+  </script>
+</body>
+
+</html>

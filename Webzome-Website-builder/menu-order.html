@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Webzome – Manage Website Content</title>
+  <link rel="stylesheet" href="static/css/bootstrap.min.css">
+  <link rel="stylesheet" href="static/css/all.min.css">
+  <link rel="stylesheet" href="static/css/temp_search.css" />
+  <link rel="stylesheet" href="static/css/menu_order.css" />
+  <link rel="stylesheet" href="static/css/serene.css" />
+  <link rel="stylesheet" href="static/css/responsive.css" />
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" style="text-decoration:none;"><h1 class="logo">Webzome</h1></a>
+
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="subscription.html">Subscription</a></li>
+        <li><a href="index.html" class="logout-nav-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Toast notification -->
+  <div id="toastMsg" style="
+    display:none;position:fixed;top:20px;right:20px;z-index:9999;
+    padding:12px 20px;border-radius:8px;font-size:14px;color:#fff;
+    background:#28a745;box-shadow:0 4px 15px rgba(0,0,0,0.2);
+    transition:opacity .3s ease;">
+  </div>
+
+  <section class="section-settings-wrapper">
+    <div class="section-header">
+      <h2>Manage Website Content</h2>
+      <h3 id="domainHeader">mybrand.webzome.com</h3>
+      <a href="templates/template-1/index.html" target="_blank" class="preview-btn" id="previewBtn">
+        <i class="fas fa-eye"></i> Preview Website
+      </a>
+    </div>
+
+    <div class="glass-card">
+      <form id="sectionForm" class="section-form" onsubmit="return false;">
+
+        <div class="form-row logg">
+          <div class="form-group">
+            <label class="field-label lo">Logo / Company Name</label><br>
+            <p class="logo_box" id="logoTextDisplay">Sample</p>
+          </div>
+          <div class="form-group fg logo-img" id="logoImgContainer"></div>
+          <div class="form-group fg"></div>
+          <a id="manageLogoLink" href="manage/logo.html"><button class="manage-btn" type="button">Manage</button></a>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <p class="broc">Brochure</p>
+          </div>
+          <div class="form-group toggle-group">
+            <label class="switch">
+              <input type="checkbox" class="section-setting-toggle" data-section="brochure" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+          <div class="form-group fg"></div>
+          <a id="manageBrochureLink" href="manage/brochure.html"><button class="manage-btn" type="button" data-manage-sec="extras">Manage</button></a>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="field-label soc">Social Media</label><br>
+            <div class="footer-right" id="socialIconsPreview">
+              <a href="https://facebook.com" data-platform="facebook" target="_blank" title="Facebook">
+                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/facebook.svg" alt="Facebook" class="icon facebook" />
+              </a>
+              <a href="https://instagram.com" data-platform="instagram" target="_blank" title="Instagram">
+                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/instagram.svg" alt="Instagram" class="icon instagram" />
+              </a>
+              <a href="https://x.com" data-platform="twitter" target="_blank" title="Twitter/X">
+                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/x.svg" alt="Twitter/X" class="icon twitter" />
+              </a>
+              <a href="https://linkedin.com" data-platform="linkedin" target="_blank" title="LinkedIn">
+                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/linkedin.svg" alt="LinkedIn" class="icon linkedin" />
+              </a>
+              <a href="https://youtube.com" data-platform="youtube" target="_blank" title="YouTube">
+                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/youtube.svg" alt="YouTube" class="icon youtube" />
+              </a>
+              <a href="https://pinterest.com" data-platform="pinterest" target="_blank" title="Pinterest">
+                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/pinterest.svg" alt="Pinterest" class="icon pinterest" />
+              </a>
+              <a href="https://tiktok.com" data-platform="tiktok" target="_blank" title="TikTok">
+                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/tiktok.svg" alt="TikTok" class="icon tiktok" />
+              </a>
+            </div>
+          </div>
+          <div class="form-group toggle-group">
+            <label class="switch">
+              <input type="checkbox" class="section-setting-toggle" data-section="social_media" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+          <div class="form-group fg"></div>
+          <a id="manageSocialLink" href="manage/social.html"><button class="manage-btn" type="button">Manage</button></a>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <p class="broc">Home</p>
+          </div>
+          <div class="form-group toggle-group">
+            <label class="switch">
+              <input type="checkbox" class="section-setting-toggle" data-section="home" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+          <div class="form-group">
+            <label class="field-label">Menu Order</label><br>
+            <label class="field-label one">1</label>
+          </div>
+          <a id="manageBannerLink" href="manage/banner.html"><button class="manage-btn" type="button" data-manage-sec="hero">Manage</button></a>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="field-label">About Us</label>
+            <input type="text" value="About Us" class="section-name-input" data-section="about" />
+          </div>
+          <div class="form-group toggle-group">
+            <label class="switch">
+              <input type="checkbox" class="section-setting-toggle" data-section="about" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+          <div class="form-group">
+            <label class="field-label">Menu Order</label>
+            <select class="menu-order-select" data-section="about">
+              <option value="2" selected>2</option><option value="3">3</option><option value="4">4</option>
+              <option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option>
+            </select>
+          </div>
+          <a id="manageAboutLink" href="manage/about.html"><button class="manage-btn" type="button" data-manage-sec="about">Manage</button></a>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="field-label">Services</label>
+            <input type="text" value="Services" class="section-name-input" data-section="services" />
+          </div>
+          <div class="form-group toggle-group">
+            <label class="switch">
+              <input type="checkbox" class="section-setting-toggle" data-section="services" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+          <div class="form-group">
+            <label class="field-label">Menu Order</label>
+            <select class="menu-order-select" data-section="services">
+              <option value="2">2</option><option value="3" selected>3</option><option value="4">4</option>
+              <option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option>
+            </select>
+          </div>
+          <a id="manageServicesLink" href="manage/services.html"><button class="manage-btn" type="button" data-manage-sec="services">Manage</button></a>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="field-label">Products</label>
+            <input type="text" value="Products" class="section-name-input" data-section="products" />
+          </div>
+          <div class="form-group toggle-group">
+            <label class="switch">
+              <input type="checkbox" class="section-setting-toggle" data-section="products" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+          <div class="form-group">
+            <label class="field-label">Menu Order</label>
+            <select class="menu-order-select" data-section="products">
+              <option value="2">2</option><option value="3">3</option><option value="4" selected>4</option>
+              <option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option>
+            </select>
+          </div>
+          <a id="manageProductsLink" href="manage/products.html"><button class="manage-btn" type="button" data-manage-sec="products">Manage</button></a>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="field-label">Photos</label>
+            <input type="text" value="Photos" class="section-name-input" data-section="photo_gallery" />
+          </div>
+          <div class="form-group toggle-group">
+            <label class="switch">
+              <input type="checkbox" class="section-setting-toggle" data-section="photo_gallery" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+          <div class="form-group">
+            <label class="field-label">Menu Order</label>
+            <select class="menu-order-select" data-section="photo_gallery">
+              <option value="2">2</option><option value="3">3</option><option value="4">4</option>
+              <option value="5" selected>5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option>
+            </select>
+          </div>
+          <a id="managePhotosLink" href="manage/photos.html"><button class="manage-btn" type="button" data-manage-sec="photo_gallery">Manage</button></a>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="field-label">Videos</label>
+            <input type="text" value="Videos" class="section-name-input" data-section="video_gallery" />
+          </div>
+          <div class="form-group toggle-group">
+            <label class="switch">
+              <input type="checkbox" class="section-setting-toggle" data-section="video_gallery" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+          <div class="form-group">
+            <label class="field-label">Menu Order</label>
+            <select class="menu-order-select" data-section="video_gallery">
+              <option value="2">2</option><option value="3">3</option><option value="4">4</option>
+              <option value="5">5</option><option value="6" selected>6</option><option value="7">7</option><option value="8">8</option>
+            </select>
+          </div>
+          <a id="manageVideosLink" href="manage/videos.html"><button class="manage-btn" type="button" data-manage-sec="video_gallery">Manage</button></a>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="field-label">Contact Us</label>
+            <input type="text" value="Contact Us" class="section-name-input" data-section="contact" />
+          </div>
+          <div class="form-group toggle-group">
+            <label class="switch">
+              <input type="checkbox" class="section-setting-toggle" data-section="contact" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+          <div class="form-group">
+            <label class="field-label">Menu Order</label>
+            <select class="menu-order-select" data-section="contact">
+              <option value="2">2</option><option value="3">3</option><option value="4">4</option>
+              <option value="5">5</option><option value="6">6</option><option value="7" selected>7</option><option value="8">8</option>
+            </select>
+          </div>
+          <a id="manageContactLink" href="manage/contact.html"><button class="manage-btn" type="button" data-manage-sec="contact">Manage</button></a>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="field-label">Enquiry</label>
+            <input type="text" value="Enquiry" class="section-name-input" data-section="enquiry" />
+          </div>
+          <div class="form-group toggle-group">
+            <label class="switch">
+              <input type="checkbox" class="section-setting-toggle" data-section="enquiry" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+          <div class="form-group">
+            <label class="field-label">Menu Order</label>
+            <select class="menu-order-select" data-section="enquiry">
+              <option value="2">2</option><option value="3">3</option><option value="4">4</option>
+              <option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8" selected>8</option>
+            </select>
+          </div>
+          <a id="manageEnquiryLink" href="manage/enquiry.html"><button class="manage-btn" type="button" data-manage-sec="enquiry">Manage</button></a>
+        </div>
+
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-bottom">
+        <span>Copyright © 2007-<span id="year"></span> SCOPE INDIA & SUFFIX E SOLUTIONS PRIVATE LIMITED All Rights Reserved.</span>
+        <span>|</span>
+        <a href="#" class="footer-link">Privacy Policy</a>
+        <span>|</span>
+        <a href="#" class="footer-link">Blog</a>
+
+        <div class="help-button" onclick="openHelpModal()">
+          <svg class="help-icon" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z" />
+          </svg>
+          Help
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Help Modal -->
+  <div class="modal-overlay" id="helpModal" onclick="closeHelpModal(event)">
+    <div class="help-modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2 class="modal-title">How can we help you?</h2>
+        <div class="close-button" onclick="closeHelpModal()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+          </svg>
+        </div>
+      </div>
+
+      <form id="helpForm" onsubmit="submitHelpForm(event)">
+        <div class="form-group">
+          <label class="form-label" for="name">Name</label>
+          <input type="text" id="name" name="name" class="form-input" placeholder="Enter your name" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="email">Email</label>
+          <input type="email" id="email" name="email" class="form-input" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="message">Message</label>
+          <textarea id="message" name="message" class="form-textarea" placeholder="How can we help you?" required></textarea>
+        </div>
+        <button type="submit" class="submit-button">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Floating logo -->
+  <div class="floating-logo" id="floatingLogo" role="button" aria-label="Open help" tabindex="0">
+    <img src="static/assets/images/tech_resq.png" alt="TechResQ logo">
+  </div>
+
+  <script src="static/assets/js/bootstrap.bundle.min.js"></script>
+  <script src="static/assets/js/demo-store.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function openHelpModal() {
+      document.getElementById('helpModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeHelpModal(event) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById('helpModal').classList.remove('active');
+      document.body.style.overflow = 'auto';
+      document.getElementById('helpForm').reset();
+    }
+    function submitHelpForm(event) {
+      event.preventDefault();
+      alert("Thank you for your message! We'll get back to you soon.");
+      closeHelpModal();
+    }
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') closeHelpModal();
+    });
+
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.getElementById("navLinks");
+    hamburger.addEventListener("click", () => {
+      navLinks.classList.toggle("show");
+      hamburger.classList.toggle("active");
+    });
+
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toastMsg');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.style.background = isError ? '#e74c3c' : '#28a745';
+      toast.style.display = 'block';
+      toast.style.opacity = '1';
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => { toast.style.display = 'none'; }, 300);
+      }, 2500);
+    }
+
+    (function () {
+      const el = document.getElementById('floatingLogo');
+      if (!el) return;
+      function schedulePop() {
+        const next = Math.max(5000, 9000 + Math.floor(Math.random() * 4000) - 2000);
+        setTimeout(() => {
+          if (!document.hidden) {
+            el.classList.add('pop');
+            setTimeout(() => el.classList.remove('pop'), 900);
+          }
+          schedulePop();
+        }, next);
+      }
+      el.addEventListener('click', () => openHelpModal());
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+      });
+      setTimeout(schedulePop, 2000);
+    })();
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const domain = WebzomeDemo.getCurrentDomain();
+      const sec = domain.sections;
+
+      document.getElementById('domainHeader').textContent = domain.domain_name + '.webzome.com';
+      document.getElementById('previewBtn').href = `templates/template-${domain.template_id || 1}/index.html`;
+      document.getElementById('logoTextDisplay').textContent = sec.logo.text || domain.domain_name;
+      if (sec.logo.imageUrl && sec.logo.type === 'image') {
+        document.getElementById('logoImgContainer').innerHTML = `<img src="${sec.logo.imageUrl}" alt="Logo" height="50px" width="50px">`;
+      }
+
+      // Wire manage links with ?domain=<id>
+      const linkMap = {
+        manageLogoLink: 'manage/logo.html',
+        manageBrochureLink: 'manage/brochure.html',
+        manageSocialLink: 'manage/social.html',
+        manageBannerLink: 'manage/banner.html',
+        manageAboutLink: 'manage/about.html',
+        manageServicesLink: 'manage/services.html',
+        manageProductsLink: 'manage/products.html',
+        managePhotosLink: 'manage/photos.html',
+        manageVideosLink: 'manage/videos.html',
+        manageContactLink: 'manage/contact.html',
+        manageEnquiryLink: 'manage/enquiry.html'
+      };
+      Object.entries(linkMap).forEach(([id, path]) => {
+        const a = document.getElementById(id);
+        if (a) a.href = `${path}?domain=${domain.id}`;
+      });
+
+      // Social icon dim state
+      document.querySelectorAll('#socialIconsPreview a').forEach(a => {
+        const p = a.dataset.platform;
+        const hasUrl = sec.social.platforms[p] && sec.social.platforms[p].url;
+        if (!hasUrl) a.classList.add('diss');
+        else a.href = sec.social.platforms[p].url;
+      });
+
+      // Populate toggles, inputs, and orders
+      const brochureToggle = document.querySelector('.section-setting-toggle[data-section="brochure"]');
+      if (brochureToggle) brochureToggle.checked = !!sec.brochure.visible;
+      const socialToggle = document.querySelector('.section-setting-toggle[data-section="social_media"]');
+      if (socialToggle) socialToggle.checked = !!sec.social.visible;
+
+      Object.entries(sec.menu).forEach(([slug, cfg]) => {
+        const toggle = document.querySelector(`.section-setting-toggle[data-section="${slug}"]`);
+        if (toggle) toggle.checked = !!cfg.visible;
+        const input = document.querySelector(`.section-name-input[data-section="${slug}"]`);
+        if (input) input.value = cfg.label;
+        const select = document.querySelector(`.menu-order-select[data-section="${slug}"]`);
+        if (select) {
+          select.value = String(cfg.order);
+          select.dataset.prev = select.value;
+        }
+      });
+
+      // Menu order auto-swap + save
+      const selects = Array.from(document.querySelectorAll('.menu-order-select'));
+      let isSwapping = false;
+      selects.forEach(select => {
+        select.addEventListener('focus', () => { if (!isSwapping) select.dataset.prev = select.value; });
+        select.addEventListener('mousedown', () => { if (!isSwapping) select.dataset.prev = select.value; });
+        select.addEventListener('change', () => {
+          if (isSwapping) return;
+          const prev = select.dataset.prev || '';
+          const chosen = select.value;
+          if (chosen === '1') {
+            alert('That menu position is reserved. Please choose another order.');
+            select.value = prev;
+            return;
+          }
+          const colliding = selects.find(s => s !== select && s.value === chosen);
+          if (colliding) {
+            isSwapping = true;
+            colliding.value = prev;
+            colliding.dataset.prev = prev;
+            isSwapping = false;
+          }
+          select.dataset.prev = select.value;
+
+          WebzomeDemo.updateDomain(domain.id, d => {
+            selects.forEach(s => {
+              if (d.sections.menu[s.dataset.section]) {
+                d.sections.menu[s.dataset.section].order = parseInt(s.value, 10);
+              }
+            });
+          });
+          showToast('Saved successfully!');
+        });
+      });
+
+      // Label inputs save
+      let nameTimeout;
+      document.querySelectorAll('.section-name-input').forEach(input => {
+        const saveLabel = () => {
+          WebzomeDemo.updateDomain(domain.id, d => {
+            if (d.sections.menu[input.dataset.section]) {
+              d.sections.menu[input.dataset.section].label = input.value;
+            }
+          });
+          showToast('Saved successfully!');
+        };
+        input.addEventListener('input', () => {
+          clearTimeout(nameTimeout);
+          nameTimeout = setTimeout(saveLabel, 800);
+        });
+      });
+
+      // Toggles save
+      document.querySelectorAll('.section-setting-toggle').forEach(toggle => {
+        toggle.addEventListener('change', () => {
+          const slug = toggle.dataset.section;
+          WebzomeDemo.updateDomain(domain.id, d => {
+            if (slug === 'brochure') d.sections.brochure.visible = toggle.checked;
+            else if (slug === 'social_media') d.sections.social.visible = toggle.checked;
+            else if (d.sections.menu[slug]) d.sections.menu[slug].visible = toggle.checked;
+          });
+          showToast('Saved successfully!');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

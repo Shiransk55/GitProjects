@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Webzome – Manage Photos</title>
+  <link rel="stylesheet" href="../static/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../static/css/all.min.css">
+  <link rel="stylesheet" href="../static/css/temp_search.css" />
+  <link rel="stylesheet" href="../static/css/photos.css" />
+  <link rel="stylesheet" href="../static/css/banner.css" />
+  <link rel="stylesheet" href="../static/css/serene.css" />
+  <link rel="stylesheet" href="../static/css/responsive.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-lite.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="../index.html" style="text-decoration:none;"><h1 class="logo">Webzome</h1></a>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../dashboard.html">Dashboard</a></li>
+        <li><a href="../subscription.html">Subscription</a></li>
+        <li><a href="../index.html" class="logout-nav-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div id="toastMsg" style="
+    display:none;position:fixed;top:20px;right:20px;z-index:9999;
+    padding:12px 20px;border-radius:8px;font-size:14px;color:#fff;
+    background:#28a745;box-shadow:0 4px 15px rgba(0,0,0,0.2);
+    transition:opacity .3s ease;">
+  </div>
+
+  <section class="photos-edit-wrapper">
+    <div class="section-header">
+      <h2>Manage Photos</h2>
+      <h3 id="domainHeader">mybrand.webzome.com</h3>
+    </div>
+    <div class="glass-card">
+      <div class="glass-card-header">
+        <button type="button" onclick="goBack()" class="back-btn">
+          <i class="fas fa-arrow-left"></i> Back
+        </button>
+      </div>
+
+      <form id="photosForm" class="photos-form" onsubmit="return false;">
+        <div class="form-group">
+          <label for="photosTitle">Title</label>
+          <input type="text" id="photosTitle" name="photosTitle" placeholder="Enter section title" value="Photos" />
+        </div>
+
+        <div class="form-group">
+          <label for="photosDescription">Description</label>
+          <textarea id="photosDescription" name="photosDescription" rows="3" placeholder="Enter section description"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Photo Gallery</label>
+          <button type="button" class="add-photo-btn" onclick="openPhotoModal()">Upload Photos</button>
+          <div class="upload-count" id="photoUploadCount">0 of 20 photos</div>
+          <div class="d-flex flex-wrap gap-3 mt-3" id="photoPreviews"></div>
+          <p id="photoLimitNote" class="limit-note" style="display:none;">Maximum 20 photos reached.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-bottom">
+        <span>Copyright © 2007-<span id="year"></span> SCOPE INDIA & SUFFIX E SOLUTIONS PRIVATE LIMITED All Rights Reserved.</span>
+        <span>|</span>
+        <a href="#" class="footer-link">Privacy Policy</a>
+        <span>|</span>
+        <a href="#" class="footer-link">Blog</a>
+        <div class="help-button" onclick="openHelpModal()">
+          <svg class="help-icon" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/>
+          </svg>
+          Help
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="helpModal" onclick="closeHelpModal(event)">
+    <div class="help-modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2 class="modal-title">How can we help you?</h2>
+        <div class="close-button" onclick="closeHelpModal()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+          </svg>
+        </div>
+      </div>
+      <form id="helpForm" onsubmit="submitHelpForm(event)">
+        <div class="form-group"><label class="form-label" for="name">Name</label><input type="text" id="name" name="name" class="form-input" placeholder="Enter your name" required></div>
+        <div class="form-group"><label class="form-label" for="email">Email</label><input type="email" id="email" name="email" class="form-input" placeholder="Enter your email" required></div>
+        <div class="form-group"><label class="form-label" for="message">Message</label><textarea id="message" name="message" class="form-textarea" placeholder="How can we help you?" required></textarea></div>
+        <button type="submit" class="submit-button">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Upload Modal -->
+  <div class="modal fade" id="uploadPhotoModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content bg-dark text-white">
+        <div class="modal-header">
+          <h5 class="modal-title">Upload Photo</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p><strong>Follow these steps:</strong></p>
+          <ol>
+            <li>Click <b>Browse</b> to select an image (.jpg | .png | .webp)</li>
+            <li>Crop the image as desired.</li>
+            <li>Suggested Dimension: (w) 262 x (h) 262 px | Maximum Size: 1 Mb</li>
+          </p>
+          <input type="file" id="photoImageInput" accept="image/png,image/jpeg,image/jpg,image/webp" class="form-control mb-3">
+          <div class="img-container mt-3">
+            <img id="cropPhotoImage" class="img-fluid" style="display:none; max-width:100%;">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button id="finalPhotoUploadBtn" class="btn btn-primary" disabled>Add Photo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="../static/assets/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-lite.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+  <script src="../static/assets/js/demo-store.js"></script>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const domain = WebzomeDemo.getCurrentDomain();
+    document.getElementById('domainHeader').textContent = domain.domain_name + '.webzome.com';
+
+    function goBack() {
+      window.location.href = `../menu-order.html?domain=${domain.id}`;
+    }
+
+    function openHelpModal() { document.getElementById('helpModal').classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeHelpModal(event) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById('helpModal').classList.remove('active');
+      document.body.style.overflow = 'auto';
+      document.getElementById('helpForm').reset();
+    }
+    function submitHelpForm(event) { event.preventDefault(); alert("Thank you for your message! We'll get back to you soon."); closeHelpModal(); }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeHelpModal(); });
+    document.getElementById("hamburger").addEventListener("click", () => {
+      document.getElementById("navLinks").classList.toggle("show");
+      document.getElementById("hamburger").classList.toggle("active");
+    });
+
+    let photoCropper;
+    const photoImageInput = document.getElementById("photoImageInput");
+    const cropPhotoImage = document.getElementById("cropPhotoImage");
+    const finalPhotoUploadBtn = document.getElementById("finalPhotoUploadBtn");
+    const photoPreviews = document.getElementById("photoPreviews");
+    const photoUploadCount = document.getElementById("photoUploadCount");
+    const uploadPhotoModal = new bootstrap.Modal(document.getElementById('uploadPhotoModal'));
+
+    const MAX_PHOTOS = 20;
+    let uploadedPhotos = JSON.parse(JSON.stringify(domain.sections.photos.items || []));
+
+    $(document).ready(function() {
+      document.getElementById('photosTitle').value = domain.sections.photos.title || 'Our Creative Showcase';
+      $('#photosDescription').summernote({
+        placeholder: 'Your photo gallery description...',
+        tabsize: 2,
+        height: 200,
+        toolbar: [
+          ['style', ['bold', 'italic', 'underline', 'clear']],
+          ['font', ['strikethrough', 'superscript', 'subscript']],
+          ['color', ['forecolor', 'backcolor']],
+          ['para', ['ul', 'ol', 'paragraph']],
+          ['insert', ['link']],
+          ['view', ['codeview']]
+        ]
+      });
+      $('#photosDescription').summernote('code', domain.sections.photos.description || '');
+      $('#photosDescription').on('summernote.change', savePhotos);
+    });
+
+    function updatePhotoCount() {
+      photoUploadCount.textContent = `${uploadedPhotos.length} of ${MAX_PHOTOS} photos`;
+      document.getElementById("photoLimitNote").style.display = uploadedPhotos.length >= MAX_PHOTOS ? "block" : "none";
+      document.querySelector(".add-photo-btn").disabled = uploadedPhotos.length >= MAX_PHOTOS;
+    }
+
+    function openPhotoModal() {
+      if (uploadedPhotos.length >= MAX_PHOTOS) return;
+      uploadPhotoModal.show();
+    }
+
+    photoImageInput.addEventListener("change", function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 1024 * 1024) { alert("Max file size allowed: 1MB"); return; }
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        cropPhotoImage.src = event.target.result;
+        cropPhotoImage.style.display = "block";
+        if (photoCropper) photoCropper.destroy();
+        photoCropper = new Cropper(cropPhotoImage, { aspectRatio: 16 / 9, viewMode: 1, autoCropArea: 1 });
+        finalPhotoUploadBtn.disabled = false;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    finalPhotoUploadBtn.addEventListener("click", function() {
+      if (!photoCropper) return;
+      const canvas = photoCropper.getCroppedCanvas({ width: 600, height: 338 });
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+      uploadedPhotos.push({ id: Date.now(), url: dataUrl });
+      updatePhotoPreviews();
+      updatePhotoCount();
+      savePhotos();
+      photoImageInput.value = "";
+      cropPhotoImage.style.display = "none";
+      finalPhotoUploadBtn.disabled = true;
+      photoCropper.destroy();
+      photoCropper = null;
+      uploadPhotoModal.hide();
+    });
+
+    function updatePhotoPreviews() {
+      photoPreviews.innerHTML = '';
+      uploadedPhotos.forEach((img, index) => {
+        const card = document.createElement('div');
+        card.className = 'photo-card';
+        const image = document.createElement('img');
+        image.src = img.url;
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'photo-remove';
+        removeBtn.innerHTML = '×';
+        removeBtn.onclick = () => {
+          uploadedPhotos.splice(index, 1);
+          updatePhotoPreviews();
+          updatePhotoCount();
+          savePhotos();
+        };
+        card.appendChild(image);
+        card.appendChild(removeBtn);
+        photoPreviews.appendChild(card);
+      });
+    }
+
+    let savePhotosTimeout;
+    function savePhotos() {
+      clearTimeout(savePhotosTimeout);
+      savePhotosTimeout = setTimeout(() => {
+        WebzomeDemo.updateDomain(domain.id, d => {
+          d.sections.photos.title = document.getElementById('photosTitle').value;
+          d.sections.photos.description = $('#photosDescription').summernote('code') || '';
+          d.sections.photos.items = uploadedPhotos;
+        });
+        showToast('Saved successfully!');
+      }, 600);
+    }
+
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toastMsg');
+      toast.textContent = msg;
+      toast.style.background = isError ? '#e74c3c' : '#28a745';
+      toast.style.display = 'block';
+      toast.style.opacity = '1';
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => { toast.style.display = 'none'; }, 300);
+      }, 2500);
+    }
+
+    document.getElementById('photosTitle').addEventListener('input', savePhotos);
+    updatePhotoCount();
+    updatePhotoPreviews();
+  </script>
+</body>
+</html>

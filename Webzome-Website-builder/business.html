@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Webzome – Business Information</title>
+  <link rel="stylesheet" href="static/css/bootstrap.min.css">
+  <link rel="stylesheet" href="static/css/all.min.css">
+  <link rel="stylesheet" href="static/css/temp_search.css" />
+  <link rel="stylesheet" href="static/css/business.css" />
+  <link rel="stylesheet" href="static/css/banner.css" />
+  <link rel="stylesheet" href="static/css/serene.css" />
+  <link rel="stylesheet" href="static/css/responsive.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" style="text-decoration:none;"><h1 class="logo">Webzome</h1></a>
+
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="subscription.html">Subscription</a></li>
+        <li><a href="index.html" class="logout-nav-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="buiz">
+    <div class="form-container">
+      <h2>Business Information</h2>
+      <div id="businessDetailsMessage" class="message-container"></div>
+      <form id="businessDetailsForm">
+        <div class="input-group">
+          <label for="businessName">Business Name</label>
+          <input type="text" id="businessName" placeholder="Enter business name" required>
+        </div>
+
+        <div class="input-group">
+          <label for="taxType">Business Tax Type</label>
+          <select id="taxType" required>
+            <option value="">Select Tax Type</option>
+            <option value="GST">GST</option>
+            <option value="VAT">VAT</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="taxNumber">Business Tax Number</label>
+          <input type="text" id="taxNumber" placeholder="Enter tax number" required>
+        </div>
+
+        <div class="input-group">
+          <label for="address">Business Address</label>
+          <input type="text" id="address" placeholder="Enter address" required>
+        </div>
+
+        <div class="input-group">
+          <label for="city">Business City</label>
+          <input type="text" id="city" placeholder="Enter city" required>
+        </div>
+
+        <div class="input-group">
+          <label for="state">Business State</label>
+          <input type="text" id="state" placeholder="Enter state" required>
+        </div>
+
+        <div class="input-group">
+          <label for="country">Business Country</label>
+          <input type="text" id="country" placeholder="Enter country" required>
+        </div>
+
+        <div class="input-group">
+          <label for="zip">Business Zip</label>
+          <input type="text" id="zip" placeholder="Enter zip code" required>
+        </div>
+
+        <button type="submit" class="submit-btn">Submit</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-bottom">
+        <span>All Rights Reserved</span>
+        <span>SCOPE INDIA & SUFFIX E SOLUTIONS PRIVATE LIMITED</span>
+        <span>© 2007-2025</span>
+        <span>|</span>
+        <a href="#" class="footer-link">Privacy Policy</a>
+        <span>|</span>
+        <a href="#" class="footer-link">Blog</a>
+
+        <div class="help-button" onclick="openHelpModal()">
+          <svg class="help-icon" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/>
+          </svg>
+          Help
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Help Modal -->
+  <div class="modal-overlay" id="helpModal" onclick="closeHelpModal(event)">
+    <div class="help-modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2 class="modal-title">How can we help you?</h2>
+        <div class="close-button" onclick="closeHelpModal()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+          </svg>
+        </div>
+      </div>
+
+      <form id="helpForm" onsubmit="submitHelpForm(event)">
+        <div class="form-group">
+          <label class="form-label" for="name">Name</label>
+          <input type="text" id="name" name="name" class="form-input" placeholder="Enter your name" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">Email</label>
+          <input type="email" id="email" name="email" class="form-input" placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="message">Message</label>
+          <textarea id="message" name="message" class="form-textarea" placeholder="How can we help you?" required></textarea>
+        </div>
+
+        <button type="submit" class="submit-button">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function openHelpModal() {
+      document.getElementById('helpModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeHelpModal(event) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById('helpModal').classList.remove('active');
+      document.body.style.overflow = 'auto';
+      document.getElementById('helpForm').reset();
+    }
+    function submitHelpForm(event) {
+      event.preventDefault();
+      alert("Thank you for your message! We'll get back to you soon.");
+      closeHelpModal();
+    }
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') closeHelpModal();
+    });
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.getElementById("navLinks");
+    if (hamburger && navLinks) {
+      hamburger.addEventListener("click", () => {
+        navLinks.classList.toggle("show");
+        hamburger.classList.toggle("active");
+      });
+    }
+  </script>
+
+  <script src="static/assets/js/bootstrap.bundle.min.js"></script>
+  <script src="static/assets/js/demo-store.js"></script>
+  <script src="static/assets/js/business_details.js"></script>
+</body>
+</html>

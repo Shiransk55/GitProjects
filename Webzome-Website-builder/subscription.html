@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WEBZOME – Choose Your Plan</title>
+
+  <link rel="stylesheet" href="static/css/bootstrap.min.css">
+  <link rel="stylesheet" href="static/css/style.css">
+  <link rel="stylesheet" href="static/css/serene.css">
+  <link rel="stylesheet" href="static/css/responsive.css">
+  <link rel="stylesheet" href="static/css/subscription.css">
+  <link rel="stylesheet" href="static/css/all.min.css">
+  <link rel="stylesheet" href="static/css/temp_search.css">
+
+  <style>
+    .plan-btn.is-loading {
+      pointer-events: none;
+      opacity: 0.85;
+      position: relative;
+    }
+    .plan-btn.is-loading .btn-text { visibility: hidden; }
+    .plan-btn.is-loading::after {
+      content: '';
+      position: absolute;
+      width: 20px; height: 20px;
+      top: 50%; left: 50%;
+      margin: -10px 0 0 -10px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spinBtn 0.7s linear infinite;
+    }
+    @keyframes spinBtn { to { transform: rotate(360deg); } }
+
+    .toast-notification {
+      position: fixed; top: 24px; right: 24px; z-index: 10000;
+      background: rgba(239, 68, 68, 0.95); backdrop-filter: blur(10px);
+      color: #fff; padding: 14px 22px; border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      display: flex; align-items: center; gap: 12px;
+      font-size: 0.9rem; font-weight: 500;
+      opacity: 0; transform: translateY(-20px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      pointer-events: none;
+    }
+    .toast-notification.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  </style>
+</head>
+<body>
+
+  <div id="toastNotification" class="toast-notification">
+    <i class="fas fa-exclamation-circle"></i>
+    <span id="toastMessage">An error occurred</span>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" style="text-decoration:none;"><h1 class="logo">Webzome</h1></a>
+
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="subscription.html" class="active">Subscription</a></li>
+        <li><a href="index.html" class="logout-nav-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="bg-grid"></div>
+  <div class="bg-overlay"></div>
+
+  <div class="subs-page">
+    <div class="page-header">
+      <h1>Choose Your Plan</h1>
+      <p>Everything you need to build and publish your website.</p>
+    </div>
+
+    <div class="plans-grid plans-grid-4" id="plansGrid"></div>
+
+    <p class="free-trial-note">
+      Plans auto-expire at midnight on the end date. Renewing early queues your new plan seamlessly.
+    </p>
+  </div>
+
+  <script src="static/assets/js/demo-store.js"></script>
+  <script>
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.getElementById("navLinks");
+    hamburger.addEventListener("click", () => {
+      navLinks.classList.toggle("show");
+      hamburger.classList.toggle("active");
+    });
+
+    function renderPlans() {
+      const state = WebzomeDemo.loadState();
+      const grid = document.getElementById('plansGrid');
+      grid.innerHTML = WebzomeDemo.PACKAGES.map(plan => {
+        const isCurrent = state.currentPlanId === plan.id;
+        const isFree = plan.type === 'FREE';
+        const cardClasses = [
+          'plan-card',
+          plan.isPopular ? 'popular' : '',
+          isCurrent ? 'current' : '',
+          isFree ? 'free-plan-card' : ''
+        ].filter(Boolean).join(' ');
+
+        const badgeHtml = isCurrent
+          ? `<div class="current-badge"><i class="fas fa-check-circle"></i> Current Plan</div>`
+          : (plan.isPopular ? `<div class="popular-badge">Most Popular</div>` : (isFree ? `<div class="free-badge">Free Trial</div>` : ''));
+
+        return `
+          <div class="${cardClasses}" id="plan-card-${plan.id}">
+            ${badgeHtml}
+            <div class="plan-name">${plan.name}</div>
+            <div class="plan-duration">Validity · ${plan.monthsDisplay}</div>
+            <div class="pricing-block">
+              ${plan.actualPrice > plan.displayPrice ? `<div class="actual-price-row"><span class="original-price">₹${plan.actualPrice}</span></div>` : ''}
+              <div class="offer-price-row"><div class="offer-price">₹${plan.displayPrice}</div></div>
+              ${plan.savings ? `<div class="saved-price-row"><span class="savings-pill"><i class="fas fa-tag"></i> Saved Price: ₹${plan.savings}</span></div>` : ''}
+            </div>
+            <div class="card-divider"></div>
+            <ul class="features-list">
+              ${plan.features.map(f => `<li>${f}</li>`).join('')}
+            </ul>
+            <button type="button" class="plan-btn subscribe-btn${isCurrent ? ' is-current' : ''}" data-package-id="${plan.id}" onclick="simulateCheckout(${plan.id}, this)">
+              <span class="btn-text">${isCurrent ? 'Current Plan' : 'Get Started'}</span>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function simulateCheckout(packageId, btn) {
+      btn.classList.add('is-loading');
+      btn.disabled = true;
+      const plan = WebzomeDemo.PACKAGES.find(p => p.id === packageId);
+      setTimeout(() => {
+        const state = WebzomeDemo.loadState();
+        state.currentPlanId = packageId;
+        WebzomeDemo.saveState(state);
+        const url = `checkout-result.html?status=success&plan=${encodeURIComponent(plan.name)}&price=${encodeURIComponent(plan.displayPrice)}`;
+        window.location.href = url;
+      }, 700);
+    }
+
+    document.addEventListener('DOMContentLoaded', renderPlans);
+  </script>
+</body>
+</html>

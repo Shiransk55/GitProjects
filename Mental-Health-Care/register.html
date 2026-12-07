@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f0f23">
+    <title>User Management - Mental Health App</title>
+
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192x192.png">
+    <link rel="apple-touch-icon" href="./assets/icons/icon-192x192.png">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="./assets/css/register.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container-fluid py-4">
+        <div class="row justify-content-center">
+            <div class="col-12 col-xl-10">
+                <div class="main-container p-4">
+                    <!-- Header -->
+                    <div class="text-center mb-4">
+                        <h1 class="display-5 mb-2 header-title">
+                            <i class="fas fa-user-circle me-3" style="color: var(--primary-color);"></i>User Management
+                        </h1>
+                        <p class="lead" style="color: #6c757d;">Complete your profile for the Mental Health App</p>
+                    </div>
+
+                    <!-- Navigation Tabs -->
+                    <ul class="nav nav-tabs mb-4" id="userTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="account-tab" data-bs-toggle="tab" data-bs-target="#account" type="button" role="tab">
+                                <i class="fas fa-user me-2"></i>Account
+                            </button>
+                        </li>
+                    </ul>
+
+                    <!-- Tab Content -->
+                    <div class="tab-content" id="userTabsContent">
+                        <div id="registerError" class="form-error-box" role="alert"></div>
+
+                        <!-- Account Tab -->
+                        <div class="tab-pane fade show active" id="account" role="tabpanel">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h4 class="section-header">
+                                        <i class="fas fa-user-cog me-2"></i>Account Information
+                                    </h4>
+                                    <form id="registerForm">
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <div class="form-floating">
+                                                    <input type="text" class="form-control" id="username" name="username" placeholder="Username" required>
+                                                    <label for="username">Username *</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <div class="form-floating">
+                                                    <input type="text" class="form-control" id="full_name" name="full_name" placeholder="Full Name" required>
+                                                    <label for="full_name">Full Name</label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <div class="form-floating">
+                                                    <input type="email" class="form-control" id="email" name="email" placeholder="Email" required>
+                                                    <label for="email">Email Address *</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <div class="form-floating">
+                                                    <input type="tel" class="form-control" id="phone" name="phone" placeholder="Phone" pattern="^\+?[0-9]{7,12}$" required>
+                                                    <label for="phone">Phone Number</label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <div class="form-floating">
+                                                    <input type="date" class="form-control" id="dob" name="dob" placeholder="Date of Birth" required>
+                                                    <label for="dob">Date of Birth</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <div class="form-floating">
+                                                    <select class="form-select" id="gender" name="gender" required>
+                                                        <option value="">Select Gender</option>
+                                                        <option value="Male">Male</option>
+                                                        <option value="Female">Female</option>
+                                                        <option value="Other">Other / Non-binary</option>
+                                                        <option value="Not prefer">Prefer not to say</option>
+                                                    </select>
+                                                    <label for="gender">Gender</label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="alert alert-info">
+                                            <i class="fas fa-info-circle me-2"></i>
+                                            This information will only be used in case of emergency situations.
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <div class="form-floating">
+                                                    <input type="text" class="form-control" id="emergency_name" name="emergency_name" placeholder="Emergency Contact Name" required>
+                                                    <label for="emergency_name">Emergency Contact Name</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <div class="form-floating">
+                                                    <input type="text" class="form-control" id="emergency_relationship" name="relationship" placeholder="Relationship" required>
+                                                    <label for="emergency_relationship">Relationship</label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <div class="form-floating">
+                                                    <input type="email" class="form-control" id="emergency_email" name="emergency_email" placeholder="Emergency Email" required>
+                                                    <label for="emergency_email">Email Address</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <div class="form-floating">
+                                                    <input type="tel" class="form-control" id="emergency_phone" name="emergency_phone" placeholder="Emergency Phone" pattern="^\+?[0-9]{7,12}$" required>
+                                                    <label for="emergency_phone">Phone Number</label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <div class="form-floating">
+                                                    <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password" required>
+                                                    <label for="password">Password</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <div class="form-floating">
+                                                    <input type="password" class="form-control" id="confirm_password" name="confirm_password" placeholder="Confirm Password" required>
+                                                    <label for="confirm_password">Confirm Password</label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-actions">
+                                            <button type="submit" class="btn btn-primary btn-lg">
+                                                <i class="fas fa-save me-2"></i>Register
+                                            </button>
+                                            <a href="./index.html" class="btn btn-login-link btn-lg">
+                                                <i class="fas fa-sign-in-alt me-2"></i>Login
+                                            </a>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="./assets/js/auth.js"></script>
+    <script src="./assets/js/pwa.js"></script>
+</body>
+</html>

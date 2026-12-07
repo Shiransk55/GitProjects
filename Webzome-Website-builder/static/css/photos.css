@@ -1,0 +1,216 @@
+.photos-edit-wrapper {
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.glass-card-header,
+.photos-edit-wrapper .glass-card-header {
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  margin-top: 0 !important;
+  margin-bottom: 20px !important;
+  width: 100% !important;
+  position: relative !important;
+}
+
+.back-btn,
+.photos-edit-wrapper .back-btn {
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  transform: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  cursor: pointer !important;
+  background: transparent !important;
+  border: 2px solid #FF3399 !important;
+  color: #FF3399 !important;
+  border-radius: 10px !important;
+  padding: 8px 18px !important;
+  font-weight: 600 !important;
+  font-size: 0.95rem !important;
+  text-decoration: none !important;
+  transition: all 0.3s ease !important;
+  margin: 0 !important;
+}
+
+.back-btn:hover,
+.photos-edit-wrapper .back-btn:hover {
+  background: #FF3399 !important;
+  color: #fff !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(255, 51, 153, 0.35) !important;
+}
+
+@media (max-width: 768px) {
+  .glass-card-header,
+  .photos-edit-wrapper .glass-card-header {
+    margin-top: 0 !important;
+    margin-bottom: 16px !important;
+  }
+  .back-btn,
+  .photos-edit-wrapper .back-btn {
+    padding: 6px 14px !important;
+    font-size: 0.9rem !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .glass-card-header,
+  .photos-edit-wrapper .glass-card-header {
+    margin-top: 0 !important;
+    margin-bottom: 14px !important;
+  }
+  .back-btn,
+  .photos-edit-wrapper .back-btn {
+    padding: 6px 14px !important;
+    font-size: 0.85rem !important;
+  }
+}
+
+.photo-card {
+      width: 150px;
+      border-radius: 8px;
+      background: #222;
+      text-align: center;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      position: relative;
+    }
+    .photo-card img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-remove {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(0,0,0,0.6);
+      border: none;
+      color: #fff;
+      font-size: 14px;
+      line-height: 1;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .photo-remove:hover {
+      background: rgba(255,0,0,0.8);
+    }
+
+
+
+.section-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.section-header h2 {
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 0;
+  color: #fff;
+}
+
+.section-header h3 {
+  font-size: 1.2rem;
+  margin: 8px 0 0;
+  color: #ccc;
+  font-weight: normal;
+}
+
+.photos-form .form-group {
+  margin-bottom: 20px;
+}
+
+.photos-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #fff;
+}
+.photo-instruction {
+  font-size: 0.85rem;
+  color: #cccccc;
+  margin-top: -8px;
+  margin-bottom: 10px;
+}
+
+.photos-form input[type="text"],
+.photos-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.photos-form textarea {
+  resize: vertical;
+}
+
+.photos-form input:focus,
+.photos-form textarea:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.add-photo-btn {
+  background: #df07d3;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  margin-top: 10px;
+}
+
+.add-photo-btn:hover {
+  background: #fb37f1;
+}
+
+.limit-note {
+  color: #ff4d4f;
+  font-size: 0.9rem;
+  margin-top: 6px;
+}
+
+.photos-list .photo-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.photo-input {
+  flex: 1;
+  color: white;
+}
+
+.delete-photo-btn {
+  margin-left: 10px;
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #420255;
+  transition: color 0.2s ease;
+  padding: 0;
+  outline: none;
+}
+
+.delete-photo-btn:hover {
+  color: #ff2d2d;
+}

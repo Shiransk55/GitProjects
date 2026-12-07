@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Webzome Email Templates Preview</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #07060d;
+      color: #f1f5f9;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .toolbar {
+      background: #110f22;
+      border-bottom: 1px solid #252044;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    .brand-badge {
+      width: 28px; height: 28px;
+      background: linear-gradient(135deg, #8b5cf6, #d946ef);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 14px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      background: #090814;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid #1e1b38;
+      flex-wrap: wrap;
+    }
+    .nav-tab {
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #94a3b8;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+    .nav-tab:hover { color: #ffffff; background: rgba(139, 92, 246, 0.15); }
+    .nav-tab.active { background: #7c3aed; color: #ffffff; font-weight: 600; }
+
+    .actions { display: flex; align-items: center; gap: 12px; }
+    .device-btn {
+      background: #1a1733; border: 1px solid #2e2857; color: #cbd5e1;
+      padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 500;
+      cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.2s;
+    }
+    .device-btn:hover, .device-btn.active { background: #2b2354; border-color: #8b5cf6; color: #ffffff; }
+
+    .preview-container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      background: radial-gradient(circle at center, #151329 0%, #07060d 100%);
+      overflow: auto;
+    }
+
+    .preview-frame-wrapper {
+      width: 620px;
+      height: 100%;
+      max-height: 850px;
+      background: #0b0a13;
+      border-radius: 16px;
+      border: 1px solid #2e2857;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(139, 92, 246, 0.2);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: width 0.3s ease;
+    }
+    .preview-frame-wrapper.mobile { width: 380px; border-radius: 32px; border-width: 4px; }
+
+    .frame-header {
+      background: #121021;
+      border-bottom: 1px solid #231f3d;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #64748b;
+    }
+    .frame-dots { display: flex; gap: 6px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #334155; }
+
+    iframe { flex: 1; width: 100%; height: 100%; border: none; background: #0b0a13; }
+  </style>
+</head>
+<body>
+
+  <header class="toolbar">
+    <a href="dashboard.html" class="brand">
+      <div class="brand-badge">W</div>
+      <span>WEBZOME <span style="color: #a855f7; font-size: 12px; font-weight: 600; text-transform: uppercase;">Email Preview</span></span>
+    </a>
+
+    <nav class="nav-tabs" id="emailTabs">
+      <button class="nav-tab active" data-tpl="password_reset" onclick="selectTemplate('password_reset')">Password Reset</button>
+      <button class="nav-tab" data-tpl="subscription_expiry" onclick="selectTemplate('subscription_expiry')">Subscription Expiry</button>
+      <button class="nav-tab" data-tpl="enquiry_notification" onclick="selectTemplate('enquiry_notification')">Website Enquiry</button>
+      <button class="nav-tab" data-tpl="welcome" onclick="selectTemplate('welcome')">Welcome / Onboarding</button>
+      <button class="nav-tab" data-tpl="payment_receipt" onclick="selectTemplate('payment_receipt')">Payment Receipt</button>
+    </nav>
+
+    <div class="actions">
+      <button class="device-btn active" id="btnDesktop" onclick="setDevice('desktop')">🖥️ Desktop (600px)</button>
+      <button class="device-btn" id="btnMobile" onclick="setDevice('mobile')">📱 Mobile (380px)</button>
+      <a href="emails/password_reset.html" id="openRawLink" target="_blank" class="device-btn" style="text-decoration: none;">↗️ Open Raw</a>
+    </div>
+  </header>
+
+  <main class="preview-container">
+    <div class="preview-frame-wrapper" id="frameWrapper">
+      <div class="frame-header">
+        <div class="frame-dots">
+          <div class="dot" style="background: #ef4444;"></div>
+          <div class="dot" style="background: #f59e0b;"></div>
+          <div class="dot" style="background: #10b981;"></div>
+        </div>
+        <span>Template: <strong id="tplFilename">password_reset.html</strong></span>
+        <span>HTML5 Responsive</span>
+      </div>
+      <iframe id="previewIframe" src="emails/password_reset.html"></iframe>
+    </div>
+  </main>
+
+  <script>
+    function selectTemplate(key) {
+      document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.tpl === key);
+      });
+      const file = `emails/${key}.html`;
+      document.getElementById('previewIframe').src = file;
+      document.getElementById('openRawLink').href = file;
+      document.getElementById('tplFilename').textContent = `${key}.html`;
+    }
+
+    function setDevice(device) {
+      const wrapper = document.getElementById('frameWrapper');
+      const btnDesktop = document.getElementById('btnDesktop');
+      const btnMobile = document.getElementById('btnMobile');
+      if (device === 'mobile') {
+        wrapper.classList.add('mobile');
+        btnMobile.classList.add('active');
+        btnDesktop.classList.remove('active');
+      } else {
+        wrapper.classList.remove('mobile');
+        btnDesktop.classList.add('active');
+        btnMobile.classList.remove('active');
+      }
+    }
+  </script>
+</body>
+</html>
