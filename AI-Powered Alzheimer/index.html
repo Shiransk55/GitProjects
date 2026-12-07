@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemoryAI | Alzheimer's Care Reimagined</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <style>
+        .scan-ring {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scan-ring::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            filter: blur(22px);
+            opacity: 0.65;
+            animation: glow-pulse 3s ease-in-out infinite;
+        }
+
+        .scan-ring-inner {
+            position: relative;
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            background: rgba(15, 23, 42, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: #fff;
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% {
+                transform: scale(0.95);
+                opacity: 0.55;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.85;
+            }
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 968px) {
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 560px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .feature-card {
+            padding: 1.5rem;
+            border-radius: 20px;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(99, 102, 241, 0.5);
+        }
+
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 0.4rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="logo"><a href="index.html" style="text-decoration: none; color: inherit;">MemoryAI</a></div>
+            <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+                <div class="text-dim" id="header-greeting">Hello, Sarah</div>
+                <a href="login.html" id="auth-action-btn" class="btn btn-outline"
+                    style="padding: 0.5rem 1rem; font-size: 0.9rem;">Logout</a>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Bridging the Gap in <br><span style="color: var(--primary)">Alzheimer's Care</span></h1>
+                <p>An AI-powered sanctuary that helps loved ones recognize familiar faces and stay on track with their
+                    wellness journey through real-time identification and reminders.</p>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: flex-start;" class="hero-actions">
+                    <a href="patient.html" class="btn btn-primary">Open Patient Hub</a>
+                    <a href="caregiver.html" class="btn btn-outline">Caregiver Dashboard</a>
+                </div>
+            </div>
+
+            <div class="hero-image floating" style="width: 100%;">
+                <div class="glass-card"
+                    style="width: 100%; min-height: 300px; height: clamp(300px, 40vh, 400px); display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                    <div style="text-align: center;">
+                        <div class="scan-ring">
+                            <div class="scan-ring-inner">
+                                <i class="bi bi-person-bounding-box"></i>
+                            </div>
+                        </div>
+                        <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">AI Face Analysis</h3>
+                        <p style="color: var(--text-dim)">Scanning... Ready for detection</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- UI/UX Quick Access Strip -->
+        <section class="feature-grid">
+            <a href="patient.html" class="glass-card feature-card">
+                <div class="feature-icon"><i class="bi bi-camera-video"></i></div>
+                <h3 style="font-size: 1.1rem;">Patient HUD</h3>
+                <p class="text-dim" style="font-size: 0.88rem; line-height: 1.5;">Live AR-style camera overlay, voice cues, daily schedule &amp; safety alerts.</p>
+            </a>
+
+            <a href="caregiver.html" class="glass-card feature-card">
+                <div class="feature-icon"><i class="bi bi-sliders"></i></div>
+                <h3 style="font-size: 1.1rem;">Caregiver Console</h3>
+                <p class="text-dim" style="font-size: 0.88rem; line-height: 1.5;">4-slide carousel for patient profile, faces, medications &amp; geofencing.</p>
+            </a>
+
+            <a href="login.html" class="glass-card feature-card">
+                <div class="feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3 style="font-size: 1.1rem;">Password &amp; Face ID</h3>
+                <p class="text-dim" style="font-size: 0.88rem; line-height: 1.5;">Dual-mode authentication screen with webcam Face ID verification.</p>
+            </a>
+
+            <a href="register.html" class="glass-card feature-card">
+                <div class="feature-icon"><i class="bi bi-person-plus"></i></div>
+                <h3 style="font-size: 1.1rem;">Face Enrollment</h3>
+                <p class="text-dim" style="font-size: 0.88rem; line-height: 1.5;">Onboard caregivers with live camera capture or photo upload.</p>
+            </a>
+        </section>
+    </div>
+
+    <script src="js/store.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const state = MemoryStore.getState();
+            const greeting = document.getElementById('header-greeting');
+            const authBtn = document.getElementById('auth-action-btn');
+
+            if (state.currentUser && state.currentUser.loggedIn) {
+                greeting.textContent = `Hello, ${state.currentUser.username}`;
+                authBtn.textContent = 'Logout';
+                authBtn.onclick = (e) => {
+                    e.preventDefault();
+                    MemoryStore.updateState(s => {
+                        s.currentUser.loggedIn = false;
+                        return s;
+                    });
+                    window.location.href = 'login.html';
+                };
+            } else {
+                greeting.textContent = 'Guest Preview';
+                authBtn.textContent = 'Sign In';
+                authBtn.href = 'login.html';
+            }
+        });
+    </script>
+</body>
+
+</html>

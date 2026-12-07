@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | MemoryAI</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <style>
+        #camera-container {
+            position: relative;
+            margin-bottom: 1rem;
+            height: 300px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        #camera-setup {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1);
+        }
+
+        .capture-overlay {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.65);
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            z-index: 3;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .demo-hint {
+            margin-top: 1.25rem;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            font-size: 0.82rem;
+            color: var(--text-dim);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container" style="max-width: 500px; margin-top: 5vh;">
+        <header style="text-align: center; display: block;">
+            <div class="logo"><a href="index.html" style="text-decoration: none; color: inherit;">MemoryAI</a></div>
+        </header>
+
+        <div id="flash-banner" class="glass-card"
+            style="display: none; padding: 1rem; margin-bottom: 1.5rem; border-color: var(--primary); font-size: 0.95rem;">
+        </div>
+
+        <div class="glass-card">
+            <h2 style="text-align: center; margin-bottom: 2rem;">Welcome Back</h2>
+
+            <!-- Toggle Auth Method -->
+            <div
+                style="display: flex; gap: 0.5rem; margin-bottom: 2rem; background: rgba(255,255,255,0.05); padding: 0.3rem; border-radius: 12px;">
+                <button type="button" id="tab-password" onclick="switchMode('password')" class="btn"
+                    style="flex: 1; padding: 0.6rem; font-size: 0.85rem; background: var(--primary); color: #fff;">Password</button>
+                <button type="button" id="tab-face" onclick="switchMode('face')" class="btn btn-outline"
+                    style="flex: 1; padding: 0.6rem; font-size: 0.85rem; border: none;">Face ID</button>
+            </div>
+
+            <form id="login-form" onsubmit="event.preventDefault(); processLogin();">
+                <div id="password-section">
+                    <div class="input-group">
+                        <label>Username</label>
+                        <input type="text" id="username-input" name="username" placeholder="Enter your username">
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="password-input" name="password" placeholder="Enter your password">
+                    </div>
+                </div>
+
+                <div id="face-section" style="display: none;">
+                    <div id="camera-container">
+                        <video id="camera-setup" autoplay playsinline></video>
+                        <div class="capture-overlay">Look at Camera</div>
+                        <div id="camera-fallback" class="camera-fallback" style="display: none;">
+                            <i class="bi bi-camera-video-off" style="font-size: 2.2rem; margin-bottom: 0.5rem; color: var(--primary);"></i>
+                            <div style="font-weight: 600; color: #fff; margin-bottom: 0.25rem;">Camera Preview Unavailable</div>
+                            <div style="font-size: 0.8rem;">You can still click <strong>Sign In</strong> to preview the Face ID verification flow.</div>
+                        </div>
+                    </div>
+                    <p style="text-align: center; font-size: 0.8rem; color: var(--text-dim); margin-bottom: 1rem;">
+                        Position your face clearly for instant recognition
+                    </p>
+                </div>
+
+                <button type="submit" id="signin-btn" class="btn btn-primary"
+                    style="width: 100%; margin-top: 0.5rem; padding: 1.1rem;">Sign In</button>
+            </form>
+
+            <div class="demo-hint">
+                <span>Demo: <strong>Sarah</strong> / <strong>password123</strong></span>
+                <button type="button" onclick="fillDemoCredentials()" class="btn btn-outline"
+                    style="padding: 0.35rem 0.75rem; font-size: 0.78rem; border-radius: 8px;">Auto-fill</button>
+            </div>
+
+            <p style="text-align: center; margin-top: 1.75rem; color: var(--text-dim);">
+                New member? <a href="register.html" style="color: var(--primary); font-weight: 600; text-decoration: none;">Register with Face ID</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Custom Theme Popup -->
+    <div id="custom-alert"
+        style="display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.92); z-index: 9999; align-items: center; justify-content: center; padding: 1rem;">
+        <div class="glass-card" id="custom-alert-card"
+            style="padding: 2.5rem; text-align: center; max-width: 400px; width: 100%; border-color: #ef4444; box-shadow: 0 0 30px rgba(239, 68, 68, 0.2);">
+            <div id="custom-alert-icon" style="font-size: 3.5rem; margin-bottom: 1rem;">⚠️</div>
+            <h2 id="custom-alert-title" style="font-size: 1.75rem; margin-bottom: 0.75rem; color: #fff;">Authentication Error</h2>
+            <p id="custom-alert-message" style="font-size: 1.05rem; color: #f87171; margin-bottom: 1.75rem;"></p>
+            <button onclick="document.getElementById('custom-alert').style.display='none'" class="btn" id="custom-alert-btn"
+                style="background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; color: #ef4444; width: 100%; padding: 0.9rem;">Dismiss</button>
+        </div>
+    </div>
+
+    <script src="js/store.js"></script>
+    <script>
+        const video = document.getElementById('camera-setup');
+        const passwordSection = document.getElementById('password-section');
+        const faceSection = document.getElementById('face-section');
+        const tabPassword = document.getElementById('tab-password');
+        const tabFace = document.getElementById('tab-face');
+        const cameraFallback = document.getElementById('camera-fallback');
+
+        let currentMode = 'password';
+
+        // Show flash message if redirected from register
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('registered') === '1') {
+            const banner = document.getElementById('flash-banner');
+            banner.style.display = 'block';
+            banner.textContent = 'Registration successful! Please sign in with your credentials or Face ID.';
+        }
+
+        async function setupCamera() {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                cameraFallback.style.display = 'flex';
+                return;
+            }
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                video.srcObject = stream;
+                cameraFallback.style.display = 'none';
+            } catch (err) {
+                console.warn('Camera access unavailable:', err);
+                cameraFallback.style.display = 'flex';
+            }
+        }
+
+        function switchMode(mode) {
+            currentMode = mode;
+            if (mode === 'password') {
+                passwordSection.style.display = 'block';
+                faceSection.style.display = 'none';
+                tabPassword.style.background = 'var(--primary)';
+                tabPassword.classList.remove('btn-outline');
+                tabFace.style.background = 'transparent';
+                tabFace.classList.add('btn-outline');
+                if (video.srcObject) {
+                    video.srcObject.getTracks().forEach(track => track.stop());
+                }
+            } else {
+                passwordSection.style.display = 'none';
+                faceSection.style.display = 'block';
+                tabFace.style.background = 'var(--primary)';
+                tabFace.classList.remove('btn-outline');
+                tabPassword.style.background = 'transparent';
+                tabPassword.classList.add('btn-outline');
+                setupCamera();
+            }
+        }
+
+        function fillDemoCredentials() {
+            switchMode('password');
+            document.getElementById('username-input').value = 'Sarah';
+            document.getElementById('password-input').value = 'password123';
+        }
+
+        function showError(message) {
+            document.getElementById('custom-alert-message').textContent = message;
+            document.getElementById('custom-alert').style.display = 'flex';
+        }
+
+        function processLogin() {
+            const state = MemoryStore.getState();
+
+            if (currentMode === 'face') {
+                const btn = document.getElementById('signin-btn');
+                btn.disabled = true;
+                btn.innerHTML = '<i class="bi bi-hourglass-split"></i> Verifying Face ID...';
+
+                setTimeout(() => {
+                    const fallbackUser = state.registeredAccounts[0] || { username: 'Sarah', relation: 'Primary Caregiver' };
+                    MemoryStore.updateState(s => {
+                        s.currentUser = {
+                            username: fallbackUser.username,
+                            relation: fallbackUser.relation || 'Primary Caregiver',
+                            loggedIn: true
+                        };
+                        return s;
+                    });
+                    window.location.href = 'index.html';
+                }, 900);
+                return;
+            }
+
+            const username = document.getElementById('username-input').value.trim();
+            const password = document.getElementById('password-input').value;
+
+            if (!username || !password) {
+                showError('Please enter both username and password.');
+                return;
+            }
+
+            const matched = state.registeredAccounts.find(
+                acc => acc.username.toLowerCase() === username.toLowerCase() && acc.password === password
+            );
+
+            if (!matched) {
+                showError('Invalid credentials. Use "Sarah" / "password123" or register a new account.');
+                return;
+            }
+
+            MemoryStore.updateState(s => {
+                s.currentUser = {
+                    username: matched.username,
+                    relation: matched.relation || 'Primary Caregiver',
+                    loggedIn: true
+                };
+                return s;
+            });
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+
+</html>

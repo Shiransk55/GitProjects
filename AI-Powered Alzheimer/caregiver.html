@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caregiver Dashboard | MemoryAI</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <style>
+        /* ── Carousel ── */
+        .carousel-wrapper {
+            position: relative;
+            margin-top: 1.5rem;
+            overflow: hidden;
+            border-radius: 20px;
+            max-width: 560px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            will-change: transform;
+            user-select: none;
+        }
+
+        .carousel-track.no-transition {
+            transition: none;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            box-sizing: border-box;
+            padding: 0 4px;
+        }
+
+        .carousel-slide .glass-card {
+            margin: 0;
+            height: 100%;
+        }
+
+        /* Nav arrows */
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #fff;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: background 0.2s;
+        }
+
+        .carousel-arrow:hover {
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .carousel-arrow.prev {
+            left: 8px;
+        }
+
+        .carousel-arrow.next {
+            right: 8px;
+        }
+
+        /* Dot indicators */
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 1.2rem;
+        }
+
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .carousel-dot.active {
+            background: var(--primary, #6366f1);
+            transform: scale(1.3);
+        }
+
+        /* Slide label pill */
+        .slide-label {
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 0.6rem;
+            text-transform: uppercase;
+        }
+
+        .list-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 0.9rem 1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .cam-box {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .cam-box video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1);
+        }
+
+        .avatar-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: rgba(99, 102, 241, 0.25);
+            border: 1px solid rgba(99, 102, 241, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .avatar-badge img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .icon-del-btn {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+            color: #f87171;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+            flex-shrink: 0;
+        }
+
+        .icon-del-btn:hover {
+            background: rgba(239, 68, 68, 0.25);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="logo"><a href="index.html" style="text-decoration: none; color: inherit;">MemoryAI</a></div>
+            <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+                <a href="index.html" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Back to Selection</a>
+                <div class="text-dim" id="caregiver-greeting">Hello, Sarah</div>
+                <a href="login.html" id="logout-btn" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Logout</a>
+            </div>
+        </header>
+
+        <!-- Themed Notification Popup -->
+        <div id="caregiver-alert"
+            style="display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.92); z-index: 9999; align-items: center; justify-content: center; padding: 1rem;">
+            <div class="glass-card" id="caregiver-alert-card"
+                style="padding: 2.5rem; text-align: center; max-width: 400px; width: 100%; box-shadow: 0 0 30px rgba(99, 102, 241, 0.2);">
+                <div id="caregiver-alert-icon" style="font-size: 3.5rem; margin-bottom: 1rem;">⚠️</div>
+                <h2 id="caregiver-alert-title" style="font-size: 1.75rem; margin-bottom: 0.75rem; color: #fff;">Notice</h2>
+                <p id="caregiver-alert-message" style="font-size: 1.05rem; margin-bottom: 1.75rem;"></p>
+                <button onclick="document.getElementById('caregiver-alert').style.display='none'" class="btn"
+                    id="caregiver-alert-btn" style="width: 100%; padding: 0.9rem;">Dismiss</button>
+            </div>
+        </div>
+
+        <!-- Slide counter label -->
+        <div class="slide-label" id="slide-label">1 / 4 — Patient Profile</div>
+
+        <!-- Carousel -->
+        <div class="carousel-wrapper">
+            <button type="button" class="carousel-arrow prev" onclick="carouselMove(-1)" aria-label="Previous slide">&#8592;</button>
+            <button type="button" class="carousel-arrow next" onclick="carouselMove(1)" aria-label="Next slide">&#8594;</button>
+
+            <div class="carousel-track" id="carousel-track">
+
+                <!-- SLIDE 1 · Patient Profile -->
+                <div class="carousel-slide">
+                    <div class="glass-card">
+                        <h2>Patient Profile</h2>
+                        <p class="text-dim" style="font-size: 0.9rem; margin: 0.5rem 0 1.5rem;">
+                            Manage the identity and display name of the person you are assisting.
+                        </p>
+                        <form id="patient-profile-form" onsubmit="event.preventDefault(); submitPatientProfile();">
+                            <div class="input-group">
+                                <label>Patient Name</label>
+                                <input type="text" id="patient-name-input" name="patient_name" placeholder="e.g., Grandma Mary">
+                            </div>
+
+                            <div class="input-group">
+                                <label>Identity Photo</label>
+                                <div
+                                    style="display: flex; gap: 0.5rem; margin-bottom: 1rem; background: rgba(255,255,255,0.05); padding: 0.3rem; border-radius: 12px;">
+                                    <button type="button" id="patient-tab-camera" onclick="switchPatientMode('camera')"
+                                        class="btn"
+                                        style="flex: 1; padding: 0.6rem; font-size: 0.8rem; background: var(--primary); color: #fff;">Camera</button>
+                                    <button type="button" id="patient-tab-upload" onclick="switchPatientMode('upload')"
+                                        class="btn btn-outline"
+                                        style="flex: 1; padding: 0.6rem; font-size: 0.8rem; border: none;">Upload</button>
+                                </div>
+
+                                <div id="patient-camera-container">
+                                    <div class="cam-box">
+                                        <video id="patient-camera-video" autoplay playsinline></video>
+                                        <div id="patient-cam-fallback" class="camera-fallback" style="display: none;">
+                                            <i class="bi bi-camera-video-off" style="font-size: 1.8rem; color: var(--primary); margin-bottom: 0.4rem;"></i>
+                                            <span style="font-size: 0.8rem;">Camera unavailable. Switch to Upload or save name only.</span>
+                                        </div>
+                                    </div>
+                                    <button type="button" onclick="capturePatientFace()" class="btn btn-outline"
+                                        style="width: 100%; margin-top: 10px; font-size: 0.85rem; padding: 0.7rem;">
+                                        📸 Capture Patient Face
+                                    </button>
+                                </div>
+
+                                <div id="patient-upload-container"
+                                    style="display: none; padding: 1.5rem; border: 2px dashed rgba(255,255,255,0.12); border-radius: 16px; text-align: center;">
+                                    <input type="file" id="patient-file-input" accept="image/*" style="display: none;"
+                                        onchange="handlePatientFile(this)">
+                                    <label for="patient-file-input" style="cursor: pointer;">
+                                        <div style="font-size: 2rem;">📁</div>
+                                        <div id="patient-file-label" style="font-size: 0.9rem; font-weight: 600;">Upload Photo</div>
+                                    </label>
+                                </div>
+
+                                <img id="patient-preview" alt="Patient preview"
+                                    style="display: none; width: 100%; height: 150px; object-fit: cover; border-radius: 12px; margin-top: 1rem; border: 2px solid var(--primary);">
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Save Patient Profile</button>
+                        </form>
+                    </div>
+                </div><!-- /slide 1 -->
+
+                <!-- SLIDE 2 · Recognized Faces -->
+                <div class="carousel-slide">
+                    <div class="glass-card">
+                        <h2>Recognized Faces</h2>
+                        <form id="add-person-form" onsubmit="event.preventDefault(); submitAddPerson();" style="margin: 1.5rem 0;">
+                            <div class="input-group">
+                                <label>Full Name</label>
+                                <input type="text" id="person-name-input" name="name" required placeholder="e.g., John Doe">
+                            </div>
+                            <div class="input-group">
+                                <label>Relationship</label>
+                                <input type="text" id="person-relation-input" name="relation" required placeholder="e.g., Grandson">
+                            </div>
+                            <div class="input-group">
+                                <label>Reference Photo</label>
+                                <div
+                                    style="display: flex; gap: 0.5rem; margin-bottom: 1rem; background: rgba(255,255,255,0.05); padding: 0.3rem; border-radius: 12px;">
+                                    <button type="button" id="person-tab-camera" onclick="switchPersonMode('camera')"
+                                        class="btn"
+                                        style="flex: 1; padding: 0.6rem; font-size: 0.8rem; background: var(--primary); color: #fff;">Camera</button>
+                                    <button type="button" id="person-tab-upload" onclick="switchPersonMode('upload')"
+                                        class="btn btn-outline"
+                                        style="flex: 1; padding: 0.6rem; font-size: 0.8rem; border: none;">Upload</button>
+                                </div>
+
+                                <div id="person-camera-container" style="position: relative; margin-bottom: 1rem;">
+                                    <div class="cam-box">
+                                        <video id="person-camera-video" autoplay playsinline></video>
+                                        <div id="person-cam-fallback" class="camera-fallback" style="display: none;">
+                                            <i class="bi bi-camera-video-off" style="font-size: 1.8rem; color: var(--primary); margin-bottom: 0.4rem;"></i>
+                                            <span style="font-size: 0.8rem;">Camera unavailable. Switch to Upload or add with avatar.</span>
+                                        </div>
+                                    </div>
+                                    <button type="button" onclick="capturePersonFace()" class="btn btn-outline"
+                                        style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.65); font-size: 0.8rem; padding: 0.4rem 1rem; z-index: 3;">
+                                        📸 Capture
+                                    </button>
+                                </div>
+
+                                <div id="person-upload-container"
+                                    style="display: none; text-align: center; padding: 1.5rem; border: 2px dashed rgba(255,255,255,0.12); border-radius: 16px; margin-bottom: 1rem;">
+                                    <input type="file" id="person-file-input" accept="image/*" style="display: none;"
+                                        onchange="handlePersonFile(this)">
+                                    <label for="person-file-input" style="cursor: pointer;">
+                                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">📁</div>
+                                        <div id="person-file-label" style="font-weight: 600; font-size: 0.9rem;">Choose a photo</div>
+                                    </label>
+                                </div>
+
+                                <img id="person-preview" alt="Person preview"
+                                    style="display: none; width: 100%; height: 150px; object-fit: cover; border-radius: 12px; margin-bottom: 1rem; border: 2px solid var(--primary);">
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Add Person</button>
+                        </form>
+
+                        <!-- Collapsible registered users list -->
+                        <button type="button" onclick="togglePeopleList()" id="people-toggle-btn" style="width: 100%; display: flex; justify-content: space-between; align-items: center;
+                           background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+                           border-radius: 12px; padding: 0.75rem 1rem; cursor: pointer; color: inherit;
+                           font-size: 0.95rem; font-weight: 600; margin-top: 0.5rem; transition: background 0.2s;">
+                            <span>👥 View Registered Users
+                                <span id="people-count" style="font-size: 0.8rem; font-weight: 400; color: var(--secondary); margin-left: 0.5rem;">(0)</span>
+                            </span>
+                            <span id="people-toggle-icon" style="font-size: 1.1rem; transition: transform 0.3s;">▼</span>
+                        </button>
+
+                        <div id="people-list-dropdown" style="display: none; margin-top: 0.5rem; max-height: 260px; overflow-y: auto;
+                             border-radius: 12px; border: 1px solid rgba(255,255,255,0.07); padding: 0.5rem;">
+                        </div>
+                    </div>
+                </div><!-- /slide 2 -->
+
+                <!-- SLIDE 3 · Medication Schedule -->
+                <div class="carousel-slide">
+                    <div class="glass-card">
+                        <h2>Medication Schedule</h2>
+                        <form id="med-form" onsubmit="event.preventDefault(); submitMedication();" style="margin: 1.5rem 0;">
+                            <div class="input-group">
+                                <label>Medication Name</label>
+                                <input type="text" id="med-name-input" name="name" required placeholder="e.g., Donepezil">
+                            </div>
+                            <div class="input-group">
+                                <label>Reminder Time</label>
+                                <input type="time" id="med-time-input" name="time" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Instructions</label>
+                                <textarea id="med-inst-input" name="instruction" rows="2"
+                                    placeholder="e.g., Take with water after lunch"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Schedule Medication</button>
+                        </form>
+
+                        <div id="med-list" style="max-height: 240px; overflow-y: auto;"></div>
+                    </div>
+                </div><!-- /slide 3 -->
+
+                <!-- SLIDE 4 · Safe Boundary -->
+                <div class="carousel-slide">
+                    <div class="glass-card">
+                        <h2>Safe Boundary</h2>
+                        <div style="margin: 1.5rem 0;">
+                            <p class="text-dim" style="margin-bottom: 1.5rem;">
+                                Define a safe area for the patient. You will be alerted if they leave this radius.
+                            </p>
+
+                            <div class="input-group">
+                                <label>Center Latitude</label>
+                                <input type="number" id="safe-lat" placeholder="e.g., 40.7128" step="any">
+                            </div>
+                            <div class="input-group">
+                                <label>Center Longitude</label>
+                                <input type="number" id="safe-lng" placeholder="e.g., -74.0060" step="any">
+                            </div>
+                            <div class="input-group">
+                                <label>Radius (meters)</label>
+                                <input type="number" id="safe-radius" value="100">
+                            </div>
+                            <div class="input-group">
+                                <label>Face Recognition Sensitivity (meters)</label>
+                                <input type="number" id="face-threshold" value="2.5" step="0.1">
+                                <p class="text-dim" style="font-size: 0.8rem; margin-top: 0.3rem;">
+                                    How far a person can move before a "Moving Away" notification.
+                                </p>
+                            </div>
+
+                            <div style="display: flex; gap: 1rem;">
+                                <button type="button" onclick="getCurrentLocation()" class="btn btn-outline" style="flex: 1; padding: 0.85rem;">
+                                    Use Current Location
+                                </button>
+                                <button type="button" onclick="saveSafeZone()" class="btn btn-primary" style="flex: 1; padding: 0.85rem;">
+                                    Save Changes
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="zone-status"
+                            style="padding: 1rem; border-radius: 12px; background: rgba(255,255,255,0.05); text-align: center;">
+                            <span id="zone-active-label" style="font-weight: 700; color: var(--secondary);">ZONE INACTIVE</span>
+                        </div>
+                    </div>
+                </div><!-- /slide 4 -->
+
+            </div><!-- /carousel-track -->
+        </div><!-- /carousel-wrapper -->
+
+        <!-- Dot indicators -->
+        <div class="carousel-dots">
+            <div class="carousel-dot active" onclick="carouselGoTo(0)"></div>
+            <div class="carousel-dot" onclick="carouselGoTo(1)"></div>
+            <div class="carousel-dot" onclick="carouselGoTo(2)"></div>
+            <div class="carousel-dot" onclick="carouselGoTo(3)"></div>
+        </div>
+    </div>
+
+    <script src="js/store.js"></script>
+    <script>
+        // ── Carousel logic ──────────────────────────────────────────────
+        const TOTAL_SLIDES = 4;
+        const SLIDE_NAMES = ['Patient Profile', 'Recognized Faces', 'Medication Schedule', 'Safe Boundary'];
+        let currentSlide = 0;
+        let startX = 0, isDragging = false, isMoving = false, dragOffset = 0;
+        const MOVE_THRESHOLD = 5;
+
+        const track = document.getElementById('carousel-track');
+        const dots = document.querySelectorAll('.carousel-dot');
+        const label = document.getElementById('slide-label');
+
+        function carouselGoTo(idx) {
+            currentSlide = Math.max(0, Math.min(idx, TOTAL_SLIDES - 1));
+            track.classList.remove('no-transition');
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+            label.textContent = `${currentSlide + 1} / ${TOTAL_SLIDES} — ${SLIDE_NAMES[currentSlide]}`;
+        }
+
+        function carouselMove(dir) { carouselGoTo(currentSlide + dir); }
+
+        track.addEventListener('mousedown', e => {
+            if (['INPUT', 'TEXTAREA', 'BUTTON', 'LABEL', 'SELECT'].includes(e.target.tagName)) return;
+            isDragging = true;
+            isMoving = false;
+            startX = e.clientX;
+            dragOffset = 0;
+        });
+        track.addEventListener('mousemove', e => {
+            if (!isDragging) return;
+            dragOffset = e.clientX - startX;
+            if (!isMoving && Math.abs(dragOffset) > MOVE_THRESHOLD) {
+                isMoving = true;
+                track.classList.add('no-transition');
+            }
+            if (isMoving) {
+                track.style.transform = `translateX(calc(-${currentSlide * 100}% + ${dragOffset}px))`;
+            }
+        });
+        track.addEventListener('mouseup', () => finishDrag());
+        track.addEventListener('mouseleave', () => { if (isDragging) finishDrag(); });
+
+        track.addEventListener('touchstart', e => {
+            isDragging = true;
+            isMoving = false;
+            startX = e.touches[0].clientX;
+            dragOffset = 0;
+        }, { passive: true });
+        track.addEventListener('touchmove', e => {
+            if (!isDragging) return;
+            dragOffset = e.touches[0].clientX - startX;
+            if (!isMoving && Math.abs(dragOffset) > MOVE_THRESHOLD) {
+                isMoving = true;
+                track.classList.add('no-transition');
+            }
+            if (isMoving) {
+                track.style.transform = `translateX(calc(-${currentSlide * 100}% + ${dragOffset}px))`;
+            }
+        }, { passive: true });
+        track.addEventListener('touchend', () => finishDrag());
+
+        function finishDrag() {
+            if (!isDragging) return;
+            isDragging = false;
+            if (!isMoving) {
+                dragOffset = 0;
+                return;
+            }
+            isMoving = false;
+            track.classList.remove('no-transition');
+            const threshold = track.parentElement.offsetWidth * 0.25;
+            if (dragOffset < -threshold) carouselGoTo(currentSlide + 1);
+            else if (dragOffset > threshold) carouselGoTo(currentSlide - 1);
+            else carouselGoTo(currentSlide);
+            dragOffset = 0;
+        }
+
+        // ── Alert Modal Helper ──────────────────────────────────────────
+        function showCaregiverAlert(type, titleText, message) {
+            const overlay = document.getElementById('caregiver-alert');
+            const card = document.getElementById('caregiver-alert-card');
+            const icon = document.getElementById('caregiver-alert-icon');
+            const title = document.getElementById('caregiver-alert-title');
+            const msg = document.getElementById('caregiver-alert-message');
+            const btn = document.getElementById('caregiver-alert-btn');
+
+            if (type === 'duplicate') {
+                card.style.borderColor = '#ef4444';
+                card.style.boxShadow = '0 0 30px rgba(239,68,68,0.2)';
+                icon.innerText = '⚠️';
+                title.innerText = titleText || 'Already Registered';
+                msg.style.color = '#f87171';
+                btn.style.cssText = 'width:100%; padding:0.9rem; background:rgba(239,68,68,0.1); border:1px solid #ef4444; color:#ef4444;';
+            } else if (type === 'success') {
+                card.style.borderColor = '#10b981';
+                card.style.boxShadow = '0 0 30px rgba(16,185,129,0.2)';
+                icon.innerText = '✅';
+                title.innerText = titleText || 'Saved!';
+                msg.style.color = '#34d399';
+                btn.style.cssText = 'width:100%; padding:0.9rem; background:rgba(16,185,129,0.1); border:1px solid #10b981; color:#10b981;';
+            } else {
+                card.style.borderColor = 'var(--primary)';
+                card.style.boxShadow = '';
+                icon.innerText = '❌';
+                title.innerText = titleText || 'Error';
+                msg.style.color = 'var(--text-dim)';
+                btn.style.cssText = 'width:100%; padding:0.9rem; background:rgba(99,102,241,0.15); border:1px solid var(--primary); color:#fff;';
+            }
+
+            btn.onclick = () => { overlay.style.display = 'none'; };
+            msg.innerText = message;
+            overlay.style.display = 'flex';
+        }
+
+        // ── Patient Profile Logic ───────────────────────────────────────
+        const patientVideo = document.getElementById('patient-camera-video');
+        const patientCameraContainer = document.getElementById('patient-camera-container');
+        const patientUploadContainer = document.getElementById('patient-upload-container');
+        const patientTabCamera = document.getElementById('patient-tab-camera');
+        const patientTabUpload = document.getElementById('patient-tab-upload');
+        const patientPreview = document.getElementById('patient-preview');
+        const patientCamFallback = document.getElementById('patient-cam-fallback');
+        let pendingPatientPhoto = '';
+
+        async function setupPatientCamera() {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                patientCamFallback.style.display = 'flex';
+                return;
+            }
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                patientVideo.srcObject = stream;
+                patientCamFallback.style.display = 'none';
+            } catch (err) {
+                patientCamFallback.style.display = 'flex';
+            }
+        }
+
+        function switchPatientMode(mode) {
+            if (mode === 'camera') {
+                patientCameraContainer.style.display = 'block';
+                patientUploadContainer.style.display = 'none';
+                patientTabCamera.style.background = 'var(--primary)';
+                patientTabUpload.style.background = 'transparent';
+                setupPatientCamera();
+            } else {
+                patientCameraContainer.style.display = 'none';
+                patientUploadContainer.style.display = 'block';
+                patientTabUpload.style.background = 'var(--primary)';
+                patientTabCamera.style.background = 'transparent';
+                if (patientVideo.srcObject) {
+                    patientVideo.srcObject.getTracks().forEach(track => track.stop());
+                }
+            }
+        }
+
+        function handlePatientFile(input) {
+            const file = input.files[0];
+            if (file) {
+                document.getElementById('patient-file-label').innerText = file.name;
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    pendingPatientPhoto = e.target.result;
+                    patientPreview.src = e.target.result;
+                    patientPreview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function capturePatientFace() {
+            if (!patientVideo.videoWidth) {
+                showCaregiverAlert('error', 'Camera Unavailable', 'No camera stream active. Please switch to Upload or save the patient name.');
+                return;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = patientVideo.videoWidth;
+            canvas.height = patientVideo.videoHeight;
+            const ctx = canvas.getContext('2d');
+            ctx.translate(canvas.width, 0); ctx.scale(-1, 1);
+            ctx.drawImage(patientVideo, 0, 0);
+            pendingPatientPhoto = canvas.toDataURL('image/jpeg', 0.8);
+            patientPreview.src = pendingPatientPhoto;
+            patientPreview.style.display = 'block';
+        }
+
+        function submitPatientProfile() {
+            const nameVal = document.getElementById('patient-name-input').value.trim();
+            if (!nameVal && !pendingPatientPhoto) {
+                showCaregiverAlert('error', 'Missing Details', 'Please enter a patient name or provide a photo.');
+                return;
+            }
+            MemoryStore.updateState(s => {
+                if (nameVal) s.patient.name = nameVal;
+                if (pendingPatientPhoto) s.patient.photo = pendingPatientPhoto;
+                return s;
+            });
+            showCaregiverAlert('success', 'Profile Saved!', 'Patient profile updated successfully.');
+        }
+
+        // ── Recognized Faces Logic ──────────────────────────────────────
+        const personVideo = document.getElementById('person-camera-video');
+        const personCameraContainer = document.getElementById('person-camera-container');
+        const personUploadContainer = document.getElementById('person-upload-container');
+        const personTabCamera = document.getElementById('person-tab-camera');
+        const personTabUpload = document.getElementById('person-tab-upload');
+        const personPreview = document.getElementById('person-preview');
+        const personCamFallback = document.getElementById('person-cam-fallback');
+        let pendingPersonPhoto = '';
+
+        async function setupPersonCamera() {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                personCamFallback.style.display = 'flex';
+                return;
+            }
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                personVideo.srcObject = stream;
+                personCamFallback.style.display = 'none';
+            } catch (err) {
+                personCamFallback.style.display = 'flex';
+            }
+        }
+
+        function switchPersonMode(mode) {
+            if (mode === 'camera') {
+                personCameraContainer.style.display = 'block';
+                personUploadContainer.style.display = 'none';
+                personTabCamera.style.background = 'var(--primary)';
+                personTabUpload.style.background = 'transparent';
+                setupPersonCamera();
+            } else {
+                personCameraContainer.style.display = 'none';
+                personUploadContainer.style.display = 'block';
+                personTabUpload.style.background = 'var(--primary)';
+                personTabCamera.style.background = 'transparent';
+                if (personVideo.srcObject) {
+                    personVideo.srcObject.getTracks().forEach(track => track.stop());
+                }
+            }
+        }
+
+        function handlePersonFile(input) {
+            const file = input.files[0];
+            if (file) {
+                document.getElementById('person-file-label').innerText = file.name;
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    pendingPersonPhoto = e.target.result;
+                    personPreview.src = e.target.result;
+                    personPreview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function capturePersonFace() {
+            if (!personVideo.videoWidth) {
+                showCaregiverAlert('error', 'Camera Unavailable', 'No camera stream active. You can upload a photo or submit with an initials avatar.');
+                return;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = personVideo.videoWidth;
+            canvas.height = personVideo.videoHeight;
+            const ctx = canvas.getContext('2d');
+            ctx.translate(canvas.width, 0); ctx.scale(-1, 1);
+            ctx.drawImage(personVideo, 0, 0);
+            pendingPersonPhoto = canvas.toDataURL('image/jpeg', 0.8);
+            personPreview.src = pendingPersonPhoto;
+            personPreview.style.display = 'block';
+        }
+
+        function togglePeopleList() {
+            const dropdown = document.getElementById('people-list-dropdown');
+            const icon = document.getElementById('people-toggle-icon');
+            const isOpen = dropdown.style.display !== 'none';
+            dropdown.style.display = isOpen ? 'none' : 'block';
+            icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+        }
+
+        function renderPeopleList() {
+            const state = MemoryStore.getState();
+            const container = document.getElementById('people-list-dropdown');
+            const countEl = document.getElementById('people-count');
+            countEl.textContent = `(${state.people.length})`;
+
+            if (!state.people.length) {
+                container.innerHTML = '<p class="text-dim" style="text-align:center; padding:1rem; font-size:0.9rem;">No registered users yet.</p>';
+                return;
+            }
+
+            container.innerHTML = '';
+            state.people.forEach(person => {
+                const initials = person.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+                const item = document.createElement('div');
+                item.className = 'list-item';
+                item.innerHTML = `
+                    <div style="display:flex; align-items:center; gap:0.75rem; min-width:0;">
+                        <div class="avatar-badge">
+                            ${person.photo ? `<img src="${person.photo}" alt="${person.name}">` : initials}
+                        </div>
+                        <div style="min-width:0;">
+                            <div style="font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${person.name}</div>
+                            <div class="text-dim" style="font-size:0.85rem;">${person.relation}</div>
+                        </div>
+                    </div>
+                    <button type="button" class="icon-del-btn" title="Remove person" onclick="deletePerson(${person.id})">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function submitAddPerson() {
+            const nameVal = document.getElementById('person-name-input').value.trim();
+            const relationVal = document.getElementById('person-relation-input').value.trim();
+
+            if (!nameVal || !relationVal) {
+                showCaregiverAlert('error', 'Missing Fields', 'Please fill in both Full Name and Relationship.');
+                return;
+            }
+
+            const state = MemoryStore.getState();
+            if (state.people.some(p => p.name.toLowerCase() === nameVal.toLowerCase())) {
+                showCaregiverAlert('duplicate', 'Already Registered', `"${nameVal}" is already in Recognized Faces.`);
+                return;
+            }
+
+            MemoryStore.updateState(s => {
+                s.people.push({
+                    id: Date.now(),
+                    name: nameVal,
+                    relation: relationVal,
+                    photo: pendingPersonPhoto
+                });
+                return s;
+            });
+
+            document.getElementById('add-person-form').reset();
+            pendingPersonPhoto = '';
+            personPreview.style.display = 'none';
+            document.getElementById('person-file-label').innerText = 'Choose a photo';
+            renderPeopleList();
+            showCaregiverAlert('success', 'Person Added!', `${nameVal} (${relationVal}) has been added to Recognized Faces.`);
+        }
+
+        function deletePerson(id) {
+            MemoryStore.updateState(s => {
+                s.people = s.people.filter(p => p.id !== id);
+                return s;
+            });
+            renderPeopleList();
+        }
+
+        // ── Medication Schedule Logic ───────────────────────────────────
+        function renderMedList() {
+            const state = MemoryStore.getState();
+            const list = document.getElementById('med-list');
+            if (!state.medications.length) {
+                list.innerHTML = '<p class="text-dim" style="text-align:center; padding:1rem; font-size:0.9rem;">No medications scheduled yet.</p>';
+                return;
+            }
+
+            list.innerHTML = '';
+            state.medications.forEach(med => {
+                const item = document.createElement('div');
+                item.className = 'list-item';
+                item.innerHTML = `
+                    <div style="min-width:0; flex:1;">
+                        <div style="font-weight: 600;">${med.name}</div>
+                        <div style="color: var(--secondary); font-size: 0.9rem; font-weight: 700;">${med.time}</div>
+                        <div class="text-dim" style="font-size: 0.8rem; margin-top:0.2rem;">${med.instruction || ''}</div>
+                    </div>
+                    <button type="button" class="icon-del-btn" title="Remove medication" onclick="deleteMedication(${med.id})">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function submitMedication() {
+            const name = document.getElementById('med-name-input').value.trim();
+            const time = document.getElementById('med-time-input').value;
+            const instruction = document.getElementById('med-inst-input').value.trim();
+
+            if (!name || !time) {
+                showCaregiverAlert('error', 'Missing Fields', 'Please enter medication name and reminder time.');
+                return;
+            }
+
+            MemoryStore.updateState(s => {
+                s.medications.push({
+                    id: Date.now(),
+                    name,
+                    time,
+                    instruction: instruction || 'Take as prescribed'
+                });
+                return s;
+            });
+
+            document.getElementById('med-form').reset();
+            renderMedList();
+            showCaregiverAlert('success', 'Medication Scheduled!', `${name} reminder set for ${time}.`);
+        }
+
+        function deleteMedication(id) {
+            MemoryStore.updateState(s => {
+                s.medications = s.medications.filter(m => m.id !== id);
+                return s;
+            });
+            renderMedList();
+        }
+
+        // ── Safe Boundary Logic ─────────────────────────────────────────
+        function loadSafeZone() {
+            const { safeZone } = MemoryStore.getState();
+            if (safeZone) {
+                document.getElementById('safe-lat').value = safeZone.lat;
+                document.getElementById('safe-lng').value = safeZone.lng;
+                document.getElementById('safe-radius').value = safeZone.radius;
+                document.getElementById('face-threshold').value = safeZone.face_threshold || 2.5;
+                updateZoneBadge(safeZone.active);
+            }
+        }
+
+        function updateZoneBadge(active) {
+            const lbl = document.getElementById('zone-active-label');
+            if (active) {
+                lbl.innerText = 'ZONE ACTIVE';
+                lbl.style.color = '#10b981';
+            } else {
+                lbl.innerText = 'ZONE INACTIVE';
+                lbl.style.color = 'var(--secondary)';
+            }
+        }
+
+        function getCurrentLocation() {
+            if (!navigator.geolocation) {
+                document.getElementById('safe-lat').value = '40.712800';
+                document.getElementById('safe-lng').value = '-74.006000';
+                showCaregiverAlert('error', 'GPS Unavailable', 'Browser geolocation unavailable; populated sample coordinates.');
+                return;
+            }
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    document.getElementById('safe-lat').value = position.coords.latitude.toFixed(6);
+                    document.getElementById('safe-lng').value = position.coords.longitude.toFixed(6);
+                },
+                () => {
+                    document.getElementById('safe-lat').value = '40.712800';
+                    document.getElementById('safe-lng').value = '-74.006000';
+                    showCaregiverAlert('error', 'Location Permission Denied', 'Populated sample coordinates so you can continue testing.');
+                }
+            );
+        }
+
+        function saveSafeZone() {
+            const lat = parseFloat(document.getElementById('safe-lat').value);
+            const lng = parseFloat(document.getElementById('safe-lng').value);
+            const radius = parseInt(document.getElementById('safe-radius').value, 10);
+            const face_threshold = parseFloat(document.getElementById('face-threshold').value);
+
+            if (isNaN(lat) || isNaN(lng) || isNaN(radius) || isNaN(face_threshold)) {
+                showCaregiverAlert('error', 'Invalid Coordinates', 'Please enter valid latitude, longitude, radius, and sensitivity.');
+                return;
+            }
+
+            MemoryStore.updateState(s => {
+                s.safeZone = { lat, lng, radius, face_threshold, active: true };
+                return s;
+            });
+
+            updateZoneBadge(true);
+            showCaregiverAlert('success', 'Boundary Updated!', `Safe zone active with ${radius}m radius.`);
+        }
+
+        // ── Initialization ──────────────────────────────────────────────
+        document.addEventListener('DOMContentLoaded', () => {
+            const state = MemoryStore.getState();
+            document.getElementById('caregiver-greeting').textContent = `Hello, ${state.currentUser.username}`;
+            document.getElementById('patient-name-input').value = state.patient.name || '';
+            if (state.patient.photo) {
+                patientPreview.src = state.patient.photo;
+                patientPreview.style.display = 'block';
+            }
+
+            document.getElementById('logout-btn').addEventListener('click', (e) => {
+                e.preventDefault();
+                MemoryStore.updateState(s => { s.currentUser.loggedIn = false; return s; });
+                window.location.href = 'login.html';
+            });
+
+            renderPeopleList();
+            renderMedList();
+            loadSafeZone();
+            setupPersonCamera();
+            setupPatientCamera();
+            carouselGoTo(0);
+        });
+    </script>
+</body>
+
+</html>

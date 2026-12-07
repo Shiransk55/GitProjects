@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Hub | MemoryAI</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --hud-glow: rgba(99, 102, 241, 0.4);
+            --danger-glow: rgba(239, 68, 68, 0.4);
+            --turbo-glow: #10b981;
+        }
+
+        /* Turbo Pulse Animation */
+        .turbo-pulse {
+            width: 8px;
+            height: 8px;
+            background: var(--turbo-glow);
+            border-radius: 50%;
+            display: inline-block;
+            margin-left: 10px;
+            opacity: 0;
+            box-shadow: 0 0 10px var(--turbo-glow);
+        }
+
+        .pulse-active {
+            animation: turbo-flash 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes turbo-flash {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(3);
+                opacity: 0;
+            }
+        }
+
+        body {
+            overflow: hidden;
+            background: #020617;
+        }
+
+        .patient-container {
+            height: 100vh;
+            width: 100vw;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        /* HUD Camera View */
+        .camera-viewport {
+            position: relative;
+            background: #000;
+            border-radius: 32px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #camera-preview {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1);
+            opacity: 0.85;
+            transition: opacity 0.5s ease;
+        }
+
+        .hud-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            border: 2px solid var(--glass-border);
+            border-radius: 32px;
+            background: radial-gradient(circle at center, transparent 40%, rgba(0, 0, 0, 0.45) 100%);
+            box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.5);
+            z-index: 3;
+        }
+
+        /* Scanning Brackets */
+        .scan-bracket {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--primary);
+            opacity: 0.65;
+        }
+
+        .top-left {
+            top: 32px;
+            left: 32px;
+            border-right: none;
+            border-bottom: none;
+            border-radius: 8px 0 0 0;
+        }
+
+        .top-right {
+            top: 32px;
+            right: 32px;
+            border-left: none;
+            border-bottom: none;
+            border-radius: 0 8px 0 0;
+        }
+
+        .bottom-left {
+            bottom: 32px;
+            left: 32px;
+            border-right: none;
+            border-top: none;
+            border-radius: 0 0 0 8px;
+        }
+
+        .bottom-right {
+            bottom: 32px;
+            right: 32px;
+            border-left: none;
+            border-top: none;
+            border-radius: 0 0 8px 0;
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            padding: 0.6rem 1.2rem;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid var(--primary);
+            border-radius: 100px;
+            backdrop-filter: blur(12px);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            z-index: 10;
+            font-size: 0.88rem;
+        }
+
+        .announcement-overlay {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 85%;
+            max-width: 340px;
+            background: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1rem 1.25rem;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .large-text {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(to bottom, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .side-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-height: calc(100vh - 3rem);
+            overflow-y: auto;
+        }
+
+        .schedule-card {
+            flex: 1;
+            min-height: 220px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .med-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 1rem 1.1rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .sim-btn {
+            padding: 0.45rem 0.7rem;
+            font-size: 0.76rem;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .sim-btn:hover {
+            background: rgba(99, 102, 241, 0.2);
+            border-color: var(--primary);
+        }
+
+        #med-alert {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.95);
+            z-index: 1000;
+            display: none;
+            padding: 2rem;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #location-alert {
+            position: fixed;
+            inset: 0;
+            background: rgba(127, 29, 29, 0.95);
+            z-index: 2000;
+            display: none;
+            padding: 2rem;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            animation: pulse-red 2s infinite;
+        }
+
+        @keyframes pulse-red {
+            0% { background: rgba(127, 29, 29, 0.95); }
+            50% { background: rgba(239, 68, 68, 0.98); }
+            100% { background: rgba(127, 29, 29, 0.95); }
+        }
+
+        /* ── Responsive Layout ── */
+        @media (max-width: 900px) {
+            body {
+                overflow-y: auto !important;
+            }
+            .patient-container {
+                display: flex;
+                flex-direction: column;
+                height: auto;
+                min-height: 100vh;
+                padding: 1rem;
+            }
+            .camera-viewport {
+                height: 55vh;
+                min-height: 400px;
+                flex-shrink: 0;
+            }
+            .side-panel {
+                max-height: none;
+            }
+            .schedule-card {
+                min-height: 260px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="patient-container">
+        <!-- Main HUD Area -->
+        <main class="camera-viewport">
+            <video id="camera-preview" autoplay playsinline></video>
+
+            <div id="hud-camera-fallback" class="camera-fallback" style="display: none;">
+                <i class="bi bi-eye" style="font-size: 3rem; color: var(--primary); margin-bottom: 0.75rem;"></i>
+                <h3 style="color: #fff; margin-bottom: 0.35rem;">HUD Demo Viewport</h3>
+                <p style="font-size: 0.9rem; max-width: 340px;">
+                    Camera access is unavailable or disabled. Use the <strong>UI Demo Simulator</strong> controls in the sidebar to preview face recognition &amp; alert states.
+                </p>
+            </div>
+
+            <div class="hud-overlay">
+                <div class="scan-bracket top-left"></div>
+                <div class="scan-bracket top-right"></div>
+                <div class="scan-bracket bottom-left"></div>
+                <div class="scan-bracket bottom-right"></div>
+            </div>
+
+            <div class="status-badge">
+                <div class="pulse"></div>
+                <span>GUARDIAN ACTIVE</span>
+            </div>
+
+            <div id="announcement-box" class="announcement-overlay">
+                <div id="start-screen">
+                    <h1 id="patient-greeting" style="margin-bottom: 0.75rem; font-size: 1.25rem; line-height: 1.2;">Good Day, Grandma Mary!</h1>
+                    <button onclick="activateAI()" class="btn btn-primary"
+                        style="padding: 0.65rem 1rem; font-size: 0.95rem; width: 100%;">
+                        Start Assistant
+                    </button>
+                </div>
+
+                <div id="recognition-info" style="display: none; text-align: center;">
+                    <div class="text-dim"
+                        style="text-transform: uppercase; letter-spacing: 1px; font-size: 0.7rem; margin-bottom: 0.15rem;">
+                        Detected
+                    </div>
+                    <div id="detect-msg" class="large-text" style="font-size: 1.4rem; line-height: 1.15;">HOME</div>
+                    <div id="detect-rel"
+                        style="font-size: 0.88rem; color: var(--secondary); font-weight: 600; margin-bottom: 0.15rem;">
+                        Safe Zone
+                    </div>
+                    <div id="detect-dist"
+                        style="font-size: 1.25rem; font-weight: 800; margin: 0.25rem 0; display: flex; align-items: center; justify-content: center;">
+                        <span id="detect-dist-value">0.0m</span>
+                        <div id="turbo-pulse" class="turbo-pulse"></div>
+                    </div>
+                    <div id="hud-status-display" style="font-size: 0.72rem; margin-top: 2px; opacity: 0.85;">
+                        GPS Safe Zone Monitor Ready
+                    </div>
+
+                    <button onclick="deactivateAI()" class="btn btn-outline"
+                        style="border-color: rgba(239, 68, 68, 0.4); color: #ef4444; width: 100%; padding: 0.45rem; font-size: 0.82rem; margin-top: 0.6rem;">
+                        Stop
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Sidebar Actions & Schedule -->
+        <aside class="side-panel">
+            <div class="glass-card" style="padding: 1.4rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.9rem;">
+                    <h3 style="color: var(--text-dim);">Live Status</h3>
+                    <a href="index.html" class="btn btn-outline"
+                        style="padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: 8px;">← Back</a>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
+                    <div id="time-display" style="font-size: 2.35rem; font-weight: 800;">12:00</div>
+                    <div style="text-align: right;">
+                        <div id="status-text" style="color: var(--secondary); font-weight: 700;">ALL CLEAR</div>
+                        <div id="sidebar-distance-display" class="text-dim"
+                            style="font-size: 0.75rem; color: var(--primary); margin-top: 0.2rem;">SafeZone Dist: 12.4m (Safe)</div>
+                        <button onclick="syncHomeLocation()" id="sync-home-btn"
+                            style="display: block; margin-top: 8px; padding: 6px 10px; font-size: 0.74rem; border-radius: 8px; background: rgba(99, 102, 241, 0.2); border: 1px solid var(--primary); color: white; cursor: pointer; width: 100%;">
+                            I Am at Home Now (Sync GPS)
+                        </button>
+                        <div id="rec-dist-sidebar" class="text-dim"
+                            style="font-size: 0.72rem; color: var(--primary); margin-top: 0.25rem;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive UI/UX Demo Controls for GitHub Pages -->
+            <div class="glass-card" style="padding: 1.15rem;">
+                <div style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim); margin-bottom: 0.65rem; font-weight: 600;">
+                    <i class="bi bi-sliders"></i> UI Demo Simulator
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+                    <button type="button" class="sim-btn" onclick="simulateFamiliarFace()">
+                        <i class="bi bi-person-check"></i> Familiar Face
+                    </button>
+                    <button type="button" class="sim-btn" onclick="simulateMovingAway()">
+                        <i class="bi bi-arrows-expand"></i> Moving Away
+                    </button>
+                    <button type="button" class="sim-btn" onclick="simulateVisitor()">
+                        <i class="bi bi-person-exclamation"></i> Unknown Visitor
+                    </button>
+                    <button type="button" class="sim-btn" onclick="previewMedAlert()">
+                        <i class="bi bi-heart-pulse"></i> Med Alert
+                    </button>
+                    <button type="button" class="sim-btn" onclick="triggerLocationAlert()">
+                        <i class="bi bi-exclamation-octagon"></i> Out-of-Bounds
+                    </button>
+                </div>
+            </div>
+
+            <div class="glass-card schedule-card" style="padding: 1.4rem;">
+                <h2 style="margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.75rem; font-size: 1.35rem;">
+                    <span style="font-size: 1.35rem;"><i class="bi bi-calendar"></i></span> Daily Schedule
+                </h2>
+                <div id="schedule-list"></div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Full Screen Medication Alert -->
+    <div id="med-alert">
+        <div class="glass-card"
+            style="padding: 3rem; text-align: center; max-width: 560px; width: 100%; border-color: var(--primary);">
+            <div style="font-size: 4.5rem; margin-bottom: 1.5rem; color: var(--primary);"><i class="bi bi-heart-pulse"></i></div>
+            <h2 style="font-size: 2.4rem; margin-bottom: 0.75rem;">Time for Medication</h2>
+            <h1 id="med-name" class="large-text" style="margin-bottom: 0.75rem;">Medication Name</h1>
+            <p id="med-inst" style="font-size: 1.3rem; color: var(--text-dim); margin-bottom: 2.5rem;">Instructions go here.</p>
+            <button onclick="dismissMed()" class="btn btn-primary"
+                style="padding: 1.25rem 2.5rem; font-size: 1.25rem; width: 100%;">I have taken it</button>
+        </div>
+    </div>
+
+    <!-- Full Screen Location Alert -->
+    <div id="location-alert">
+        <div class="glass-card" style="padding: 3rem; border-color: #fff; max-width: 720px; width: 100%;">
+            <div style="font-size: 5rem; margin-bottom: 1.5rem;"><i class="bi bi-person-walking"></i> <i class="bi bi-exclamation-octagon"></i></div>
+            <div style="font-size: 2.75rem; font-weight: 800; color: #fff; margin-bottom: 1.25rem;">PLEASE STOP</div>
+            <p style="font-size: 1.65rem; color: #fff; line-height: 1.4; margin-bottom: 2.5rem;">
+                You have moved too far from home. Please stay where you are, a caregiver has been notified.
+            </p>
+            <button onclick="dismissLocation()" class="btn btn-outline"
+                style="font-size: 1.25rem; padding: 1.25rem 2.5rem; border-color: #fff;">I am heading back</button>
+        </div>
+    </div>
+
+    <script src="js/store.js"></script>
+    <script>
+        const video = document.getElementById('camera-preview');
+        const hudFallback = document.getElementById('hud-camera-fallback');
+        const announcement = document.getElementById('detect-msg');
+        const relation = document.getElementById('detect-rel');
+        const synth = window.speechSynthesis;
+
+        let isAIActive = false;
+        let simPersonIdx = 0;
+        let alertedMeds = new Set();
+        let isOutOfBounds = false;
+
+        // Time display
+        function updateTime() {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const display = document.getElementById('time-display');
+            if (display) display.innerText = timeStr;
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // Camera setup
+        async function setupCamera() {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                hudFallback.style.display = 'flex';
+                return;
+            }
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                video.srcObject = stream;
+                hudFallback.style.display = 'none';
+            } catch (err) {
+                console.warn('Camera unavailable:', err);
+                hudFallback.style.display = 'flex';
+            }
+        }
+
+        // Voice Feedback
+        function speak(text, priority = false) {
+            if (!synth) return;
+            if (priority) {
+                synth.cancel();
+            } else if (synth.speaking) {
+                return;
+            }
+            const utter = new SpeechSynthesisUtterance(text);
+            const voices = synth.getVoices();
+            const femaleVoice = voices.find(v =>
+                v.name.includes('Female') ||
+                v.name.includes('Samantha') ||
+                v.name.includes('Victoria') ||
+                v.name.includes('Google US English') ||
+                v.name.includes('Microsoft Zira')
+            );
+            if (femaleVoice) utter.voice = femaleVoice;
+            utter.rate = 0.88;
+            utter.pitch = 1.08;
+            synth.speak(utter);
+        }
+
+        function activateAI() {
+            const { patient } = MemoryStore.getState();
+            isAIActive = true;
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('recognition-info').style.display = 'block';
+            announcement.innerText = 'HOME';
+            relation.innerText = 'Safe Zone Active';
+            speak(`Guardian AI activated. I am now watching to assist you, ${patient.name || 'Friend'}.`, true);
+        }
+
+        function deactivateAI() {
+            isAIActive = false;
+            document.getElementById('start-screen').style.display = 'block';
+            document.getElementById('recognition-info').style.display = 'none';
+            document.getElementById('rec-dist-sidebar').innerText = '';
+            speak('Guardian AI standing by.', true);
+        }
+
+        function ensureAssistantOpen() {
+            if (!isAIActive) {
+                isAIActive = true;
+                document.getElementById('start-screen').style.display = 'none';
+                document.getElementById('recognition-info').style.display = 'block';
+            }
+        }
+
+        function triggerTurboPulse() {
+            const pulse = document.getElementById('turbo-pulse');
+            if (pulse) {
+                pulse.classList.remove('pulse-active');
+                void pulse.offsetWidth;
+                pulse.classList.add('pulse-active');
+            }
+        }
+
+        // Demo Simulators
+        function simulateFamiliarFace() {
+            ensureAssistantOpen();
+            const { people } = MemoryStore.getState();
+            const person = people.length
+                ? people[simPersonIdx % people.length]
+                : { name: 'John Doe', relation: 'Grandson' };
+            simPersonIdx++;
+
+            announcement.innerText = person.name;
+            relation.innerText = person.relation;
+            document.getElementById('rec-dist-sidebar').innerText = 'Est. Proximity: 1.20m';
+            triggerTurboPulse();
+            speak(`That is ${person.name}, your ${person.relation}.`, true);
+        }
+
+        function simulateMovingAway() {
+            ensureAssistantOpen();
+            const { safeZone } = MemoryStore.getState();
+            const threshold = (safeZone && safeZone.face_threshold) ? safeZone.face_threshold : 2.5;
+            announcement.innerText = 'Moving Away';
+            relation.innerText = 'Check settings if too sensitive';
+            document.getElementById('rec-dist-sidebar').innerText = `Est. Proximity: ${(threshold + 0.8).toFixed(2)}m`;
+            triggerTurboPulse();
+            speak('The person is getting further away. I am continuing to assist.', true);
+        }
+
+        function simulateVisitor() {
+            ensureAssistantOpen();
+            announcement.innerText = 'Visitor';
+            relation.innerText = 'Checking Identity';
+            document.getElementById('rec-dist-sidebar').innerText = 'Est. Proximity: 1.65m';
+            triggerTurboPulse();
+            speak('A visitor is present. Please be careful.', true);
+        }
+
+        // Schedule rendering & check
+        function renderSchedule() {
+            const { medications } = MemoryStore.getState();
+            const list = document.getElementById('schedule-list');
+            list.innerHTML = '';
+
+            if (!medications.length) {
+                list.innerHTML = '<p class="text-dim" style="text-align:center; padding:1rem;">No medications scheduled.</p>';
+                return;
+            }
+
+            medications.forEach(med => {
+                const item = document.createElement('div');
+                item.className = 'med-item';
+                item.innerHTML = `
+                    <div>
+                        <div style="font-size:1.1rem; font-weight:700;">${med.name}</div>
+                        <div class="text-dim" style="font-size:0.88rem;">${med.instruction || ''}</div>
+                    </div>
+                    <div style="color:var(--primary); font-weight:800; font-size:1.05rem;">${med.time}</div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function checkSchedule() {
+            const { medications } = MemoryStore.getState();
+            const now = new Date();
+            const currentTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+            medications.forEach(med => {
+                let medTime = med.time || '';
+                if (medTime.length === 4) medTime = '0' + medTime;
+
+                if (medTime === currentTime && !alertedMeds.has(med.id)) {
+                    showMedAlert(med);
+                    alertedMeds.add(med.id);
+                } else if (medTime !== currentTime && alertedMeds.has(med.id)) {
+                    alertedMeds.delete(med.id);
+                }
+            });
+        }
+
+        function previewMedAlert() {
+            const { medications } = MemoryStore.getState();
+            const sample = medications[0] || {
+                name: 'Donepezil (10mg)',
+                instruction: 'Take with a full glass of water after breakfast'
+            };
+            showMedAlert(sample);
+        }
+
+        function showMedAlert(med) {
+            document.getElementById('med-name').innerText = med.name;
+            document.getElementById('med-inst').innerText = med.instruction || '';
+            document.getElementById('med-alert').style.display = 'flex';
+            speak(`TIME FOR MEDICINE. It is time for ${med.name}. ${med.instruction || ''}`, true);
+        }
+
+        function dismissMed() {
+            document.getElementById('med-alert').style.display = 'none';
+        }
+
+        // Safe Zone & GPS Monitoring
+        function calculateDistance(lat1, lon1, lat2, lon2) {
+            const R = 6371e3;
+            const φ1 = lat1 * Math.PI / 180;
+            const φ2 = lat2 * Math.PI / 180;
+            const Δφ = (lat2 - lat1) * Math.PI / 180;
+            const Δλ = (lon2 - lon1) * Math.PI / 180;
+            const a = Math.sin(Δφ / 2) ** 2 + Math.cos(φ1) * Math.cos(φ2) * Math.sin(Δλ / 2) ** 2;
+            return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+        }
+
+        function watchLocation() {
+            const { safeZone } = MemoryStore.getState();
+            const radius = safeZone ? safeZone.radius : 100;
+
+            if (!navigator.geolocation) {
+                updateHudGpsDisplay(12.4, radius, safeZone.lat, safeZone.lng, 15);
+                return;
+            }
+
+            navigator.geolocation.watchPosition(
+                (pos) => {
+                    window.currentPos = pos.coords;
+                    const currentZone = MemoryStore.getState().safeZone;
+                    const dist = calculateDistance(
+                        pos.coords.latitude,
+                        pos.coords.longitude,
+                        currentZone.lat,
+                        currentZone.lng
+                    );
+                    updateHudGpsDisplay(dist, currentZone.radius, pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy || 15);
+                },
+                () => {
+                    updateHudGpsDisplay(12.4, radius, safeZone.lat, safeZone.lng, 15);
+                },
+                { enableHighAccuracy: true, timeout: 8000, maximumAge: 5000 }
+            );
+        }
+
+        function updateHudGpsDisplay(dist, radius, lat, lng, accuracy) {
+            const hudDistValue = document.getElementById('detect-dist-value');
+            const hudStatus = document.getElementById('hud-status-display');
+            const sidebarDist = document.getElementById('sidebar-distance-display');
+            const statusText = document.getElementById('status-text');
+
+            if (hudDistValue) {
+                hudDistValue.innerHTML = `${dist.toFixed(1)}m <span style="font-size:0.8rem; opacity:0.55;">±${accuracy.toFixed(0)}m</span>`;
+            }
+            if (hudStatus) {
+                hudStatus.innerHTML = `Safe Radius: ${radius}m<br><span style="opacity:0.65;">[${Number(lat).toFixed(4)}, ${Number(lng).toFixed(4)}]</span>`;
+            }
+
+            if (dist > radius) {
+                if (sidebarDist) sidebarDist.innerText = `SafeZone Dist: ${dist.toFixed(1)}m (Out of bounds)`;
+                if (statusText) {
+                    statusText.innerText = 'OUT OF BOUNDS';
+                    statusText.style.color = '#ef4444';
+                }
+            } else {
+                const remaining = (radius - dist).toFixed(1);
+                if (sidebarDist) sidebarDist.innerText = `SafeZone Dist: ${dist.toFixed(1)}m (Safe by ${remaining}m)`;
+                if (statusText) {
+                    statusText.innerText = 'ALL CLEAR';
+                    statusText.style.color = 'var(--secondary)';
+                }
+            }
+            triggerTurboPulse();
+        }
+
+        function syncHomeLocation() {
+            if (!window.currentPos) {
+                const { safeZone } = MemoryStore.getState();
+                updateHudGpsDisplay(0.0, safeZone.radius, safeZone.lat, safeZone.lng, 10);
+                speak('Home location synced.', true);
+                return;
+            }
+            MemoryStore.updateState(s => {
+                s.safeZone.lat = window.currentPos.latitude;
+                s.safeZone.lng = window.currentPos.longitude;
+                s.safeZone.active = true;
+                return s;
+            });
+            updateHudGpsDisplay(0.0, MemoryStore.getState().safeZone.radius, window.currentPos.latitude, window.currentPos.longitude, window.currentPos.accuracy || 10);
+            speak('Home Location Synced Successfully!', true);
+        }
+
+        function triggerLocationAlert() {
+            isOutOfBounds = true;
+            document.getElementById('status-text').innerText = 'OUT OF BOUNDS';
+            document.getElementById('status-text').style.color = '#ef4444';
+            document.getElementById('location-alert').style.display = 'flex';
+            speak('Please stop. You have moved too far from home. A caregiver has been notified. Please stay where you are.', true);
+        }
+
+        function dismissLocation() {
+            isOutOfBounds = false;
+            document.getElementById('status-text').innerText = 'ALL CLEAR';
+            document.getElementById('status-text').style.color = 'var(--secondary)';
+            document.getElementById('location-alert').style.display = 'none';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const { patient } = MemoryStore.getState();
+            document.getElementById('patient-greeting').innerText = `Good Day, ${patient.name || 'Friend'}!`;
+
+            setupCamera();
+            renderSchedule();
+            watchLocation();
+            setInterval(checkSchedule, 1000);
+        });
+    </script>
+</body>
+
+</html>
