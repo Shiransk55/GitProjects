@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Career Portal</title>
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div id="demoBarMount"></div>
+  <div id="navbarMount"></div>
+
+  <div class="dashboard-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <h2>CareerGuide</h2>
+        <span>Admin Portal</span>
+      </div>
+      <ul class="sidebar-menu">
+        <li class="sidebar-item active" onclick="switchSidebarPage('a-overview', 'Dashboard Overview', this)">
+          <i class="bi bi-speedometer2"></i> Overview
+        </li>
+        <li class="sidebar-item" onclick="switchSidebarPage('a-students', 'Registered Students', this)">
+          <i class="bi bi-mortarboard-fill"></i> Students
+        </li>
+        <li class="sidebar-item" onclick="switchSidebarPage('a-companies', 'Partner Companies', this)">
+          <i class="bi bi-building"></i> Companies
+        </li>
+        <li class="sidebar-item" onclick="switchSidebarPage('a-counselors', 'Career Counselors', this)">
+          <i class="bi bi-people-fill"></i> Counselors
+        </li>
+        <li class="sidebar-item" onclick="switchSidebarPage('a-careers', 'AI Career Paths', this)">
+          <i class="bi bi-journal-bookmark-fill"></i> Careers
+        </li>
+        <li class="sidebar-item" onclick="switchSidebarPage('a-jobs', 'Platform Job Listings', this)">
+          <i class="bi bi-briefcase"></i> Job List
+        </li>
+      </ul>
+    </aside>
+
+    <main class="dashboard-main">
+      <div class="dashboard-topbar">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <button class="sidebar-toggle-btn" onclick="toggleSidebar()"><i class="bi bi-list"></i></button>
+          <h2 id="pageTitle">Dashboard Overview</h2>
+        </div>
+        <span class="badge badge-primary">System Administrator</span>
+      </div>
+
+      <!-- OVERVIEW -->
+      <div id="a-overview" class="tab-panel active">
+        <div class="grid-4" style="margin-bottom: 24px;">
+          <div class="stat-kpi">
+            <div><div class="kpi-num" id="admStudents">4</div><div class="kpi-label">Total Students</div></div>
+            <div class="kpi-icon kpi-blue"><i class="bi bi-mortarboard-fill"></i></div>
+          </div>
+          <div class="stat-kpi">
+            <div><div class="kpi-num" id="admCounselors">3</div><div class="kpi-label">Active Counselors</div></div>
+            <div class="kpi-icon kpi-green"><i class="bi bi-people-fill"></i></div>
+          </div>
+          <div class="stat-kpi">
+            <div><div class="kpi-num" id="admCareers">4</div><div class="kpi-label">Active Careers</div></div>
+            <div class="kpi-icon kpi-amber"><i class="bi bi-journal-bookmark-fill"></i></div>
+          </div>
+          <div class="stat-kpi">
+            <div><div class="kpi-num" id="admCompanies">3</div><div class="kpi-label">Companies</div></div>
+            <div class="kpi-icon kpi-indigo"><i class="bi bi-building"></i></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Quick Actions</h3>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button class="btn btn-primary btn-sm" onclick="openModal('addCounselorModal')"><i class="bi bi-person-plus"></i> Add Counselor</button>
+              <button class="btn btn-secondary btn-sm" onclick="openModal('addCareerModal')"><i class="bi bi-journal-plus"></i> Add Career Path</button>
+            </div>
+          </div>
+          <div style="height: 290px;">
+            <canvas id="enrollmentChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- STUDENTS -->
+      <div id="a-students" class="tab-panel">
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom: 16px;">Students Directory</h3>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr><th>Name</th><th>Username</th><th>Email</th><th>Field</th><th>Marks</th></tr>
+              </thead>
+              <tbody id="admStudentsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMPANIES -->
+      <div id="a-companies" class="tab-panel">
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom: 16px;">Registered Companies</h3>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr><th>Company</th><th>Username</th><th>Email</th><th>Phone</th><th>Open Jobs</th></tr>
+              </thead>
+              <tbody id="admCompaniesTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- COUNSELORS -->
+      <div id="a-counselors" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Counselors</h3>
+            <button class="btn btn-primary btn-sm" onclick="openModal('addCounselorModal')"><i class="bi bi-plus-lg"></i> Add Counselor</button>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr><th>Name</th><th>Specialization</th><th>Email</th><th>Phone</th><th>Action</th></tr>
+              </thead>
+              <tbody id="admCounselorsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CAREERS -->
+      <div id="a-careers" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">AI Career Taxonomy</h3>
+            <button class="btn btn-primary btn-sm" onclick="openModal('addCareerModal')"><i class="bi bi-plus-lg"></i> Add Career</button>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr><th>Career Title</th><th>Demand</th><th>Salary Benchmark</th><th>Required Tech Skills</th><th>Action</th></tr>
+              </thead>
+              <tbody id="admCareersTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- JOBS -->
+      <div id="a-jobs" class="tab-panel">
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom: 16px;">All Job Listings</h3>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr><th>Job Title</th><th>Company</th><th>Career Path</th><th>Location</th><th>Salary</th></tr>
+              </thead>
+              <tbody id="admJobsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add Counselor Modal -->
+  <div id="addCounselorModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Add New Counselor</h3>
+        <button class="modal-close" onclick="closeModal('addCounselorModal')">&times;</button>
+      </div>
+      <form id="addCounselorForm">
+        <div class="form-group">
+          <label>Full Name <span class="required">*</span></label>
+          <input type="text" id="cName" required placeholder="e.g., Dr. Vikram Rao" />
+        </div>
+        <div class="form-group">
+          <label>Specialization <span class="required">*</span></label>
+          <input type="text" id="cSpec" required placeholder="e.g., Cloud & Security" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email <span class="required">*</span></label>
+            <input type="email" id="cEmail" required placeholder="vikram@careerguide.ai" />
+          </div>
+          <div class="form-group">
+            <label>Phone <span class="required">*</span></label>
+            <input type="tel" id="cPhone" required placeholder="+91 9800011223" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Create Counselor</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Career Modal -->
+  <div id="addCareerModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Add Career Path</h3>
+        <button class="modal-close" onclick="closeModal('addCareerModal')">&times;</button>
+      </div>
+      <form id="addCareerForm">
+        <div class="form-group">
+          <label>Career Title <span class="required">*</span></label>
+          <input type="text" id="carTitle" required placeholder="e.g., Product Manager (AI)" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Demand Score (1-100)</label>
+            <input type="number" id="carDemand" value="90" min="1" max="100" />
+          </div>
+          <div class="form-group">
+            <label>Salary Benchmark</label>
+            <input type="text" id="carSalary" placeholder="$110,000 - $140,000" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Key Technical Skills (comma-separated)</label>
+          <input type="text" id="carSkills" required placeholder="Product Strategy, SQL, AI Evaluation" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Add Career</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function renderAdminTables() {
+      const d = window.CAREER_DATA;
+      document.getElementById('admStudents').textContent = d.studentsList.length;
+      document.getElementById('admCounselors').textContent = d.counselorsList.length;
+      document.getElementById('admCareers').textContent = d.careers.length;
+      document.getElementById('admCompanies').textContent = d.companiesList.length;
+
+      document.getElementById('admStudentsTable').innerHTML = d.studentsList
+        .map((s) => `<tr><td><strong>${s.name}</strong></td><td>${s.username}</td><td>${s.email}</td><td>${s.field}</td><td>${s.marks}</td></tr>`)
+        .join('');
+
+      document.getElementById('admCompaniesTable').innerHTML = d.companiesList
+        .map((c) => `<tr><td><strong>${c.name}</strong></td><td>${c.username}</td><td>${c.email}</td><td>${c.phone}</td><td>${c.openJobs}</td></tr>`)
+        .join('');
+
+      document.getElementById('admCounselorsTable').innerHTML = d.counselorsList
+        .map(
+          (c, i) => `<tr><td><strong>${c.name}</strong></td><td>${c.specialization}</td><td>${c.email}</td><td>${c.phone}</td><td><button class="btn btn-danger btn-sm" onclick="removeCounselor(${i})">Remove</button></td></tr>`
+        )
+        .join('');
+
+      document.getElementById('admCareersTable').innerHTML = d.careers
+        .map(
+          (car, i) => `<tr><td><strong>${car.title}</strong></td><td><span class="badge badge-success">${car.demandLabel} (${car.demandScore})</span></td><td>${car.salary}</td><td>${[...car.technicalHave, ...car.technicalMissing].slice(0, 4).join(', ')}</td><td><button class="btn btn-danger btn-sm" onclick="removeCareer(${i})">Delete</button></td></tr>`
+        )
+        .join('');
+
+      document.getElementById('admJobsTable').innerHTML = d.jobs
+        .map((j) => `<tr><td><strong>${j.title}</strong></td><td>${j.company}</td><td>${j.career}</td><td>${j.location}</td><td>${j.salary}</td></tr>`)
+        .join('');
+    }
+
+    function removeCounselor(idx) {
+      window.CAREER_DATA.counselorsList.splice(idx, 1);
+      renderAdminTables();
+      showToast('Counselor removed.', 'info');
+    }
+
+    function removeCareer(idx) {
+      window.CAREER_DATA.careers.splice(idx, 1);
+      renderAdminTables();
+      showToast('Career deleted.', 'info');
+    }
+
+    document.getElementById('addCounselorForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      window.CAREER_DATA.counselorsList.unshift({
+        id: Date.now(),
+        name: document.getElementById('cName').value,
+        specialization: document.getElementById('cSpec').value,
+        email: document.getElementById('cEmail').value,
+        phone: document.getElementById('cPhone').value
+      });
+      closeModal('addCounselorModal');
+      this.reset();
+      renderAdminTables();
+      showToast('Counselor added!', 'success');
+    });
+
+    document.getElementById('addCareerForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const score = Number(document.getElementById('carDemand').value) || 85;
+      const skills = document.getElementById('carSkills').value.split(',').map((s) => s.trim()).filter(Boolean);
+      window.CAREER_DATA.careers.unshift({
+        id: 'car_' + Date.now(),
+        title: document.getElementById('carTitle').value,
+        demandScore: score,
+        demandLabel: score >= 85 ? 'High' : 'Medium',
+        salary: document.getElementById('carSalary').value || '$90,000 - $125,000',
+        keywords: skills.map((s) => s.toLowerCase()),
+        technicalHave: skills.slice(0, 2),
+        technicalMissing: skills.slice(2),
+        softHave: ['Communication'],
+        softMissing: ['Leadership'],
+        courses: [],
+        roadmap: []
+      });
+      closeModal('addCareerModal');
+      this.reset();
+      renderAdminTables();
+      showToast('Career path added!', 'success');
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAdminTables();
+      const ctx = document.getElementById('enrollmentChart');
+      if (ctx && window.Chart) {
+        new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: window.CAREER_DATA.enrollmentTrends.labels,
+            datasets: [
+              {
+                label: 'Student Enrollments',
+                data: window.CAREER_DATA.enrollmentTrends.values,
+                borderColor: '#4f46e5',
+                backgroundColor: 'rgba(79, 70, 229, 0.12)',
+                fill: true,
+                tension: 0.35,
+                borderWidth: 3
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

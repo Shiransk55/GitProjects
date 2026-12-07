@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Career Recommendation Engine — Career Portal</title>
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="demoBarMount"></div>
+  <div id="navbarMount"></div>
+
+  <main class="page-wrapper">
+    <div class="container">
+      <div class="portal-header">
+        <h1>AI Career Recommendation Engine</h1>
+        <p>Interactive semantic career matcher, job market demand explorer, skill-gap diagnostic, and roadmap builder.</p>
+        <div class="tab-bar">
+          <button class="tab-btn active" onclick="switchTab('ce-home', this)"><i class="bi bi-cpu"></i> AI Simulator & Matches</button>
+          <button class="tab-btn" onclick="switchTab('ce-market', this)"><i class="bi bi-graph-up"></i> Job Market</button>
+          <button class="tab-btn" onclick="switchTab('ce-skills', this)"><i class="bi bi-bar-chart-steps"></i> Skill Gap Analysis</button>
+          <button class="tab-btn" onclick="switchTab('ce-roadmap', this)"><i class="bi bi-signpost-split"></i> Career Roadmap</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: AI MATCHER & SIMULATOR -->
+      <div id="ce-home" class="tab-panel active">
+        <div class="grid-2">
+          <!-- Interactive Skill Input -->
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom: 8px;">Your Skill & Interest Vector</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">
+              Add or remove skills below to see the client-side recommendation engine re-rank your top careers live.
+            </p>
+            <div style="display: flex; gap: 8px;">
+              <input type="text" id="engineSkillInput" placeholder="Add a skill (e.g., PyTorch, React, Docker, Tableau)" />
+              <button class="btn btn-primary" type="button" onclick="addEngineSkill()">Add</button>
+            </div>
+            <div id="engineSkillTags" class="skill-tags" style="margin-top: 14px;"></div>
+
+            <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);">
+              <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-light); margin-bottom: 8px;">QUICK PRESETS</div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button class="btn btn-secondary btn-sm" onclick="applyPreset(['Python', 'PyTorch', 'NLP', 'Transformers', 'Docker'])">AI/ML Focus</button>
+                <button class="btn btn-secondary btn-sm" onclick="applyPreset(['HTML', 'CSS', 'JavaScript', 'React', 'Django', 'SQL'])">Full Stack Focus</button>
+                <button class="btn btn-secondary btn-sm" onclick="applyPreset(['AWS', 'Docker', 'Kubernetes', 'Terraform', 'Linux'])">Cloud/DevOps Focus</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top Results -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Top AI Recommendations</h2>
+                <p style="color: var(--text-muted); font-size: 0.88rem;">Ranked by similarity against career embedding profiles</p>
+              </div>
+              <span class="badge badge-success">Live Updated</span>
+            </div>
+            <div id="engineMatchResults" style="display: flex; flex-direction: column; gap: 14px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: JOB MARKET -->
+      <div id="ce-market" class="tab-panel">
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom: 6px;">Real-Time Job Market Demand</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">Market roles aligned with your top AI career recommendation.</p>
+          <div id="marketJobsGrid" class="grid-2"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: SKILL GAP -->
+      <div id="ce-skills" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Skill Gap Diagnostic</h2>
+              <p style="color: var(--text-muted); font-size: 0.9rem;">Select a target career path to inspect matching vs missing skills.</p>
+            </div>
+            <select id="skillGapSelect" style="max-width: 280px;" onchange="renderSkillGap()"></select>
+          </div>
+
+          <h4 style="margin-bottom: 4px;">Technical Skill Coverage</h4>
+          <div id="techGapBar" class="skill-bar-track"></div>
+
+          <h4 style="margin-bottom: 4px;">Soft Skill Coverage</h4>
+          <div id="softGapBar" class="skill-bar-track"></div>
+
+          <div class="grid-2" style="margin-top: 22px;">
+            <div style="background: var(--surface-subtle); padding: 18px; border-radius: var(--radius-md); border: 1px solid var(--border);">
+              <h3 style="font-size: 1rem; margin-bottom: 10px; color: #065f46;"><i class="bi bi-check-circle-fill"></i> Skills You Have</h3>
+              <div id="skillsHaveList" class="skill-tags"></div>
+            </div>
+            <div style="background: var(--surface-subtle); padding: 18px; border-radius: var(--radius-md); border: 1px solid var(--border);">
+              <h3 style="font-size: 1rem; margin-bottom: 10px; color: #b91c1c;"><i class="bi bi-exclamation-circle-fill"></i> Missing Skills to Learn</h3>
+              <div id="skillsMissingList" class="skill-tags"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: ROADMAP -->
+      <div id="ce-roadmap" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Personalized Career Roadmap</h2>
+              <p id="roadmapSummaryText" style="color: var(--text-muted); font-size: 0.9rem;"></p>
+            </div>
+            <select id="roadmapSelect" style="max-width: 280px;" onchange="renderRoadmap()"></select>
+          </div>
+          <div id="roadmapStepsContainer"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="footerMount"></div>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function renderEngineSkills() {
+      const skills = window.getStudentSkills();
+      document.getElementById('engineSkillTags').innerHTML = skills
+        .map(
+          (s, idx) =>
+            `<span class="skill-pill">${s} <button type="button" onclick="removeEngineSkill(${idx})">&times;</button></span>`
+        )
+        .join('');
+
+      const matches = window.computeCareerMatches(skills);
+      document.getElementById('engineMatchResults').innerHTML = matches
+        .map(
+          (m, idx) => `
+          <div class="preview-match-item" style="margin-bottom: 0;">
+            <div class="preview-match-top">
+              <span>${idx === 0 ? '★ ' : ''}${m.title}</span>
+              <span style="color: var(--primary);">${m.percent}% (${m.score})</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width: ${m.percent}%;"></div></div>
+            <div style="font-size: 0.8rem; color: var(--text-muted); display: flex; justify-content: space-between; margin-top: 4px;">
+              <span>Salary: ${m.salary}</span>
+              <span>Demand: ${m.demandLabel} (${m.demandScore}/100)</span>
+            </div>
+          </div>`
+        )
+        .join('');
+    }
+
+    function addEngineSkill() {
+      const input = document.getElementById('engineSkillInput');
+      const val = input.value.trim();
+      if (!val) return;
+      const skills = window.getStudentSkills();
+      if (!skills.includes(val)) {
+        skills.push(val);
+        window.saveStudentSkills(skills);
+        renderEngineSkills();
+        renderSkillGap();
+        showToast(`Added "${val}" and recalculated matches`, 'success');
+      }
+      input.value = '';
+    }
+
+    document.getElementById('engineSkillInput').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addEngineSkill();
+      }
+    });
+
+    function removeEngineSkill(idx) {
+      const skills = window.getStudentSkills();
+      skills.splice(idx, 1);
+      window.saveStudentSkills(skills);
+      renderEngineSkills();
+      renderSkillGap();
+    }
+
+    function applyPreset(arr) {
+      window.saveStudentSkills(arr);
+      renderEngineSkills();
+      renderSkillGap();
+      showToast('Preset applied — recommendations updated!', 'success');
+    }
+
+    function renderMarketJobs() {
+      document.getElementById('marketJobsGrid').innerHTML = window.CAREER_DATA.jobs
+        .map(
+          (job) => `
+          <div style="border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px;">
+            <div style="display: flex; justify-content: space-between; gap: 10px; margin-bottom: 8px;">
+              <h3 style="font-size: 1.08rem;">${job.title}</h3>
+              <span class="badge badge-primary">${job.career}</span>
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">${job.description}</p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
+              <span class="badge ${job.demand === 'High' ? 'badge-success' : 'badge-warning'}"><i class="bi bi-fire"></i> ${job.demand} Demand</span>
+              <span class="badge badge-neutral"><i class="bi bi-cash-stack"></i> ${job.salary}</span>
+              <span class="badge badge-neutral"><i class="bi bi-building"></i> ${job.company}</span>
+            </div>
+            <div style="background: var(--primary-soft); color: var(--primary); padding: 10px 12px; border-radius: var(--radius-sm); font-size: 0.84rem; font-weight: 600; margin-bottom: 12px;">
+              <i class="bi bi-cpu"></i> ${job.reason}
+            </div>
+            <div class="skill-tags">${job.requirements.map((r) => `<span class="skill-pill">${r}</span>`).join('')}</div>
+          </div>`
+        )
+        .join('');
+    }
+
+    function populateSelectors() {
+      const options = window.CAREER_DATA.careers
+        .map((c) => `<option value="${c.id}">${c.title}</option>`)
+        .join('');
+      document.getElementById('skillGapSelect').innerHTML = options;
+      document.getElementById('roadmapSelect').innerHTML = options;
+
+      const params = new URLSearchParams(window.location.search);
+      const careerParam = params.get('career');
+      if (careerParam && window.CAREER_DATA.careers.some((c) => c.id === careerParam)) {
+        document.getElementById('skillGapSelect').value = careerParam;
+        document.getElementById('roadmapSelect').value = careerParam;
+      }
+    }
+
+    function renderSkillGap() {
+      const selectedId = document.getElementById('skillGapSelect').value;
+      const career = window.CAREER_DATA.careers.find((c) => c.id === selectedId) || window.CAREER_DATA.careers[0];
+      const userSkills = window.getStudentSkills().map((s) => s.toLowerCase());
+
+      // Combine known technical skills with user's active skill list
+      const allTech = [...new Set([...career.technicalHave, ...career.technicalMissing])];
+      const haveTech = allTech.filter((s) =>
+        userSkills.some((u) => s.toLowerCase().includes(u) || u.includes(s.toLowerCase())) || career.technicalHave.includes(s)
+      );
+      const missingTech = allTech.filter((s) => !haveTech.includes(s));
+
+      const techPct = Math.round((haveTech.length / allTech.length) * 100);
+      document.getElementById('techGapBar').innerHTML = `
+        <div class="skill-bar-have" style="width: ${techPct}%;">${haveTech.length} Have (${techPct}%)</div>
+        <div class="skill-bar-missing" style="width: ${100 - techPct}%;">${missingTech.length} Missing</div>
+      `;
+
+      const softTotal = career.softHave.length + career.softMissing.length;
+      const softPct = Math.round((career.softHave.length / softTotal) * 100);
+      document.getElementById('softGapBar').innerHTML = `
+        <div class="skill-bar-have" style="width: ${softPct}%;">${career.softHave.length} Have (${softPct}%)</div>
+        <div class="skill-bar-missing" style="width: ${100 - softPct}%;">${career.softMissing.length} Missing</div>
+      `;
+
+      document.getElementById('skillsHaveList').innerHTML = [...haveTech, ...career.softHave]
+        .map((s) => `<span class="skill-pill have">${s}</span>`)
+        .join('');
+      document.getElementById('skillsMissingList').innerHTML = [...missingTech, ...career.softMissing]
+        .map((s) => `<span class="skill-pill missing">${s}</span>`)
+        .join('');
+    }
+
+    function renderRoadmap() {
+      const selectedId = document.getElementById('roadmapSelect').value;
+      const career = window.CAREER_DATA.careers.find((c) => c.id === selectedId) || window.CAREER_DATA.careers[0];
+      const totalMonths = career.roadmap.reduce((acc, s) => acc + s.duration, 0);
+      document.getElementById('roadmapSummaryText').innerHTML = `Target Path: <strong>${career.title}</strong> &bull; Estimated Duration: <strong>${totalMonths} months</strong>`;
+
+      document.getElementById('roadmapStepsContainer').innerHTML = career.roadmap
+        .map(
+          (step) => `
+          <div class="roadmap-step">
+            <div class="roadmap-step-head">
+              <h3>Step ${step.step}: ${step.title}</h3>
+              <span class="badge badge-primary">${step.duration} Months</span>
+            </div>
+            <ul class="roadmap-actions">
+              ${step.actions
+                .map(
+                  (a) =>
+                    `<li><input type="checkbox" style="width: 16px; height: 16px;" /> <span>${a}</span></li>`
+                )
+                .join('')}
+            </ul>
+          </div>`
+        )
+        .join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      populateSelectors();
+      renderEngineSkills();
+      renderMarketJobs();
+      renderSkillGap();
+      renderRoadmap();
+    });
+  </script>
+</body>
+</html>

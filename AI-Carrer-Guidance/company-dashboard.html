@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Company Dashboard — Career Portal</title>
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="demoBarMount"></div>
+  <div id="navbarMount"></div>
+
+  <main class="page-wrapper">
+    <div class="container">
+      <div class="portal-header">
+        <h1>Company Hiring Dashboard</h1>
+        <p>Manage company profile, publish job listings with skill requirements, and inspect student applicants.</p>
+        <div class="tab-bar">
+          <button class="tab-btn active" onclick="switchTab('comp-profile', this)"><i class="bi bi-building"></i> Company Profile</button>
+          <button class="tab-btn" onclick="switchTab('comp-jobs', this)"><i class="bi bi-plus-circle"></i> Post & Manage Jobs</button>
+          <button class="tab-btn" onclick="switchTab('comp-applicants', this)"><i class="bi bi-people"></i> Applicants</button>
+        </div>
+      </div>
+
+      <!-- PROFILE -->
+      <div id="comp-profile" class="tab-panel active">
+        <div class="card">
+          <div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 24px;">
+            <div style="width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; font-size: 1.75rem; font-weight: 800; display: flex; align-items: center; justify-content: center;">
+              N
+            </div>
+            <div>
+              <h2 style="font-size: 1.4rem; font-weight: 800;">NOVATECH LABS</h2>
+              <p style="color: var(--text-muted);">talent@novatechlabs.io &bull; Bengaluru / Remote</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="stat-kpi">
+              <div><div class="kpi-num" id="compJobsCount">2</div><div class="kpi-label">Active Job Listings</div></div>
+              <div class="kpi-icon kpi-blue"><i class="bi bi-briefcase-fill"></i></div>
+            </div>
+            <div class="stat-kpi">
+              <div><div class="kpi-num" id="compApplicantsCount">3</div><div class="kpi-label">Total Applicants</div></div>
+              <div class="kpi-icon kpi-green"><i class="bi bi-person-check-fill"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- POST & MANAGE JOBS -->
+      <div id="comp-jobs" class="tab-panel">
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom: 16px;">Post a New Job</h2>
+          <form id="postJobForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Job Title <span class="required">*</span></label>
+                <input type="text" id="jobTitle" required placeholder="e.g., Backend Python Engineer" />
+              </div>
+              <div class="form-group">
+                <label>Location <span class="required">*</span></label>
+                <input type="text" id="jobLocation" required placeholder="e.g., Bengaluru or Remote" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Salary Range</label>
+                <input type="text" id="jobSalary" placeholder="e.g., $90,000 - $120,000" />
+              </div>
+              <div class="form-group">
+                <label>Career Category</label>
+                <select id="jobCareer">
+                  <option>AI / Machine Learning Engineer</option>
+                  <option>Data Scientist</option>
+                  <option>Full Stack Software Engineer</option>
+                  <option>Cloud & DevOps Architect</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Job Description <span class="required">*</span></label>
+              <textarea id="jobDesc" rows="3" required placeholder="Describe responsibilities and team impact..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Requirements (Press Enter to add tag)</label>
+              <input type="text" id="jobReqInput" placeholder="e.g., Python, FastAPI, Docker" />
+              <div id="jobReqTags" class="skill-tags">
+                <span class="skill-pill">Python <button type="button" onclick="this.parentElement.remove()">&times;</button></span>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-circle"></i> Publish Job</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom: 16px;">Your Posted Jobs</h2>
+          <div id="postedJobsList" style="display: flex; flex-direction: column; gap: 14px;"></div>
+        </div>
+      </div>
+
+      <!-- APPLICANTS -->
+      <div id="comp-applicants" class="tab-panel">
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom: 6px;">Candidate Applications</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">Click any applicant to inspect their full academic & skill profile.</p>
+          <div id="applicantsList" style="display: flex; flex-direction: column; gap: 12px;"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Applicant Profile Modal -->
+  <div id="applicantModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Applicant Profile</h3>
+        <button class="modal-close" onclick="closeModal('applicantModal')">&times;</button>
+      </div>
+      <div id="applicantModalBody"></div>
+    </div>
+  </div>
+
+  <div id="footerMount"></div>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const companyJobs = [...window.CAREER_DATA.jobs.slice(0, 2)];
+
+    document.getElementById('jobReqInput').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const v = this.value.trim();
+        if (!v) return;
+        const pill = document.createElement('span');
+        pill.className = 'skill-pill';
+        pill.innerHTML = `${v} <button type="button" onclick="this.parentElement.remove()">&times;</button>`;
+        document.getElementById('jobReqTags').appendChild(pill);
+        this.value = '';
+      }
+    });
+
+    function renderCompanyData() {
+      document.getElementById('compJobsCount').textContent = companyJobs.length;
+      document.getElementById('compApplicantsCount').textContent = window.CAREER_DATA.applicantsList.length;
+
+      document.getElementById('postedJobsList').innerHTML = companyJobs
+        .map(
+          (j, idx) => `
+          <div style="border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;">
+              <div>
+                <h3>${j.title}</h3>
+                <div style="font-size: 0.86rem; color: var(--text-muted);">${j.location} &bull; ${j.salary || 'Negotiable'} &bull; ${j.postedAt}</div>
+              </div>
+              <button class="btn btn-danger btn-sm" onclick="deleteCompanyJob(${idx})"><i class="bi bi-trash"></i> Delete</button>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin: 10px 0;">${j.description}</p>
+            <div class="skill-tags">${j.requirements.map((r) => `<span class="skill-pill">${r}</span>`).join('')}</div>
+          </div>`
+        )
+        .join('');
+
+      document.getElementById('applicantsList').innerHTML = window.CAREER_DATA.applicantsList
+        .map(
+          (a, idx) => `
+          <div onclick="openApplicant(${idx})" style="border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; transition: var(--transition);">
+            <div>
+              <h4 style="font-size: 1.05rem;">${a.name} <span style="font-weight: 500; color: var(--text-light);">(@${a.username})</span></h4>
+              <div style="font-size: 0.86rem; color: var(--text-muted);">${a.email} &bull; ${a.degree} (${a.marks})</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span class="badge badge-primary">${a.jobTitle}</span>
+              <span class="btn btn-secondary btn-sm">Inspect &rarr;</span>
+            </div>
+          </div>`
+        )
+        .join('');
+    }
+
+    function deleteCompanyJob(idx) {
+      companyJobs.splice(idx, 1);
+      renderCompanyData();
+      showToast('Job listing deleted.', 'info');
+    }
+
+    function openApplicant(idx) {
+      const a = window.CAREER_DATA.applicantsList[idx];
+      document.getElementById('applicantModalBody').innerHTML = `
+        <div style="margin-bottom: 16px;">
+          <h2 style="font-size: 1.3rem;">${a.name}</h2>
+          <p style="color: var(--text-muted);">${a.email} &bull; Applied ${a.appliedAt}</p>
+          <span class="badge badge-primary" style="margin-top: 8px;">Applied for: ${a.jobTitle}</span>
+        </div>
+        <div style="background: var(--surface-subtle); padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); margin-bottom: 16px;">
+          <div><strong>Degree:</strong> ${a.degree}</div>
+          <div><strong>Academic Marks:</strong> ${a.marks}</div>
+        </div>
+        <div style="margin-bottom: 18px;">
+          <strong>Verified Skills</strong>
+          <div class="skill-tags">${a.skills.map((s) => `<span class="skill-pill">${s}</span>`).join('')}</div>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <button class="btn btn-success" onclick="closeModal('applicantModal'); showToast('Shortlisted ${a.name} for interview!', 'success')">Shortlist Candidate</button>
+          <button class="btn btn-secondary" onclick="closeModal('applicantModal')">Close</button>
+        </div>
+      `;
+      openModal('applicantModal');
+    }
+
+    document.getElementById('postJobForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const tags = [...document.querySelectorAll('#jobReqTags .skill-pill')].map((el) =>
+        el.childNodes[0].textContent.trim()
+      );
+      companyJobs.unshift({
+        id: Date.now(),
+        title: document.getElementById('jobTitle').value,
+        company: 'NovaTech Labs',
+        career: document.getElementById('jobCareer').value,
+        location: document.getElementById('jobLocation').value,
+        salary: document.getElementById('jobSalary').value || 'Competitive',
+        postedAt: 'Just now',
+        description: document.getElementById('jobDesc').value,
+        requirements: tags.length ? tags : ['Python']
+      });
+      this.reset();
+      renderCompanyData();
+      showToast('New job published!', 'success');
+    });
+
+    document.addEventListener('DOMContentLoaded', renderCompanyData);
+  </script>
+</body>
+</html>

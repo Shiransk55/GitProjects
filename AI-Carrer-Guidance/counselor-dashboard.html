@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Counselor Dashboard — Career Portal</title>
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="demoBarMount"></div>
+  <div id="navbarMount"></div>
+
+  <div class="dashboard-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <h2>CareerGuide</h2>
+        <span>Counselor Portal</span>
+      </div>
+      <ul class="sidebar-menu">
+        <li class="sidebar-item active" onclick="switchSidebarPage('c-dashboard', 'Counselor Overview', this)">
+          <i class="bi bi-speedometer2"></i> Dashboard
+        </li>
+        <li class="sidebar-item" onclick="switchSidebarPage('c-students', 'Student Profiles', this)">
+          <i class="bi bi-mortarboard-fill"></i> Student Profiles
+        </li>
+        <li class="sidebar-item" onclick="switchSidebarPage('c-mentorship', 'Mentorship Sessions', this)">
+          <i class="bi bi-compass"></i> Mentorship
+        </li>
+        <li class="sidebar-item" onclick="switchSidebarPage('c-workshops', 'Workshops & Webinars', this)">
+          <i class="bi bi-camera-video"></i> Workshops & Webinars
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Main Area -->
+    <main class="dashboard-main">
+      <div class="dashboard-topbar">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <button class="sidebar-toggle-btn" onclick="toggleSidebar()"><i class="bi bi-list"></i></button>
+          <h2 id="pageTitle">Counselor Overview</h2>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span class="badge badge-primary">Dr. Elena Vance</span>
+        </div>
+      </div>
+
+      <!-- OVERVIEW -->
+      <div id="c-dashboard" class="tab-panel active">
+        <div class="portal-header" style="margin-bottom: 24px;">
+          <h1>Welcome back, Dr. Elena Vance</h1>
+          <p>Specialization: AI/ML & Software Engineering Careers</p>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 24px;">
+          <div class="stat-kpi">
+            <div><div class="kpi-num" id="kpiStudents">4</div><div class="kpi-label">Assigned Students</div></div>
+            <div class="kpi-icon kpi-green"><i class="bi bi-mortarboard-fill"></i></div>
+          </div>
+          <div class="stat-kpi">
+            <div><div class="kpi-num" id="kpiSessions">2</div><div class="kpi-label">1-on-1 Sessions</div></div>
+            <div class="kpi-icon kpi-amber"><i class="bi bi-calendar-check"></i></div>
+          </div>
+          <div class="stat-kpi">
+            <div><div class="kpi-num" id="kpiWebinars">3</div><div class="kpi-label">Scheduled Webinars</div></div>
+            <div class="kpi-icon kpi-indigo"><i class="bi bi-camera-video-fill"></i></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom: 14px;">Recent Activity Feed</h3>
+          <div id="counselorActivityFeed" style="display: flex; flex-direction: column; gap: 10px;"></div>
+        </div>
+      </div>
+
+      <!-- STUDENT PROFILES -->
+      <div id="c-students" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Student Directory</h3>
+            <input type="text" id="studentFilterInput" placeholder="Filter by name, field or skill..." style="max-width: 280px;" oninput="renderCounselorStudents()" />
+          </div>
+          <div id="counselorStudentGrid" class="grid-2"></div>
+        </div>
+      </div>
+
+      <!-- MENTORSHIP -->
+      <div id="c-mentorship" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Mentorship Sessions</h3>
+            <button class="btn btn-primary btn-sm" onclick="openModal('sessionModal')"><i class="bi bi-plus-lg"></i> Schedule New Session</button>
+          </div>
+          <div id="counselorSessionsList" style="display: flex; flex-direction: column; gap: 14px;"></div>
+        </div>
+      </div>
+
+      <!-- WORKSHOPS -->
+      <div id="c-workshops" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Workshops & Webinars</h3>
+            <button class="btn btn-primary btn-sm" onclick="openModal('workshopModal')"><i class="bi bi-plus-lg"></i> Schedule Webinar</button>
+          </div>
+          <div id="counselorWebinarsList" style="display: flex; flex-direction: column; gap: 14px;"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Schedule Session Modal -->
+  <div id="sessionModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Schedule 1-on-1 Session</h3>
+        <button class="modal-close" onclick="closeModal('sessionModal')">&times;</button>
+      </div>
+      <form id="sessionForm">
+        <div class="form-group">
+          <label>Select Student</label>
+          <select id="sessStudent"></select>
+        </div>
+        <div class="form-group">
+          <label>Session Type</label>
+          <select id="sessType">
+            <option>Career Strategy Review</option>
+            <option>Mock Technical Interview</option>
+            <option>Skill Gap Counseling</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Topic <span class="required">*</span></label>
+          <input type="text" id="sessTopic" required placeholder="e.g., Portfolio Review" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date <span class="required">*</span></label>
+            <input type="date" id="sessDate" required />
+          </div>
+          <div class="form-group">
+            <label>Time <span class="required">*</span></label>
+            <input type="time" id="sessTime" required value="15:00" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Create Session</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Schedule Workshop Modal -->
+  <div id="workshopModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Schedule Workshop / Webinar</h3>
+        <button class="modal-close" onclick="closeModal('workshopModal')">&times;</button>
+      </div>
+      <form id="workshopForm">
+        <div class="form-group">
+          <label>Webinar Title <span class="required">*</span></label>
+          <input type="text" id="webTitle" required placeholder="e.g., System Design Essentials" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date <span class="required">*</span></label>
+            <input type="date" id="webDate" required />
+          </div>
+          <div class="form-group">
+            <label>Time <span class="required">*</span></label>
+            <input type="time" id="webTime" required value="18:00" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Duration (min)</label>
+            <input type="number" id="webDuration" value="60" min="15" />
+          </div>
+          <div class="form-group">
+            <label>Max Participants</label>
+            <input type="number" id="webMax" value="100" min="10" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description <span class="required">*</span></label>
+          <textarea id="webDesc" rows="3" required placeholder="What students will learn..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Publish Webinar</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function renderCounselorDashboard() {
+      const students = window.CAREER_DATA.studentsList;
+      const sessions = window.CAREER_DATA.sessions;
+      const webinars = window.CAREER_DATA.webinars;
+
+      document.getElementById('kpiStudents').textContent = students.length;
+      document.getElementById('kpiSessions').textContent = sessions.length;
+      document.getElementById('kpiWebinars').textContent = webinars.length;
+
+      document.getElementById('counselorActivityFeed').innerHTML = [
+        ...sessions.map((s) => ({ text: `${s.counselor} scheduled "${s.type}" with ${s.student}`, time: `${s.date} ${s.time}` })),
+        ...webinars.map((w) => ({ text: `Webinar scheduled: ${w.title}`, time: `${w.date} ${w.time}` }))
+      ]
+        .map(
+          (a) => `
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: var(--surface-subtle); border-radius: var(--radius-sm); border: 1px solid var(--border); gap: 10px; flex-wrap: wrap;">
+            <span style="font-weight: 500;">${a.text}</span>
+            <span class="badge badge-neutral">${a.time}</span>
+          </div>`
+        )
+        .join('');
+
+      document.getElementById('sessStudent').innerHTML = students
+        .map((s) => `<option value="${s.name}">${s.name} (${s.username})</option>`)
+        .join('');
+
+      renderCounselorStudents();
+      renderCounselorSessions();
+      renderCounselorWebinars();
+    }
+
+    function renderCounselorStudents() {
+      const q = (document.getElementById('studentFilterInput').value || '').toLowerCase();
+      const filtered = window.CAREER_DATA.studentsList.filter(
+        (s) => s.name.toLowerCase().includes(q) || s.field.toLowerCase().includes(q) || s.skills.toLowerCase().includes(q)
+      );
+      document.getElementById('counselorStudentGrid').innerHTML = filtered
+        .map(
+          (s) => `
+          <div style="border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+              <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--primary-soft); color: var(--primary); font-weight: 800; display: flex; align-items: center; justify-content: center;">${s.name[0]}</div>
+              <div>
+                <h4 style="margin: 0;">${s.name}</h4>
+                <span style="font-size: 0.82rem; color: var(--text-light);">${s.field} &bull; Grad ${s.graduation}</span>
+              </div>
+            </div>
+            <div style="font-size: 0.86rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 4px;">
+              <div><strong>Email:</strong> ${s.email}</div>
+              <div><strong>Phone:</strong> ${s.phone}</div>
+              <div><strong>Marks:</strong> ${s.marks}</div>
+              <div><strong>Skills:</strong> ${s.skills}</div>
+            </div>
+          </div>`
+        )
+        .join('');
+    }
+
+    function renderCounselorSessions() {
+      document.getElementById('counselorSessionsList').innerHTML = window.CAREER_DATA.sessions
+        .map(
+          (s) => `
+          <div style="border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+            <div>
+              <span class="badge badge-primary">${s.type}</span>
+              <h4 style="margin: 6px 0 4px;">${s.student} — ${s.topic}</h4>
+              <p style="font-size: 0.86rem; color: var(--text-muted);">${s.notes || '1-on-1 mentorship review'}</p>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-weight: 700; font-size: 0.9rem; margin-bottom: 6px;">${s.date} &bull; ${s.time}</div>
+              <a href="${s.link}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Join Meeting</a>
+            </div>
+          </div>`
+        )
+        .join('');
+    }
+
+    function renderCounselorWebinars() {
+      document.getElementById('counselorWebinarsList').innerHTML = window.CAREER_DATA.webinars
+        .map(
+          (w) => `
+          <div style="border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+            <div>
+              <h4 style="margin-bottom: 4px;">${w.title}</h4>
+              <p style="font-size: 0.88rem; color: var(--text-muted);">${w.description}</p>
+              <span style="font-size: 0.82rem; color: var(--text-light);">${w.enrolled}/${w.maxParticipants} registered &bull; ${w.duration} min</span>
+            </div>
+            <span class="badge badge-success">${w.date} &bull; ${w.time}</span>
+          </div>`
+        )
+        .join('');
+    }
+
+    document.getElementById('sessionForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      window.CAREER_DATA.sessions.unshift({
+        id: Date.now(),
+        type: document.getElementById('sessType').value,
+        student: document.getElementById('sessStudent').value,
+        counselor: 'Dr. Elena Vance',
+        date: document.getElementById('sessDate').value,
+        time: document.getElementById('sessTime').value,
+        topic: document.getElementById('sessTopic').value,
+        notes: 'Scheduled from Counselor Portal',
+        link: 'https://meet.google.com/demo-new'
+      });
+      closeModal('sessionModal');
+      this.reset();
+      renderCounselorDashboard();
+      showToast('Mentorship session scheduled!', 'success');
+    });
+
+    document.getElementById('workshopForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      window.CAREER_DATA.webinars.unshift({
+        id: Date.now(),
+        title: document.getElementById('webTitle').value,
+        host: 'Dr. Elena Vance',
+        date: document.getElementById('webDate').value,
+        time: document.getElementById('webTime').value,
+        duration: document.getElementById('webDuration').value,
+        maxParticipants: document.getElementById('webMax').value,
+        enrolled: 0,
+        description: document.getElementById('webDesc').value,
+        link: 'https://meet.google.com/demo-webinar'
+      });
+      closeModal('workshopModal');
+      this.reset();
+      renderCounselorDashboard();
+      showToast('Webinar published!', 'success');
+    });
+
+    document.addEventListener('DOMContentLoaded', renderCounselorDashboard);
+  </script>
+</body>
+</html>
