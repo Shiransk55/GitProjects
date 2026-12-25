@@ -132,50 +132,48 @@
                 </div>
 
                 <!-- Compose Modal -->
-                <div class="container-fluid compose" id="compose" style="background-color: white;display:none;">
-                    <form id="compose_form">
-                        <div class="row" style="padding:4%;background-color:ghostwhite;border-top-left-radius:7px;border-top-right-radius:7px;" id="compose_header">
-                            <div class="col" style="color:rgb(22, 28, 38);font-weight:500;">New Message</div>
-                            <div class="col-4" style="text-align: right;">
-                                <i class="bi bi-dash me-3" id="minimize" style="cursor:pointer;"></i>
-                                <i class="bi bi-arrows-angle-expand me-3" id="expand" style="cursor:pointer;"></i>
-                                <i class="bi bi-x fs-5" id="composeClose" style="cursor:pointer;"></i>
+                <div class="compose" id="compose" style="display:none;">
+                    <form id="compose_form" class="compose-form">
+                        <div class="compose-header" id="compose_header">
+                            <div class="compose-title">New Message</div>
+                            <div class="compose-header-actions">
+                                <button type="button" class="compose-header-btn" id="minimize" title="Minimize">
+                                    <i class="bi bi-dash"></i>
+                                </button>
+                                <button type="button" class="compose-header-btn" id="expand" title="Full screen">
+                                    <i class="bi bi-arrows-angle-expand"></i>
+                                </button>
+                                <button type="button" class="compose-header-btn" id="composeClose" title="Save &amp; close">
+                                    <i class="bi bi-x"></i>
+                                </button>
                             </div>
                         </div>
-                        <div class="row" style="padding-top: 4%;">
-                            <div class="col-1" style="max-width:25px;">To</div>
-                            <div class="col">
-                                <input type="email" class="mail_input" id="to" name="to" style="width:100%;" required />
+                        <div class="compose-body-wrap">
+                            <div class="compose-field">
+                                <label for="to" class="compose-label">To</label>
+                                <input type="email" class="mail_input" id="to" name="to" required />
                             </div>
-                        </div>
-                        <hr style="margin-top:0px;" />
-                        <div class="row" style="padding-top:4%;">
-                            <div class="col-2" style="max-width:60px;">Subject</div>
-                            <div class="col">
-                                <input type="text" class="mail_input" id="subject" name="subject" style="width:100%;" required />
+                            <div class="compose-field">
+                                <label for="subject" class="compose-label">Subject</label>
+                                <input type="text" class="mail_input" id="subject" name="subject" required />
                             </div>
-                        </div>
-                        <hr style="margin-top:0px;" />
-                        <div class="row">
-                            <div id="Mail_content" style="height:180px;overflow-y:auto;position:relative;">
+                            <div id="Mail_content" class="compose-editor-scroll">
                                 <div id="EditableDiv">
                                     <div id="DNo0"><span id="No0" contenteditable="true" style="font-family: Arial; font-size: 12px; color: black; background-color: white;" tabindex="0"></span></div>
                                 </div>
-                                <div id="attach_list" name="attach_list" style="top:100%;position:sticky;"></div>
                                 <input type="hidden" id="div_content" name="div_content" />
                             </div>
-                        </div>
-                        <div class="row mx-auto" id="format_list" style="box-shadow:1px 1px 4px 1px grey;color:rgb(76, 76, 76);position:relative;background-color:white;">
-                            <div class="col my-auto" style="max-width:55px;">
-                                <i id="undo_btn" title="Undo" style="font-size:12px;cursor:pointer;" class="bi bi-arrow-counterclockwise"></i>
-                                <i id="redo_btn" title="Redo" style="font-size:12px;margin-right:5px;cursor:pointer;" class="bi bi-arrow-clockwise"></i>
-                            </div>
-                            <div class="col my-auto" style="max-width:1px;margin-left:-12px;">|</div>
-                            <div class="col my-auto" style="max-width:80px;margin-left:-8px;">
-                                <select id="font" title="Font" style="border:none;outline:none;font-size:10px;max-width:80px;font-weight:bold;color:rgb(76, 76, 76);">
-                                    <option value="Arial, Helvetica, sans-serif" style="font-family:Arial, Helvetica, sans-serif;">Normal</option>
+                            <div id="attach_list" name="attach_list" class="compose-attach-list"></div>
+                            <div class="compose-format-bar" id="format_list">
+                                <div class="fmt-group">
+                                    <button type="button" class="fmt-btn" id="undo_btn" title="Undo"><i class="bi bi-arrow-counterclockwise"></i></button>
+                                    <button type="button" class="fmt-btn" id="redo_btn" title="Redo"><i class="bi bi-arrow-clockwise"></i></button>
+                                </div>
+                                <span class="fmt-divider"></span>
+                                <select id="font" class="fmt-select" title="Font">
+                                    <option value="Arial, Helvetica, sans-serif" style="font-family:Arial, Helvetica, sans-serif;">Sans Serif</option>
                                     <option value="'Courier New', Courier, monospace" style="font-family: 'Courier New', Courier, monospace;">Courier New</option>
-                                    <option value="'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif" style="font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">Franklin Gothic Medium</option>
+                                    <option value="'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif" style="font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">Franklin Gothic</option>
                                     <option value="'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif" style="font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">Gill Sans</option>
                                     <option value="'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif" style="font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;">Lucida Sans</option>
                                     <option value="'Segoe UI', Tahoma, Geneva, Verdana, sans-serif" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">Segoe UI</option>
@@ -184,279 +182,240 @@
                                     <option value="Arial, Helvetica, sans-serif" style="font-family: Arial, Helvetica, sans-serif;">Arial</option>
                                     <option value="Cambria, Cochin, Georgia, Times, 'Times New Roman', serif" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Cambria</option>
                                 </select>
-                            </div>
-                            <div class="col my-auto" style="max-width:1px;margin-right:-12px;margin-left:3px;">|</div>
-                            <div class="col my-auto" style="max-width:55px;margin-right:-20px;">
-                                <button type="button" title="Size" id="size_b" style="border:none;outline:none;max-width:40px;background-color:white;color: rgb(76, 76, 76);">
-                                    <b style="font-size:x-small;">T</b><b style="font-size:small;">T</b><i style="font-size: x-small;" class="bi bi-caret-down-fill"></i>
-                                </button>
-                                <div class="shadow" style="position:absolute;display:none;z-index:105;background-color:white;bottom:100%;" id="size_list">
-                                    <ul style="padding:5px;width:120px;list-style:none;">
-                                        <li data-size="xx-large" style="position:relative;"><i class="fa-solid fa-check" style="position:absolute;left:2%;top:40%;display:none;"></i><span style="font-size:xx-large;margin-left:25%;">huge</span></li>
-                                        <li data-size="large" style="position:relative;"><i class="fa-solid fa-check" style="position:absolute;left:2%;top:35%;display:none;"></i><span style="font-size:large;margin-left:25%;">large</span></li>
-                                        <li data-size="medium" style="position:relative;"><i class="fa-solid fa-check" style="position:absolute;left:2%;top:30%;display:block;"></i><span style="margin-left:25%;">normal</span></li>
-                                        <li data-size="x-small" style="position:relative;"><i class="fa-solid fa-check" style="position:absolute;left:2%;top:30%;display:none;"></i><span style="font-size:x-small;margin-left:25%;">small</span></li>
-                                    </ul>
+                                <span class="fmt-divider"></span>
+                                <div class="fmt-dropdown">
+                                    <button type="button" class="fmt-btn fmt-btn-wide" title="Size" id="size_b">
+                                        <b style="font-size:10px;">T</b><b style="font-size:13px;">T</b><i style="font-size:9px;margin-left:2px;" class="bi bi-caret-down-fill"></i>
+                                    </button>
+                                    <div class="shadow compose-popover" id="size_list" style="display:none;">
+                                        <ul class="compose-menu-list">
+                                            <li data-size="xx-large"><i class="fa-solid fa-check menu-check" style="display:none;"></i><span style="font-size:24px;line-height:1.1;">Huge</span></li>
+                                            <li data-size="large"><i class="fa-solid fa-check menu-check" style="display:none;"></i><span style="font-size:18px;line-height:1.2;">Large</span></li>
+                                            <li data-size="medium"><i class="fa-solid fa-check menu-check" style="display:block;"></i><span style="font-size:13px;">Normal</span></li>
+                                            <li data-size="x-small"><i class="fa-solid fa-check menu-check" style="display:none;"></i><span style="font-size:10px;">Small</span></li>
+                                        </ul>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="col my-auto" style="max-width:1px;margin-right:-10px;margin-left:3px;">|</div>
-                            <div class="col my-auto" style="max-width:100px;margin-right:-2px;">
-                                <b title="Bold" id="bold" style="margin-left:2px;cursor:pointer;"><i style="font-size:11px;" class="fa-solid fa-b"></i></b>
-                                <b><i title="Italics" id="italics" style="font-size:11px;margin-left:2px;cursor:pointer;" class="fa-solid fa-italic"></i></b>
-                                <b><i title="Underline" id="underline" style="font-size:10px;margin-left:2px;cursor:pointer;" class="fa-solid fa-underline"></i></b>
-                                <button type="button" title="Text color" id="color_b" style="border:none;outline:none;color:rgb(76, 76, 76);background-color:white;">
-                                    <b><u style="font-size:12px;">A</u></b><i style="font-size:9px;" class="bi bi-caret-up-fill"></i>
-                                </button>
-                                <div id="color_list" style="position:absolute;display:none;z-index:105;bottom:100%;left:0;background-color:white;">
-                                    <div class="row" style="box-shadow:1px 1px 4px 1px rgb(81, 81, 81);width:270px;border-radius:3px;padding-top:7px;padding-bottom:7px;">
-                                        <div class="col-6">
-                                            <div style="margin-bottom:10px;">Background Color</div>
-                                            <div style="margin-bottom:3px;">
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:black;"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(68,68,68);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(102,102,102);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(153,153,153);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(204,204,204);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(238,238,238);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(243,243,243);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(255,255,255);"></div>
-                                            </div>
-                                            <div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(255,0,0);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(255,153,0);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(255,255,0);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(0,255,0);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(0,255,255);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(0,0,255);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(153,0,255);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(255,0,255);"></div>
-                                            </div>
-                                            <div style="margin-bottom:-5px;">
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(244,204,204);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(252,229,205);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(255,242,204);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(217,234,211);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(208,224,227);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(207,226,243);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(217,210,233);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(234,209,220);"></div>
-                                            </div>
-                                            <div style="margin-bottom:-5px;">
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(234,153,153);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(249,203,156);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(255,229,153);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(182,215,168);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(162,196,201);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(159,197,232);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(180,167,214);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(213,166,189);"></div>
-                                            </div>
-                                            <div style="margin-bottom:-5px;">
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(224,102,102);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(246,178,107);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(255,217,102);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(147,196,125);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(118,165,175);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(111,168,220);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(142,124,195);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(194,123,160);"></div>
-                                            </div>
-                                            <div style="margin-bottom:-5px;">
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(204,0,0);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(230,145,56);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(241,194,50);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(106,168,79);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(69,129,142);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(61,133,198);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(103,78,167);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(166,77,121);"></div>
-                                            </div>
-                                            <div style="margin-bottom:-5px;">
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(153,0,0);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(180,95,6);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(191,144,0);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(51,118,29);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(19,79,92);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(11,83,148);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(53,28,117);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(116,27,71);"></div>
-                                            </div>
-                                            <div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(102,0,0);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(120,63,4);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(127,96,0);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(39,78,19);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(12,52,61);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(7,55,99);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(32,18,77);"></div>
-                                                <div class="select_b inline color_box" onclick="select_b(this)" style="background-color:rgb(76,17,48);"></div>
+                                <span class="fmt-divider"></span>
+                                <div class="fmt-group">
+                                    <button type="button" class="fmt-btn" title="Bold" id="bold"><i class="fa-solid fa-b"></i></button>
+                                    <button type="button" class="fmt-btn" title="Italics" id="italics"><i class="fa-solid fa-italic"></i></button>
+                                    <button type="button" class="fmt-btn" title="Underline" id="underline"><i class="fa-solid fa-underline"></i></button>
+                                    <button type="button" class="fmt-btn fmt-btn-wide" title="Text color" id="color_b">
+                                        <b><u style="font-size:13px;">A</u></b><i style="font-size:9px;margin-left:2px;" class="bi bi-caret-up-fill"></i>
+                                    </button>
+                                </div>
+                                <div id="color_list" class="compose-color-popover shadow" style="display:none;">
+                                    <div class="color-palette-grid">
+                                        <div class="color-palette-col">
+                                            <div class="color-palette-title">Background Color</div>
+                                            <div class="color-swatch-grid">
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:black;"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(68,68,68);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(102,102,102);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(153,153,153);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(204,204,204);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(238,238,238);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(243,243,243);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(255,255,255);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(255,0,0);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(255,153,0);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(255,255,0);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(0,255,0);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(0,255,255);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(0,0,255);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(153,0,255);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(255,0,255);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(244,204,204);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(252,229,205);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(255,242,204);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(217,234,211);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(208,224,227);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(207,226,243);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(217,210,233);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(234,209,220);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(234,153,153);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(249,203,156);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(255,229,153);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(182,215,168);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(162,196,201);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(159,197,232);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(180,167,214);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(213,166,189);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(224,102,102);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(246,178,107);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(255,217,102);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(147,196,125);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(118,165,175);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(111,168,220);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(142,124,195);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(194,123,160);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(204,0,0);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(230,145,56);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(241,194,50);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(106,168,79);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(69,129,142);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(61,133,198);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(103,78,167);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(166,77,121);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(153,0,0);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(180,95,6);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(191,144,0);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(51,118,29);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(19,79,92);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(11,83,148);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(53,28,117);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(116,27,71);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(102,0,0);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(120,63,4);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(127,96,0);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(39,78,19);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(12,52,61);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(7,55,99);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(32,18,77);"></div>
+                                                <div class="select_b color_box" onclick="select_b(this)" style="background-color:rgb(76,17,48);"></div>
                                             </div>
                                         </div>
-                                        <div class="col-6">
-                                            <div style="margin-bottom:10px;">Text Color</div>
-                                            <div style="margin-bottom:3px;">
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:black;"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(68,68,68);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(102,102,102);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(153,153,153);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(204,204,204);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(238,238,238);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(243,243,243);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(255,255,255);"></div>
-                                            </div>
-                                            <div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(255,0,0);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(255,153,0);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(255,255,0);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(0,255,0);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(0,255,255);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(0,0,255);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(153,0,255);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(255,0,255);"></div>
-                                            </div>
-                                            <div style="margin-bottom:-5px;">
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(244,204,204);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(252,229,205);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(255,242,204);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(217,234,211);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(208,224,227);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(207,226,243);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(217,210,233);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(234,209,220);"></div>
-                                            </div>
-                                            <div style="margin-bottom:-5px;">
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(234,153,153);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(249,203,156);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(255,229,153);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(182,215,168);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(162,196,201);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(159,197,232);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(180,167,214);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(213,166,189);"></div>
-                                            </div>
-                                            <div style="margin-bottom:-5px;">
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(224,102,102);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(246,178,107);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(255,217,102);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(147,196,125);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(118,165,175);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(111,168,220);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(142,124,195);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(194,123,160);"></div>
-                                            </div>
-                                            <div style="margin-bottom:-5px;">
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(204,0,0);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(230,145,56);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(241,194,50);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(106,168,79);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(69,129,142);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(61,133,198);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(103,78,167);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(166,77,121);"></div>
-                                            </div>
-                                            <div style="margin-bottom:-5px;">
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(153,0,0);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(180,95,6);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(191,144,0);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(51,118,29);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(19,79,92);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(11,83,148);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(53,28,117);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(116,27,71);"></div>
-                                            </div>
-                                            <div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(102,0,0);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(120,63,4);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(127,96,0);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(39,78,19);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(12,52,61);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(7,55,99);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(32,18,77);"></div>
-                                                <div class="select_t inline color_box" onclick="select_t(this)" style="background-color:rgb(76,17,48);"></div>
+                                        <div class="color-palette-col">
+                                            <div class="color-palette-title">Text Color</div>
+                                            <div class="color-swatch-grid">
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:black;"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(68,68,68);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(102,102,102);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(153,153,153);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(204,204,204);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(238,238,238);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(243,243,243);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(255,255,255);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(255,0,0);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(255,153,0);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(255,255,0);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(0,255,0);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(0,255,255);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(0,0,255);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(153,0,255);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(255,0,255);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(244,204,204);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(252,229,205);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(255,242,204);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(217,234,211);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(208,224,227);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(207,226,243);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(217,210,233);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(234,209,220);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(234,153,153);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(249,203,156);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(255,229,153);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(182,215,168);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(162,196,201);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(159,197,232);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(180,167,214);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(213,166,189);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(224,102,102);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(246,178,107);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(255,217,102);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(147,196,125);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(118,165,175);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(111,168,220);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(142,124,195);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(194,123,160);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(204,0,0);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(230,145,56);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(241,194,50);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(106,168,79);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(69,129,142);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(61,133,198);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(103,78,167);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(166,77,121);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(153,0,0);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(180,95,6);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(191,144,0);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(51,118,29);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(19,79,92);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(11,83,148);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(53,28,117);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(116,27,71);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(102,0,0);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(120,63,4);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(127,96,0);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(39,78,19);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(12,52,61);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(7,55,99);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(32,18,77);"></div>
+                                                <div class="select_t color_box" onclick="select_t(this)" style="background-color:rgb(76,17,48);"></div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="col my-auto" style="max-width:1px;margin-left:-25px;margin-right:-2px;">|</div>
-                            <div class="col my-auto" style="margin-left:-10px;max-width:30px;">
-                                <button type="button" title="Align" id="align_b" style="border:none;outline:none;background-color:white;color:rgb(76, 76, 76);"><i style="font-size:12px;" class="fa fa-align-left"></i></button>
-                                <div style="position:absolute;display:none;z-index:105;bottom:100%;background-color:white;" class="shadow" id="align_list">
-                                    <ul style="padding:5px;width:28px;list-style:none;">
-                                        <li id="left1"><i class="fa fa-align-left"></i></li>
-                                        <li id="center1"><i class="fa fa-align-center"></i></li>
-                                        <li id="right1"><i class="fa fa-align-right"></i></li>
-                                    </ul>
+                                <span class="fmt-divider"></span>
+                                <div class="fmt-dropdown">
+                                    <button type="button" class="fmt-btn" title="Align" id="align_b"><i class="fa fa-align-left"></i></button>
+                                    <div class="shadow compose-popover compose-popover-center" id="align_list" style="display:none;">
+                                        <ul class="compose-icon-menu">
+                                            <li id="left1" title="Align left"><i class="fa fa-align-left"></i></li>
+                                            <li id="center1" title="Align center"><i class="fa fa-align-center"></i></li>
+                                            <li id="right1" title="Align right"><i class="fa fa-align-right"></i></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <button type="button" class="fmt-btn" title="Number list"><i style="font-size:15px;" class="bi bi-list-ol"></i></button>
+                                <div class="fmt-dropdown">
+                                    <button type="button" class="fmt-btn" title="More Formatting options" id="list_b"><i style="font-size:11px;" class="bi bi-caret-down-fill"></i></button>
+                                    <div class="shadow compose-popover compose-popover-right" id="list" style="display:none;">
+                                        <div class="compose-more-row">
+                                            <button type="button" class="fmt-btn" title="Hide Formatting" id="format_b2"><i class="fa-solid fa-text-slash"></i></button>
+                                            <button type="button" class="fmt-btn" title="Strikethrough" id="stikethrough"><i style="font-size:15px;" class="bi bi-type-strikethrough"></i></button>
+                                            <button type="button" class="fmt-btn" title="Indent more"><i style="font-size:15px;" class="bi bi-text-indent-left"></i></button>
+                                            <button type="button" class="fmt-btn" title="Indent less"><i style="font-size:15px;" class="bi bi-text-indent-right"></i></button>
+                                            <button type="button" class="fmt-btn" title="Bullet list"><i style="font-size:15px;" class="bi bi-list-ul"></i></button>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="col my-auto" style="max-width:30px;margin-left:-5px;">
-                                <button type="button" title="Number list" style="width:20px;border:none;outline:none;background-color:white;margin-right:5px;"><i style="font-size:15px;font-weight:bold;color:rgb(76, 76, 76);" class="bi bi-list-ol"></i></button>
-                            </div>
-                            <div class="col my-auto" style="max-width:30px;">
-                                <button type="button" title="More Formatting options" style="width:25px;border:none;outline:none;background-color:white;" id="list_b"><i style="color:rgb(76, 76, 76);" class="bi bi-caret-down-fill"></i></button>
-                                <div style="position:absolute;display:none;z-index:105;bottom:100%;background-color:white;" class="shadow" id="list">
-                                    <button type="button" title="Hide Formatting" id="format_b2" style="width:30px;border:none;outline:none;background-color:white;"><i style="font-size:15px;font-weight:bold;color:rgb(76, 76, 76);" class="fa-solid fa-text-slash"></i></button>
-                                    <button type="button" title="Strikethrough" id="stikethrough" style="width:30px;border:none;outline:none;background-color:white;"><i style="font-size:15px;font-weight:bold;color:rgb(76, 76, 76);" class="bi bi-type-strikethrough"></i></button>
-                                    <button type="button" title="Indent more" style="width:30px;border:none;outline:none;background-color:white;"><i style="font-size:15px;font-weight:bold;color:rgb(76, 76, 76);" class="bi bi-text-indent-left"></i></button>
-                                    <button type="button" title="Indent less" style="width:30px;border:none;outline:none;background-color:white;"><i style="font-size:15px;font-weight:bold;color:rgb(76, 76, 76);" class="bi bi-text-indent-right"></i></button>
-                                    <button type="button" title="Bullet list" style="width:30px;border:none;outline:none;background-color:white;"><i style="font-size:15px;font-weight:bold;color:rgb(76, 76, 76);" class="bi bi-list-ul"></i></button>
-                                </div>
-                            </div>
-                        </div>
 
-                        <div class="row m-1 py-3" style="position:absolute;bottom:0;">
-                            <div class="col" style="display:flex;max-width:75px;">
-                                <button type="submit" id="composeSubmit" form="compose_form" class="px-3" style="max-width:60px;border:none;outline:none;border-bottom-left-radius:20px;border-top-left-radius:20px;height:30px;color:white;background-color: #0b57d0;">Send</button>
-                                <button type="button" style="outline:none;border:none;border-left:1px solid #0842a0;border-top-right-radius:20px;border-bottom-right-radius:20px;padding-right:10px;padding-left:6px;background-color: #0b57d0;">
-                                    <i style="color:white;font-size:7px;" class="bi bi-caret-down-fill"></i>
-                                </button>
-                            </div>
-                            <div class="col">
-                                <button type="button" title="Formatting options" id="format_b" style="border:none;outline:none;margin-left:17px;margin-top:6px;background-color:rgb(209, 209, 209);border-radius:10%;color:rgb(76, 76, 76);"><i style="font-size:9px;" class="fa-solid fa-text-slash"></i></button>
-                                <button type="button" title="Add Attachment" id="attach_b" style="border:none;outline:none;background-color:white;"><i style="font-size:11px;color:rgb(76, 76, 76);" class="fa-solid fa-paperclip"></i></button>
-                                <input type="file" id="attach" name="attach" style="display:none;" multiple />
-                                <button id="link_btn" title="Insert Link" type="button" style="border:none;outline:none;background-color:white;margin-left:-6px;"><i style="font-size:11px;color:rgb(76, 76, 76);" class="fa-solid fa-link"></i></button>
-                                <div id="link" style="position:absolute;bottom:200%;background-color:white;border-radius:10px;display:none;" class="shadow p-3 container-fluid">
-                                    <div class="row">
-                                        <div class="col-8">
-                                            <div style="position:relative;">
-                                                <input type="text" id="text" name="text" style="padding-left:20%;max-width:120%;border-radius:4px;border:1px solid rgb(114, 114, 114);" placeholder="Text">
-                                                <i class="bi bi-justify-left" style="position:absolute;left:6%;top:9%"></i>
+                            <div class="compose-footer">
+                                <div class="compose-send-group">
+                                    <button type="submit" id="composeSubmit" form="compose_form" class="compose-send-btn">Send</button>
+                                    <button type="button" class="compose-send-caret" title="More send options">
+                                        <i class="bi bi-caret-down-fill"></i>
+                                    </button>
+                                </div>
+                                <div class="compose-actions">
+                                    <button type="button" class="fmt-btn active" title="Formatting options" id="format_b"><i class="fa-solid fa-font"></i></button>
+                                    <button type="button" class="fmt-btn" title="Add Attachment" id="attach_b"><i class="fa-solid fa-paperclip"></i></button>
+                                    <input type="file" id="attach" name="attach" style="display:none;" multiple />
+                                    <button id="link_btn" class="fmt-btn" title="Insert Link" type="button"><i class="fa-solid fa-link"></i></button>
+                                    <button type="button" class="fmt-btn" title="Insert emoji" id="emoji_btn"><i class="bi bi-emoji-smile"></i></button>
+                                    <div id="emoji-picker-container" style="display: none;"></div>
+                                    <button type="button" class="fmt-btn" title="Insert file using drive" id="drive"><i class="fa-brands fa-google-drive"></i></button>
+                                    <button type="button" class="fmt-btn" title="Insert photo" id="photo"><i class="bi bi-image"></i></button>
+                                    <button type="button" class="fmt-btn" title="Toggle Confidential mode" id="confidential"><i class="fa-solid fa-lock"></i></button>
+                                    <div class="fmt-dropdown">
+                                        <button type="button" class="fmt-btn" title="Insert Signature" id="signature"><i class="fa-solid fa-pen-fancy"></i></button>
+                                        <ul class="shadow compose-popover compose-popover-right compose-menu-list" id="signature_list" style="display:none;width:168px;">
+                                            <li data-size="xx-large"><i class="fa-solid fa-check menu-check" style="display:none;"></i><span>Manage Signature</span></li>
+                                            <li class="menu-divider" role="separator"></li>
+                                            <li data-size="large"><i class="fa-solid fa-check menu-check" style="display:block;"></i><span>No Signature</span></li>
+                                        </ul>
+                                    </div>
+                                    <button type="button" class="fmt-btn" title="More" id="more_options"><i class="bi bi-three-dots-vertical"></i></button>
+                                </div>
+
+                                <div id="link" class="shadow compose-link-popover" style="display:none;">
+                                    <div class="compose-link-row">
+                                        <div class="compose-link-inputs">
+                                            <div class="compose-link-field">
+                                                <i class="bi bi-justify-left"></i>
+                                                <input type="text" id="text" name="text" placeholder="Text">
                                             </div>
-                                            <div class="mt-3" style="position:relative;">
-                                                <input class="mt-2" id="links" name="links" type="url" style="padding-left:20%;max-width:120%;border-radius:4px;border:1px solid rgb(114, 114, 114);" placeholder="Type or paste a link">
-                                                <i class="fa-solid fa-link" style="position:absolute;left:5%;top:45%;font-size:11px;"></i>
+                                            <div class="compose-link-field">
+                                                <i class="fa-solid fa-link"></i>
+                                                <input id="links" name="links" type="url" placeholder="Type or paste a link">
                                             </div>
                                         </div>
-                                        <div class="col-4 ps-4" style="padding-top:14%;">
-                                            <button type="button" id="apply_link" disabled style="font-weight:500;color:rgb(211, 211, 211);border:none;outline:none;background-color:white;">Apply</button>
-                                        </div>
+                                        <button type="button" id="apply_link" class="compose-link-apply" disabled>Apply</button>
                                     </div>
                                 </div>
-                                <button type="button" title="Insert emoji" id="emoji_btn" style="border:none;outline:none;background-color:white;color:rgb(76, 76, 76);">
-                                    <i class="bi bi-emoji-smile"></i>
-                                </button>
-                                <div id="emoji-picker-container" style="display: none;"></div>
-                                <button type="button" title="Insert file using drive" id="drive" style="border:none;outline:none;background-color:white;color:rgb(76, 76, 76);">
-                                    <i class="fa-brands fa-google-drive"></i>
-                                </button>
-                                <button type="button" title="Insert photo" id="photo" style="border:none;outline:none;background-color:white;color:rgb(76, 76, 76);">
-                                    <i class="bi bi-image"></i>
-                                </button>
-                                <button type="button" title="Toggle Confidential mode" id="confidential" style="border:none;outline:none;background-color:white;color:rgb(76, 76, 76);">
-                                    <i class="fa-solid fa-lock"></i>
-                                </button>
-                                <button type="button" title="Insert Signature" id="signature" style="border:none;outline:none;background-color:white;color:rgb(76, 76, 76);position:relative;">
-                                    <i class="fa-solid fa-pen-fancy"></i>
-                                    <ul style="padding:5px;width:150px;position:absolute;background-color:white;bottom:25px;right:1px;display:none;list-style:none;" id="signature_list" class="shadow">
-                                        <li data-size="xx-large" style="position:relative;"><i class="fa-solid fa-check" style="position:absolute;left:2%;top:40%;display:none;"></i><span style="margin-left:15%;">Manage Signature</span></li>
-                                        <hr style="margin-top:5px;margin-bottom:3px;" />
-                                        <li data-size="large" style="position:relative;"><i class="fa-solid fa-check" style="position:absolute;left:2%;top:35%;display:block;"></i><span style="margin-left:15%;text-align:left;">No Signature</span></li>
-                                    </ul>
-                                </button>
-                                <button type="button" title="More" id="more_options" style="border:none;outline:none;background-color:white;color:rgb(76, 76, 76);">
-                                    <i class="bi bi-three-dots-vertical"></i>
-                                </button>
                             </div>
                         </div>
                     </form>
